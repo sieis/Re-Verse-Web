@@ -243,5 +243,10 @@ const VERSES = [
     slug: "1-peter-4-8", date: "Nov 23", section: "Love",
     ref: "1 Peter 4:8", anchor: "Coverage", translation: "ESV",
     words: ["Above","all,","keep","loving","one","another","earnestly,","since","love","covers","a","multitude","of","sins."]
+  },
+  {
+    slug: "john-15-12", date: "Nov 30", section: "Love",
+    ref: "John 15:12", anchor: "Command", translation: "ESV",
+    words: ["This","is","my","commandment,","that","you","love","one","another","as","I","have","loved","you."]
   }
 ];
