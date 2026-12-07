@@ -248,5 +248,10 @@ const VERSES = [
     slug: "john-15-12", date: "Nov 30", section: "Love",
     ref: "John 15:12", anchor: "Command", translation: "ESV",
     words: ["This","is","my","commandment,","that","you","love","one","another","as","I","have","loved","you."]
+  },
+  {
+    slug: "james-1-2-4", date: "Dec 07", section: "Perseverence",
+    ref: "James 1:2-4", anchor: "Trials", translation: "ESV",
+    words: ["Count","it","all","joy,","my","brothers,","when","you","meet","trials","of","various","kinds,","for","you","know","that","the","testing","of","your","faith","produces","steadfastness.","And","let","steadfastness","have","its","full","effect,","that","you","may","be","perfect","and","complete,","lacking","in","nothing."]
   }
 ];
