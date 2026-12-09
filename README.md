@@ -19,7 +19,7 @@ Anyone memorizing Bible verses — individually or as part of a group study.
 
 ## Pages
 
-- **Home** (`/`): landing page with the title, tagline, a **Start memorizing** button, and a preview image.
+- **Home** (`/`): landing page with the title, tagline, a **Start memorizing** button, and a tutorial video.
 - **Library** (`/app/`): the verse flashcards (formerly the home page).
 - **Verse Wheel** (`/verse-wheel/`): random verse spinner.
 
