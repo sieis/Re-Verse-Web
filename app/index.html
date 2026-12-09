@@ -1,0 +1,998 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scripture Memory — Progress &amp; Perfection</title>
+<meta name="description" content="One passage, every week, all year. A free scripture memory tool: flip through themed Bible verse flashcards, or spin the Verse Wheel for a random one.">
+<link rel="canonical" href="https://re-verse-web.netlify.app/app/">
+<meta name="theme-color" content="#faf8f5">
+<meta property="og:title" content="Scripture Memory — Progress &amp; Perfection">
+<meta property="og:description" content="One passage, every week, all year.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://re-verse-web.netlify.app/app/">
+<meta property="og:image" content="https://re-verse-web.netlify.app/my-favicon/twitterimg.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Scripture Memory — Progress &amp; Perfection">
+<meta name="twitter:description" content="One passage, every week, all year.">
+<meta name="twitter:image" content="https://re-verse-web.netlify.app/my-favicon/twitterimg.png">
+<link rel="icon" type="image/png" href="/my-favicon/favicon-96x96.png" sizes="96x96" />
+<link rel="icon" type="image/svg+xml" href="/my-favicon/favicon.svg" />
+<link rel="shortcut icon" href="/my-favicon/favicon.ico" />
+<link rel="apple-touch-icon" sizes="180x180" href="/my-favicon/apple-touch-icon.png" />
+<link rel="manifest" href="/my-favicon/site.webmanifest" />
+<link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script src="/theme.js"></script>
+<link rel="stylesheet" href="/styles.css">
+<style>
+  /* Library page styles. Colors come from the tokens in styles.css. */
+
+  .head-actions { display: flex; align-items: center; gap: var(--sp-xxs); }
+  .wheel-link {
+    display: inline-flex;
+    white-space: nowrap;
+    align-items: center;
+    height: 40px;
+    padding: 0 18px;
+    border: 1px solid var(--hairline);
+    border-radius: var(--r-pill);
+    background: var(--surface);
+    box-shadow: var(--shadow-sm);
+    color: var(--body);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.15s ease, border-color 0.15s ease;
+  }
+  .wheel-link:hover { color: var(--ink); border-color: var(--hairline-strong); }
+  .segmented button { border: 0; background: transparent; font-family: inherit; cursor: pointer; }
+  .segmented button.is-active, .segmented button:disabled.is-active { background: var(--primary); color: var(--on-primary); cursor: default; }
+
+  /* ---------- theme grid ---------- */
+  .theme-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: var(--sp-xs);
+  }
+  .theme-grid[hidden] { display: none; }
+
+  .theme-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: var(--r-lg);
+    box-shadow: var(--shadow-sm);
+    cursor: pointer;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    width: 100%;
+    transition: transform 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out), border-color 0.2s var(--ease-out);
+  }
+  .theme-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--accent); }
+  .theme-card:active { transform: translateY(0); }
+
+  .theme-card .card-top {
+    flex: 1 1 55%;
+    background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 62%, white));
+    position: relative;
+  }
+  .theme-card .card-top::after {
+    content: "";
+    position: absolute;
+    bottom: var(--sp-xs);
+    left: var(--sp-xs);
+    width: 28px;
+    height: 3px;
+    border-radius: 2px;
+    background: rgba(255,255,255,0.75);
+  }
+  .theme-card .card-bottom { flex: 0 0 auto; padding: var(--sp-xs) var(--sp-xs) 18px; }
+  .theme-card-name {
+    font-family: var(--font-serif);
+    font-size: 19px;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+  .theme-card-range {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 4px;
+    letter-spacing: 0.3px;
+  }
+
+  /* ---------- panel ---------- */
+  .panel-toolbar {
+    display: flex;
+    align-items: center;
+    margin-bottom: var(--sp-sm);
+  }
+  .panel-toolbar[hidden] { display: none; }
+  .panel-nav {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: var(--sp-xxs);
+  }
+
+  .verse-section { color: var(--muted); font-weight: 600; }
+
+  .panel-header {
+    margin: var(--sp-md) 0 var(--sp-sm);
+    padding-bottom: var(--sp-xs);
+    border-bottom: 1px solid var(--hairline);
+  }
+  .panel-title {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-size: clamp(26px, 4vw, 36px);
+    letter-spacing: -0.3px;
+    line-height: 1.15;
+  }
+
+  /* ---------- verse cards ---------- */
+  .verse-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: var(--sp-xs);
+    align-items: start;
+  }
+  .verse-card {
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: var(--r-lg);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+    transition: border-color 0.2s ease, transform 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
+  }
+  .verse-head {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    text-align: left;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+  }
+  .verse-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+  .verse-card.is-open { border-color: var(--accent); box-shadow: var(--shadow-md); }
+  .verse-card.is-open .verse-top { height: 14px; }
+
+  .verse-top {
+    height: 84px;
+    background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 62%, white));
+    position: relative;
+    transition: height 0.32s ease;
+  }
+  .verse-top::after {
+    content: "";
+    position: absolute;
+    bottom: var(--sp-xxs);
+    left: var(--sp-xs);
+    width: 22px;
+    height: 3px;
+    border-radius: 2px;
+    background: rgba(255,255,255,0.7);
+    transition: opacity 0.2s ease;
+  }
+  .verse-card.is-open .verse-top::after { opacity: 0; }
+  .verse-date {
+    padding: var(--sp-xs) var(--sp-xs) 0;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .verse-anchor {
+    padding: 4px var(--sp-xs) var(--sp-xs);
+    font-family: var(--font-serif);
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .verse-anchor .ref {
+    display: block;
+    font-family: var(--font);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--body);
+    margin-top: 2px;
+  }
+
+  /* Inline mode: CSS-only accordion via grid-template-rows; minmax(0, …) required
+     so the closed row doesn't floor at one line of text. */
+  .verse-text-inner {
+    display: grid;
+    grid-template-rows: minmax(0, 0fr);
+    overflow: hidden;
+    transition: grid-template-rows 0.32s ease;
+  }
+  .verse-card.is-open .verse-text-inner { grid-template-rows: minmax(0, 1fr); }
+  .verse-text-inner > .verse-text { min-height: 0; overflow: hidden; }
+  .verse-text {
+    padding: var(--sp-xs);
+    border-top: 1px solid var(--hairline);
+  }
+  .verse-snippet {
+    font-family: var(--font-serif);
+    font-size: 17px;
+    line-height: 1.65;
+    color: var(--body);
+    margin-bottom: var(--sp-xs);
+  }
+  .verse-text .hint-btn { padding: 8px var(--sp-xs); }
+  .mode-row { margin-bottom: var(--sp-xs); }
+
+  /* ---------- verse popup (same pattern as the Verse Wheel result card) ---------- */
+  .popup {
+    border: none;
+    background: transparent;
+    color: var(--ink);
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    padding: var(--sp-sm);
+    overflow-y: auto;
+  }
+  .popup[open] { display: flex; }
+  .popup::backdrop {
+    background: var(--overlay);
+    backdrop-filter: blur(3px);
+    opacity: 0;
+    transition: opacity 0.25s var(--ease-out);
+  }
+  .popup.is-in::backdrop { opacity: 1; }
+  .popup-card {
+    width: 100%;
+    max-width: 640px;
+    margin: auto;
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: var(--r-xl);
+    box-shadow: var(--shadow-lg);
+    opacity: 0;
+    transform: translateY(20px) scale(0.97);
+    transition: opacity 0.26s var(--ease-out), transform 0.38s var(--ease-out);
+  }
+  .popup.is-in .popup-card { opacity: 1; transform: none; }
+  .popup-top {
+    height: 72px;
+    background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 62%, white));
+  }
+  .popup-body { padding: var(--sp-lg); }
+  .popup-eyebrow {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.1px;
+    text-transform: uppercase;
+    color: var(--body);
+    margin-bottom: var(--sp-xxs);
+  }
+  .popup-anchor {
+    font-family: var(--font-serif);
+    font-size: clamp(30px, 6vw, 44px);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.4px;
+  }
+  .popup-ref { margin-top: 4px; font-size: 15px; color: var(--body); }
+  .reveal-btns { display: flex; flex-wrap: wrap; gap: var(--sp-xxs); margin-top: var(--sp-sm); }
+  .hint-btn {
+    padding: 10px var(--sp-xs);
+    border: 1px solid var(--hairline-strong);
+    border-radius: var(--r-pill);
+    background: var(--surface);
+    color: inherit;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s var(--ease-out), color 0.15s var(--ease-out), border-color 0.15s var(--ease-out);
+  }
+  .hint-btn:hover { border-color: var(--primary); color: var(--primary-text); }
+  .hint-btn[aria-expanded="true"] { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
+  .hint {
+    display: grid;
+    grid-template-rows: minmax(0, 0fr);
+    transition: grid-template-rows 0.36s var(--ease-out);
+  }
+  .hint.is-open { grid-template-rows: minmax(0, 1fr); }
+  .hint-inner { min-height: 0; overflow: hidden; }
+  .hint-body { margin-top: var(--sp-sm); padding-top: var(--sp-sm); border-top: 1px solid var(--hairline); }
+  .hint-label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.1px;
+    text-transform: uppercase;
+    color: var(--body);
+    margin-bottom: var(--sp-xxs);
+  }
+  .hint-text { font-family: var(--font-serif); font-size: clamp(21px, 3.6vw, 28px); line-height: 1.35; }
+  .hint.is-verse .hint-text { font-size: clamp(18px, 2.6vw, 22px); line-height: 1.6; }
+  .popup-actions { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-xxs); margin-top: var(--sp-md); }
+  .popup-step { display: inline-flex; align-items: center; gap: var(--sp-xxs); }
+  .popup-pos { font-size: 13px; color: var(--body); min-width: 4.5em; text-align: center; }
+  .popup-close {
+    padding: 12px var(--sp-sm);
+    border: 1px solid var(--hairline-strong);
+    border-radius: var(--r-pill);
+    background: var(--surface);
+    color: inherit;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .popup-close:hover { border-color: var(--primary); color: var(--primary-text); }
+
+  @media (max-width: 420px) {
+    .head-actions { gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+    .wheel-link { padding: 0 12px; }
+    .panel-nav { flex-wrap: nowrap; }
+    .panel-nav .segmented button { padding: 10px 12px; }
+    .theme-grid { grid-template-columns: 1fr 1fr; }
+    .verse-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="page-head">
+    <div class="head-top">
+      <div class="eyebrow">Progress &amp; Perfection</div>
+      <div class="head-actions">
+      <a class="wheel-link" href="/">Home</a>
+      <button type="button" class="progress-pill" data-progress-pill aria-expanded="false" aria-controls="progress-drawer"></button>
+      <a class="wheel-link" href="/verse-wheel/">Verse Wheel</a>
+      <button type="button" class="theme-toggle" aria-label="Switch to dark theme" aria-pressed="false">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      </div>
+    </div>
+    <div class="progress-drawer" id="progress-drawer" inert>
+      <div class="progress-drawer-inner">
+        <section class="progress-card" aria-labelledby="progress-title"><!-- rendered below --></section>
+      </div>
+    </div>
+    <h1>Scripture Memory Challenge</h1>
+    <p>One passage, every week, all year.</p>
+  </header>
+
+  <main>
+    <div>
+      <div class="mode-row">
+        <div class="segmented" role="group" aria-label="Verse card style">
+          <button type="button" data-mode="popup" class="is-active" aria-pressed="true">Pop-up</button>
+          <button type="button" data-mode="inline" aria-pressed="false">Inline</button>
+        </div>
+      </div>
+      <div class="panel-toolbar" id="gridToolbar">
+        <div class="segmented" role="group" aria-label="Browse">
+          <button type="button" class="is-active" disabled>All Themes</button>
+          <button type="button" id="allVersesBtn">All Verses</button>
+        </div>
+      </div>
+      <div class="theme-grid" id="themeGrid"></div>
+      <div class="panel-container" id="panelContainer"></div>
+    </div>
+  </main>
+
+  <footer class="social">
+    <a href="https://x.com/EamonnCottrell" aria-label="X (Twitter)" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+    </a>
+    <a href="https://www.youtube.com/@progressandperfection" aria-label="YouTube" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3.02 3.02 0 00-2.12-2.14C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.38.56A3.02 3.02 0 00.5 6.2 31.6 31.6 0 000 12a31.6 31.6 0 00.5 5.8 3.02 3.02 0 002.12 2.14c1.88.56 9.38.56 9.38.56s7.5 0 9.38-.56a3.02 3.02 0 002.12-2.14A31.6 31.6 0 0024 12a31.6 31.6 0 00-.5-5.8zM9.6 15.6V8.4l6.4 3.6z"/></svg>
+    </a>
+    <a href="https://www.linkedin.com/in/eamonncottrell/" aria-label="LinkedIn" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.03-1.85-3.03-1.85 0-2.14 1.45-2.14 2.94v5.66H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.61 0 4.28 2.38 4.28 5.47zM5.34 7.43a2.07 2.07 0 110-4.13 2.07 2.07 0 010 4.13zM7.12 20.45H3.56V9h3.56z"/></svg>
+    </a>
+    <a href="https://github.com/sieis" aria-label="GitHub" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.75 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.15 1.18a10.9 10.9 0 015.73 0c2.19-1.49 3.15-1.18 3.15-1.18.63 1.58.23 2.75.11 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.67.8.56A10.52 10.52 0 0023.5 12c0-6.35-5.15-11.5-11.5-11.5z"/></svg>
+    </a>
+  </footer>
+
+  <div class="subscribe">
+    <p class="subscribe-text">Subscribe to Progress and Perfection, a recovery-themed, Christian-flavored daily reflection</p>
+    <script>
+      // Beehiiv creates its iframe asynchronously without an accessible title.
+      // Observe only this container so replacements receive a title as well.
+      (() => {
+        const container = document.currentScript.parentElement;
+        const titleFrames = () => {
+          container.querySelectorAll('iframe').forEach(frame => {
+            if (!frame.title.trim()) {
+              frame.title = 'Subscribe to Progress and Perfection';
+            }
+          });
+        };
+        new MutationObserver(titleFrames).observe(container, {
+          childList: true, subtree: true
+        });
+        titleFrames();
+      })();
+    </script>
+    <script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="8a24cf25-a181-44c7-a2c6-5a18144d1e4d"></script>
+  </div>
+
+  <p class="translation-notice">Unless noted otherwise, verses are quoted from The Holy Bible, English Standard Version&reg; (ESV&reg;), copyright &copy; 2001 by Crossway, a publishing ministry of Good News Publishers. Used by permission. Some passages are quoted from the New International Version&reg; (NIV&reg;), copyright &copy; 1973, 1978, 1984, 2011 by Biblica, Inc.&trade; Used by permission.</p>
+
+</div>
+
+<dialog class="popup" aria-labelledby="popup-anchor">
+  <div class="popup-card">
+    <div class="popup-top"></div>
+    <div class="popup-body">
+      <div class="popup-eyebrow"></div>
+      <h2 class="popup-anchor" id="popup-anchor"></h2>
+      <div class="popup-ref"></div>
+      <div class="reveal-btns">
+        <button type="button" class="hint-btn" data-reveal="hint" aria-expanded="false" aria-controls="popup-hint">Show hint</button>
+        <button type="button" class="hint-btn" data-reveal="verse" aria-expanded="false" aria-controls="popup-hint">Show verse</button>
+      </div>
+      <div class="hint" id="popup-hint" inert>
+        <div class="hint-inner">
+          <div class="hint-body">
+            <div class="hint-label"></div>
+            <p class="hint-text"></p>
+          </div>
+        </div>
+      </div>
+      <div class="mem-row">
+        <button type="button" class="mem-toggle" aria-pressed="false"><span class="mem-toggle-check" aria-hidden="true"></span><span class="mem-toggle-label">Mark memorized</span></button>
+      </div>
+      <div class="popup-actions">
+        <div class="popup-step">
+          <button type="button" class="nav-link" data-step="-1" aria-label="Previous verse">&larr;</button>
+          <span class="popup-pos" aria-live="polite"></span>
+          <button type="button" class="nav-link" data-step="1" aria-label="Next verse">&rarr;</button>
+        </div>
+        <button type="button" class="popup-close" data-act="dismiss">Close</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script src="/verses.js"></script>
+<script src="/progress.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+<script src="/sync.js" defer></script>
+<script>
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Scripture Memory — Progress & Perfection",
+    "description": "One passage, every week, all year. A free scripture memory tool: flip through themed Bible verse flashcards, or spin the Verse Wheel for a random one.",
+    "url": "https://re-verse-web.netlify.app/",
+    "hasPart": VERSES.map(v => ({
+      "@type": "Quotation",
+      "name": v.anchor,
+      "text": v.words.join(' '),
+      "citation": v.ref,
+      "inLanguage": "en"
+    }))
+  };
+  const ldScript = document.createElement('script');
+  ldScript.type = 'application/ld+json';
+  ldScript.textContent = JSON.stringify(structuredData);
+  document.head.appendChild(ldScript);
+
+  const sections = [];
+  const bySection = {};
+  VERSES.forEach(v => {
+    if (!bySection[v.section]) {
+      bySection[v.section] = { name: v.section, verses: [] };
+      sections.push(bySection[v.section]);
+    }
+    bySection[v.section].verses.push(v);
+  });
+
+  // ---------- flashcards ----------
+  // Section colors live in styles.css (--sec-1 … --sec-7); recolor them there.
+  const SECTION_COLOR_COUNT = 7;
+  const themeColor = (i) => `var(--sec-${(i % SECTION_COLOR_COUNT) + 1})`;
+
+  const progress = window.reverseProgress;
+  let activeSection = null;              // index of the open theme panel, if any
+  const themeGrid = document.getElementById('themeGrid');
+  const panelContainer = document.getElementById('panelContainer');
+  const gridToolbar = document.getElementById('gridToolbar');
+  const allVersesBtn = document.getElementById('allVersesBtn');
+
+  const sectionIndexBySlug = {};
+  sections.forEach((section, si) => {
+    section.verses.forEach(v => { sectionIndexBySlug[v.slug] = si; });
+  });
+
+  function renderThemeGrid() {
+    themeGrid.innerHTML = '';
+    sections.forEach((section, si) => {
+      const first = section.verses[0].date;
+      const last = section.verses[section.verses.length - 1].date;
+      const range = first.slice(0, 3) + ' – ' + last.slice(0, 3);
+
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'theme-card';
+      card.style.setProperty('--accent', themeColor(si));
+      card.innerHTML = `
+        <div class="card-top"><span class="card-progress" aria-hidden="true"></span></div>
+        <div class="card-bottom">
+          <div class="theme-card-name">${section.name}</div>
+          <div class="theme-card-range">${range}</div>
+        </div>
+      `;
+      card.dataset.section = si;
+      card.addEventListener('click', () => openTheme(si));
+      themeGrid.appendChild(card);
+    });
+    syncThemeCards();
+  }
+
+  // ---------- card mode: 'popup' or 'inline' ----------
+  let cardMode = 'popup';
+  try { if (localStorage.getItem('cardMode') === 'inline') cardMode = 'inline'; } catch (e) {}
+
+  function closeInlineCards() {
+    panelContainer.querySelectorAll('.verse-card.is-open').forEach(c => {
+      c.classList.remove('is-open');
+      c.querySelector('.verse-head').setAttribute('aria-expanded', 'false');
+    });
+  }
+
+  const modeBtns = document.querySelectorAll('[data-mode]');
+  function setMode(mode) {
+    cardMode = mode;
+    try { localStorage.setItem('cardMode', mode); } catch (e) {}
+    closeInlineCards();
+    modeBtns.forEach(b => {
+      const on = b.dataset.mode === mode;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
+  }
+  modeBtns.forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
+  setMode(cardMode);
+
+  function renderVerseCard(item, items) {
+    const { v, accent, sectionName } = item;
+    const card = document.createElement('div');
+    card.className = 'verse-card';
+    card.style.setProperty('--accent', accent);
+    card.innerHTML = `
+      <div class="verse-headrow">
+        <button type="button" class="verse-head" aria-expanded="false">
+          <div class="verse-top"></div>
+          <div class="verse-date">${v.date}${sectionName ? ` <span class="verse-section">&middot; ${sectionName}</span>` : ''}</div>
+          <div class="verse-anchor">${v.anchor}<span class="ref">${v.ref}</span></div>
+        </button>
+      </div>
+      <div class="verse-text-inner"><div class="verse-text">
+        <p class="verse-snippet"></p>
+        <button type="button" class="hint-btn" aria-expanded="false">Show verse</button>
+      </div></div>
+    `;
+    const head = card.querySelector('.verse-head');
+    card.dataset.vid = v.slug;
+    card.classList.toggle('is-memorized', progress.has(v.slug));
+    card.querySelector('.verse-headrow').appendChild(progress.checkButton(v.slug));
+    const snippet = card.querySelector('.verse-snippet');
+    const toggle = card.querySelector('.hint-btn');
+    const fullText = v.words.join(' ');
+
+    // Inline cards open on the first five words; the button swaps in the full verse.
+    function setFull(full) {
+      snippet.textContent = full ? fullText : firstWords(fullText, HINT_WORDS);
+      toggle.setAttribute('aria-expanded', String(full));
+      toggle.textContent = full ? 'Show hint' : 'Show verse';
+    }
+    setFull(false);
+    toggle.addEventListener('click', () => setFull(toggle.getAttribute('aria-expanded') !== 'true'));
+
+    head.addEventListener('click', () => {
+      if (cardMode === 'popup') {
+        showVerse(items, items.indexOf(item));
+        return;
+      }
+      const wasOpen = card.classList.contains('is-open');
+      closeInlineCards();
+      if (!wasOpen) {
+        setFull(false);
+        card.classList.add('is-open');
+        head.setAttribute('aria-expanded', 'true');
+      }
+    });
+    return card;
+  }
+
+  // ---------- verse popup ----------
+  const HINT_WORDS = 5;
+  const dlg = document.querySelector('.popup');
+  const revealBtns = dlg.querySelectorAll('[data-reveal]');
+  const hintEl = dlg.querySelector('.hint');
+  let shown = null;
+  let lastCard = null;
+  let list = [];
+  let pos = 0;
+  let revealMode = 'hint';
+  const stepBtns = dlg.querySelectorAll('[data-step]');
+  const memToggle = dlg.querySelector('.mem-toggle');
+  memToggle.addEventListener('click', () => {
+    if (memToggle.dataset.memId) progress.toggle(memToggle.dataset.memId);
+  });
+
+  function firstWords(text, n) {
+    const words = text.trim().split(/\s+/);
+    return words.slice(0, n).join(' ') + (words.length > n ? '…' : '');
+  }
+
+  // One panel, two contents: the first five words, or the whole verse.
+  // Pressing the active button again hides it.
+  function setReveal(mode) {
+    revealMode = mode;
+    const open = mode === 'hint' || mode === 'verse';
+    if (open && shown) {
+      const text = shown.words.join(' ');
+      dlg.querySelector('.hint-label').textContent = mode === 'hint' ? 'First five words' : 'Full verse · ' + (shown.translation || 'ESV');
+      dlg.querySelector('.hint-text').textContent = mode === 'hint' ? firstWords(text, HINT_WORDS) : text;
+    }
+    hintEl.classList.toggle('is-open', open);
+    hintEl.classList.toggle('is-verse', mode === 'verse');
+    hintEl.inert = !open;
+    revealBtns.forEach(btn => {
+      const on = btn.dataset.reveal === mode;
+      btn.setAttribute('aria-expanded', String(on));
+      btn.textContent = (on ? 'Hide ' : 'Show ') + btn.dataset.reveal;
+    });
+  }
+
+  function fill(i) {
+    const { v, accent, sectionName } = list[i];
+    pos = i;
+    shown = v;
+    dlg.querySelector('.popup-card').style.setProperty('--accent', accent);
+    dlg.querySelector('.popup-eyebrow').textContent = v.date + (sectionName ? ' · ' + sectionName : '');
+    dlg.querySelector('.popup-anchor').textContent = v.anchor;
+    dlg.querySelector('.popup-ref').textContent = v.ref;
+    dlg.querySelector('.popup-pos').textContent = (i + 1) + ' of ' + list.length;
+    stepBtns.forEach(b => { b.disabled = i + Number(b.dataset.step) < 0 || i + Number(b.dataset.step) >= list.length; });
+    progress.syncToggle(memToggle, v.slug);
+    setReveal(revealMode);               // arrows keep the current hint / verse / hidden choice
+  }
+
+  function step(d) {
+    const i = pos + d;
+    if (i >= 0 && i < list.length) fill(i);
+  }
+
+  function showVerse(items, i) {
+    if (dlg.open) return;
+    list = items;
+    lastCard = document.activeElement;
+    revealMode = 'hint';                 // a fresh pop-up opens on the hint
+    fill(i);
+    dlg.showModal();
+    void dlg.offsetWidth;                // commit the start state so the transition runs
+    dlg.classList.add('is-in');
+  }
+
+  function dismiss() {
+    if (!dlg.open) return;
+    dlg.classList.remove('is-in');
+    const done = () => {
+      if (dlg.open) dlg.close();
+      const c = panelContainer.querySelectorAll('.verse-head')[pos];
+      if (c) c.focus({ preventScroll: true });
+      else if (lastCard && lastCard.isConnected) lastCard.focus({ preventScroll: true });
+    };
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) done();
+    else setTimeout(done, 240);
+  }
+
+  revealBtns.forEach(btn => btn.addEventListener('click', () => {
+    setReveal(btn.getAttribute('aria-expanded') === 'true' ? null : btn.dataset.reveal);
+  }));
+  dlg.addEventListener('click', e => {
+    if (e.target === dlg || e.target.closest('[data-act="dismiss"]')) dismiss();
+  });
+  stepBtns.forEach(b => b.addEventListener('click', () => step(Number(b.dataset.step))));
+  dlg.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') step(-1);
+    else if (e.key === 'ArrowRight') step(1);
+  });
+  dlg.addEventListener('cancel', e => { e.preventDefault(); dismiss(); });
+
+  function openTheme(si) {
+    const section = sections[si];
+    const accent = themeColor(si);
+    const prev = si > 0 ? si - 1 : null;
+    const next = si < sections.length - 1 ? si + 1 : null;
+
+    panelContainer.innerHTML = '';
+    const panel = document.createElement('section');
+    panel.className = 'panel';
+    panel.style.setProperty('--accent', accent);
+    panel.innerHTML = `
+      <div class="panel-toolbar">
+        <div class="panel-nav">
+          <button type="button" class="nav-link nav-prev" aria-label="Previous theme"${prev === null ? ' disabled' : ''}>&larr;</button>
+          <div class="segmented" role="group" aria-label="Browse">
+            <button type="button" data-action="all-themes">All Themes</button>
+            <button type="button" data-action="all-verses">All Verses</button>
+          </div>
+          <button type="button" class="nav-link nav-next" aria-label="Next theme"${next === null ? ' disabled' : ''}>&rarr;</button>
+        </div>
+      </div>
+      <div class="panel-header">
+        <h2 class="panel-title">${section.name}</h2>
+        <div class="panel-progress">
+          <div class="panel-progress-dots" aria-hidden="true"></div>
+          <span class="panel-progress-text"></span>
+        </div>
+      </div>
+      <div class="verse-grid"></div>
+    `;
+
+    const grid = panel.querySelector('.verse-grid');
+    const items = section.verses.map(v => ({ v, accent, sectionName: '' }));
+    items.forEach(it => grid.appendChild(renderVerseCard(it, items)));
+
+    panel.querySelector('[data-action="all-themes"]').addEventListener('click', closeTheme);
+    panel.querySelector('[data-action="all-verses"]').addEventListener('click', openAllVerses);
+    if (prev !== null) panel.querySelector('.nav-prev').addEventListener('click', () => openTheme(prev));
+    if (next !== null) panel.querySelector('.nav-next').addEventListener('click', () => openTheme(next));
+
+    panelContainer.appendChild(panel);
+    activeSection = si;
+    syncPanelProgress();
+    themeGrid.hidden = true;
+    gridToolbar.hidden = true;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function openAllVerses() {
+    activeSection = null;
+    panelContainer.innerHTML = '';
+    const panel = document.createElement('section');
+    panel.className = 'panel';
+    panel.innerHTML = `
+      <div class="panel-toolbar">
+        <div class="panel-nav">
+          <div class="segmented" role="group" aria-label="Browse">
+            <button type="button" data-action="all-themes">All Themes</button>
+            <button type="button" class="is-active" disabled>All Verses</button>
+          </div>
+        </div>
+      </div>
+      <div class="panel-header">
+        <h2 class="panel-title">All Verses</h2>
+      </div>
+      <div class="verse-grid"></div>
+    `;
+
+    const grid = panel.querySelector('.verse-grid');
+    const items = VERSES.map(v => {
+      const si = sectionIndexBySlug[v.slug];
+      return { v, accent: themeColor(si), sectionName: sections[si].name };
+    });
+    items.forEach(it => grid.appendChild(renderVerseCard(it, items)));
+
+    panel.querySelector('[data-action="all-themes"]').addEventListener('click', closeTheme);
+
+    panelContainer.appendChild(panel);
+    themeGrid.hidden = true;
+    gridToolbar.hidden = true;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function closeTheme() {
+    activeSection = null;
+    panelContainer.innerHTML = '';
+    themeGrid.hidden = false;
+    gridToolbar.hidden = false;
+  }
+
+  // ---------- memorized progress ----------
+  const CHECK_SVG = progress.CHECK_SVG;
+
+  function syncThemeCards() {
+    const s = progress.stats();
+    themeGrid.querySelectorAll('.theme-card').forEach(card => {
+      const m = s.sections[Number(card.dataset.section)];
+      const badge = card.querySelector('.card-progress');
+      card.classList.toggle('is-complete', m.complete);
+      badge.innerHTML = m.complete ? CHECK_SVG : '';
+      badge.append(m.complete ? 'Done' : `${m.done}/${m.total}`);
+      card.setAttribute('aria-label', `${m.name}. ${m.done} of ${m.total} verses memorized.`);
+    });
+  }
+
+  function syncPanelProgress() {
+    if (activeSection === null) return;
+    const panel = panelContainer.querySelector('.panel');
+    if (!panel) return;
+    const m = progress.stats().sections[activeSection];
+    const dots = panel.querySelector('.panel-progress-dots');
+    dots.innerHTML = '';
+    sections[activeSection].verses.forEach(v => {
+      const d = document.createElement('span');
+      d.className = 'dot' + (progress.has(v.slug) ? ' is-on' : '');
+      dots.appendChild(d);
+    });
+    panel.querySelector('.panel-progress').classList.toggle('is-complete', m.complete);
+    panel.querySelector('.panel-progress-text').textContent = m.complete
+      ? `All ${m.total} memorized`
+      : `${m.done} of ${m.total} memorized`;
+  }
+
+  function syncVerseCards() {
+    panelContainer.querySelectorAll('.verse-card').forEach(card => {
+      card.classList.toggle('is-memorized', progress.has(card.dataset.vid));
+      const btn = card.querySelector('.mem-btn');
+      if (btn) progress.syncCheck(btn);
+    });
+  }
+
+  // Element helper for the progress card.
+  function el(tag, attrs, kids) {
+    const n = document.createElement(tag);
+    for (const [k, val] of Object.entries(attrs || {})) {
+      if (k === 'style') Object.entries(val).forEach(([p, x]) => n.style.setProperty(p, x));
+      else if (k.startsWith('on')) n.addEventListener(k.slice(2), val);
+      else n.setAttribute(k, val);
+    }
+    [].concat(kids == null ? [] : kids).forEach(c => n.append(c));
+    return n;
+  }
+
+  let resetTimer = null;
+
+  // Sign-in row for account sync. Absent when sync.js is not configured.
+  let syncNote = '';
+  function syncRow() {
+    const sync = window.reverseSync;
+    if (!sync) return null;
+    const user = sync.user();
+    if (user) {
+      return el('div', { class: 'pc-sync' }, [
+        el('p', { class: 'pc-sync-text' }, `Synced as ${user.email}`),
+        el('button', {
+          class: 'reset-btn progress-reset', type: 'button',
+          onclick: () => { syncNote = ''; sync.signOut(); }
+        }, 'Sign out')
+      ]);
+    }
+    const input = el('input', {
+      class: 'pc-sync-input', type: 'email', required: '', autocomplete: 'email',
+      placeholder: 'you@example.com', 'aria-label': 'Email for sign-in link'
+    });
+    const send = el('button', { class: 'reset-btn progress-reset', type: 'submit' }, 'Send link');
+    return el('form', {
+      class: 'pc-sync',
+      onsubmit: async (e) => {
+        e.preventDefault();
+        send.disabled = true;
+        const email = input.value.trim();
+        const { error } = await sync.signIn(email);
+        syncNote = error ? 'Could not send the link. Try again.' : `Check ${email} for a sign-in link.`;
+        renderProgressCard();
+      }
+    }, [
+      el('p', { class: 'pc-sync-text' }, syncNote || 'Sign in to keep your progress on every device.'),
+      input,
+      send
+    ]);
+  }
+
+  function renderProgressCard() {
+    const box = document.querySelector('.progress-card');
+    if (!box) return;
+    const s = progress.stats();
+    box.style.setProperty('--pct', Math.round((s.done / s.total) * 100));
+
+    let nextText;
+    if (!s.next) {
+      nextText = `Every verse memorized. You've reached the top level.`;
+    } else if (s.done === 0) {
+      nextText = 'Tap the check on a verse once you can say it from memory. Finish every verse in a theme to reach Level 1.';
+    } else {
+      const left = s.next.total - s.next.done;
+      nextText = `${left} ${left === 1 ? 'verse' : 'verses'} left in ${s.next.name} to reach Level ${s.level + 1}.`;
+    }
+
+    const segs = s.sections.map(m => el('span', {
+      class: 'seg' + (m.complete ? ' is-complete' : ''),
+      style: { '--accent': m.color, '--fill': String(m.done / m.total) },
+      title: `${m.name}: ${m.done}/${m.total}`
+    }, [el('span', { class: 'seg-fill' })]));
+
+    const reset = el('button', { class: 'reset-btn progress-reset', type: 'button' }, 'Reset progress');
+    reset.hidden = s.done === 0;
+    reset.addEventListener('click', () => {
+      if (!reset.classList.contains('is-armed')) {
+        reset.classList.add('is-armed');
+        reset.textContent = 'Tap again to reset';
+        clearTimeout(resetTimer);
+        resetTimer = setTimeout(() => {
+          reset.classList.remove('is-armed');
+          reset.textContent = 'Reset progress';
+        }, 3500);
+        return;
+      }
+      clearTimeout(resetTimer);
+      progress.clear();
+    });
+
+    box.replaceChildren(...[
+      el('div', { class: 'pc-head' }, [
+        el('div', { class: 'level-badge', 'aria-hidden': 'true' }, [
+          el('span', { class: 'level-badge-label' }, 'Level'),
+          el('span', { class: 'level-badge-num' }, String(s.level))
+        ]),
+        el('div', { class: 'pc-titles' }, [
+          el('div', { class: 'pc-eyebrow' }, 'Your progress'),
+          el('h2', { class: 'pc-title', id: 'progress-title' }, `Level ${s.level} of ${s.maxLevel}`),
+          el('div', { class: 'pc-sub' },
+            `${s.done} of ${s.total} verses · ${s.level} of ${s.maxLevel} themes complete`)
+        ])
+      ]),
+      el('div', {
+        class: 'pc-segments',
+        role: 'img',
+        'aria-label': `Themes: ${s.sections.map(m => `${m.name} ${m.done} of ${m.total}`).join(', ')}`
+      }, segs),
+      el('div', { class: 'pc-foot' }, [
+        el('p', { class: 'pc-next' }, nextText),
+        reset
+      ]),
+      syncRow()
+    ].filter(Boolean));
+  }
+
+  // The header pill shows and hides the progress card. Open/closed is remembered.
+  const DRAWER_KEY = 'reverse-progress-open';
+  const drawer = document.querySelector('.progress-drawer');
+  const pill = document.querySelector('button[data-progress-pill]');
+  function setDrawer(open) {
+    drawer.classList.toggle('is-open', open);
+    drawer.inert = !open;
+    pill.setAttribute('aria-expanded', String(open));
+    try { localStorage.setItem(DRAWER_KEY, open ? '1' : '0'); } catch (e) {}
+  }
+  let drawerOpen = false;
+  try { drawerOpen = localStorage.getItem(DRAWER_KEY) === '1'; } catch (e) {}
+  setDrawer(drawerOpen);
+  pill.addEventListener('click', () => setDrawer(pill.getAttribute('aria-expanded') !== 'true'));
+
+  progress.subscribe(() => {
+    syncThemeCards();
+    syncVerseCards();
+    syncPanelProgress();
+    renderProgressCard();
+    if (dlg.open && memToggle.dataset.memId) progress.syncToggle(memToggle, memToggle.dataset.memId);
+  });
+  renderProgressCard();
+  // sync.js loads deferred, so it is ready by DOMContentLoaded.
+  document.addEventListener('DOMContentLoaded', () => {
+    if (window.reverseSync) {
+      window.reverseSync.subscribe(renderProgressCard);
+      renderProgressCard();
+    }
+  });
+
+  allVersesBtn.addEventListener('click', openAllVerses);
+
+  renderThemeGrid();
+</script>
+</body>
+</html>

@@ -2,7 +2,7 @@
 
 > Re-Verse is a scripture memory app for [Progress & Perfection](https://progressandperfection.com). Browse a year of weekly verses as flashcards, or spin the Verse Wheel to drill a random one.
 
-Re-Verse is a static, client-rendered site (no build step, no backend). `index.html` is the verse library (flashcards), `verse-wheel/` is the random verse spinner (`index.html` plus `wheel.js`), `verses.js` holds the verse data consumed by both, `styles.css` holds the shared light/dark design tokens, and `theme.js` runs the theme toggle. Live site: https://re-verse-web.netlify.app/
+Re-Verse is a static, client-rendered site (no build step). `index.html` is the landing page, `app/index.html` is the verse library (flashcards), `verse-wheel/` is the random verse spinner (`index.html` plus `wheel.js`), `verses.js` holds the verse data consumed by both, `styles.css` holds the shared light/dark design tokens, `theme.js` runs the theme toggle, `progress.js` tracks memorized verses and levels in the browser, and `sync.js` optionally syncs that progress to an account through Supabase (magic-link email sign-in). Live site: https://re-verse-web.netlify.app/
 
 ## Docs
 
@@ -10,7 +10,8 @@ Re-Verse is a static, client-rendered site (no build step, no backend). `index.h
 
 ## Site
 
-- [Library](https://re-verse-web.netlify.app/): browse verses by theme
+- [Home](https://re-verse-web.netlify.app/): landing page
+- [Library](https://re-verse-web.netlify.app/app/): browse verses by theme and check off the ones you've memorized
 - [Verse Wheel](https://re-verse-web.netlify.app/verse-wheel/): spin a wheel to land on a random verse, with true-random and no-repeat modes, a first-five-words hint, add/remove controls for sections and individual verses, and a per-session pick tracker
 - [Sitemap](https://re-verse-web.netlify.app/sitemap.xml): list of site pages
 
