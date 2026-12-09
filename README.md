@@ -27,7 +27,7 @@ Anyone memorizing Bible verses — individually or as part of a group study.
 
 Check off a verse once you can say it from memory (on the card, with **Mark memorized** in the pop-up, or on the Verse Wheel result). Each theme card shows its count, and finishing every verse in a theme earns a level. The level pill in the header shows where you stand; in the library, tap it to open or close the full progress card. Progress is honor-system and saved in this browser (`localStorage`, key `reverse-progress-v1`), keyed by the verse `slug` in `verses.js`. The level rule lives in `stats()` in `progress.js`. Since themes grow week by week, a finished theme reopens when a new verse joins it.
 
-On the Verse Wheel, **Not memorized yet** and **Memorized only** load just those verses onto the wheel.
+On the Verse Wheel, the **All / Memorized / Not memorized** toggle chooses which verses are on the wheel.
 
 ## Sync across devices
 

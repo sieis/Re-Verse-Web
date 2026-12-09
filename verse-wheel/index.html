@@ -272,7 +272,9 @@ body:has(dialog[open]) { overflow: hidden; }
 }
 
 /* ===== SECTIONS + REMOVAL ===== */
-.section-tools { display: flex; flex-wrap: wrap; gap: var(--sp-xxs); margin-top: var(--sp-xs); }
+.section-tools { margin-top: var(--sp-sm); }
+.set-toggle { flex-wrap: wrap; }
+.set-toggle button:disabled:not(.is-active) { opacity: 0.4; cursor: not-allowed; }
 .chip-ref { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
 .chip-mem { display: none; flex: none; width: 16px; height: 16px; border-radius: 50%; background: var(--accent); color: #fff; }
 .chip-mem svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
@@ -605,9 +607,15 @@ body:has(dialog[open]) { overflow: hidden; }
         <div class="control-label" id="sections-label">Sections on the wheel</div>
         <p class="sections-hint">Every section starts on the wheel. Tap a section to deselect it and take it off. Tap again to put it back.</p>
         <ul class="section-grid" aria-labelledby="sections-label"><!-- rendered by wheel.js --></ul>
-        <div class="section-tools" role="group" aria-label="Quick wheel sets">
-          <button type="button" class="reset-btn set-btn" data-set="todo">Not memorized yet</button>
-          <button type="button" class="reset-btn set-btn" data-set="memorized">Memorized only</button>
+        <div class="section-tools">
+          <div class="control-label" id="set-label">Verses on the wheel</div>
+          <div class="segmented set-toggle" role="group" aria-labelledby="set-label">
+            <button type="button" data-set="all" aria-pressed="true">All</button>
+            <div class="divider"></div>
+            <button type="button" data-set="memorized" aria-pressed="false">Memorized</button>
+            <div class="divider"></div>
+            <button type="button" data-set="todo" aria-pressed="false">Not memorized</button>
+          </div>
         </div>
         <p class="edit-note">Use × on a verse below to drop just that one. The wheel keeps at least two verses.</p>
       </div>

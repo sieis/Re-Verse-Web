@@ -486,12 +486,21 @@
     chipGrid.querySelectorAll('.chip-remove').forEach((b) => { b.disabled = lock || atMin; });
     removedGrid.querySelectorAll('.chip-add').forEach((b) => { b.disabled = lock; });
     restoreBtn.disabled = lock;
-    /* Quick sets: off while spinning, when the set is too small, or when the wheel already shows it. */
+    /* Set toggle: All / Memorized / Not memorized. The highlighted choice follows what is
+       actually on the wheel, so hand edits (sections, ×) clear it. A set needs at least
+       MIN_ACTIVE verses to be picked. */
     const memIds = verses.filter((v) => progress.has(v.id)).map((v) => v.id);
     const todoIds = verses.filter((v) => !progress.has(v.id)).map((v) => v.id);
     const sameAs = (ids) => ids.length === N && ids.every((id) => !state.removed.has(id));
-    $('[data-set="memorized"]').disabled = lock || memIds.length < MIN_ACTIVE || sameAs(memIds);
-    $('[data-set="todo"]').disabled = lock || todoIds.length < MIN_ACTIVE || memIds.length === 0 || sameAs(todoIds);
+    const current = state.removed.size === 0 ? 'all'
+      : sameAs(memIds) ? 'memorized' : sameAs(todoIds) ? 'todo' : null;
+    const size = { all: verses.length, memorized: memIds.length, todo: todoIds.length };
+    document.querySelectorAll('.set-toggle button').forEach((b) => {
+      const on = b.dataset.set === current;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', String(on));
+      b.disabled = lock || size[b.dataset.set] < MIN_ACTIVE;
+    });
     sectionGrid.querySelectorAll('.section-btn').forEach((b) => {
       const sec = sections.find((s) => s.name === b.dataset.section);
       const onCount = sec.verses.filter((v) => !state.removed.has(v.id)).length;
@@ -664,9 +673,14 @@
       const b = e.target.closest('.section-btn');
       if (b) toggleSection(b.dataset.section);
     });
-    /* Quick sets: put only memorized (or only not-yet-memorized) verses on the wheel. */
-    document.querySelectorAll('.set-btn').forEach((btn) => btn.addEventListener('click', () => {
-      if (state.spinning) return;
+    /* Set toggle: every verse, only memorized, or only not-yet-memorized verses on the wheel. */
+    document.querySelectorAll('.set-toggle button').forEach((btn) => btn.addEventListener('click', () => {
+      if (state.spinning || btn.disabled) return;
+      if (btn.dataset.set === 'all') {
+        state.removed = new Set();
+        updateWheel('All verses are on the wheel.');
+        return;
+      }
       const want = btn.dataset.set === 'memorized';
       const keep = new Set(verses.filter((v) => progress.has(v.id) === want).map((v) => v.id));
       if (keep.size < MIN_ACTIVE) return;
