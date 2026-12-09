@@ -13,10 +13,11 @@
   const cssVar = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
   /* Spin-time options: duration -> full turns before landing (fewer turns at
      shorter times so it stays readable, but always enough to pass every slice). */
-  const SPEEDS = { 1000: [2, 3], 3000: [3, 5], 6000: [5, 7] };
-  const DEFAULT_MS = 3000;
+  const SPEEDS = { 1000: [2, 3], 3000: [3, 5] };
+  const DEFAULT_MS = 1000;
   const HINT_WORDS = 5;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const progress = window.reverseProgress;
 
   /* ===== DATA ===== */
   const sectionIndex = new Map();
@@ -53,7 +54,7 @@
   /* ===== STATE ===== */
   const state = {
     mode: 'norepeat',      // 'random' | 'norepeat'
-    spinMs: DEFAULT_MS,    // 1000 | 3000 | 6000
+    spinMs: DEFAULT_MS,    // 1000 | 3000
     counts: {},            // verse id -> times selected this session
     roundSeen: new Set(),  // verse ids seen in the current round (drives no-repeat)
     removed: new Set(),    // verse ids taken off the wheel
@@ -121,6 +122,7 @@
   const dlg = $('.result');
   const revealBtns = dlg.querySelectorAll('[data-reveal]');
   const hintEl = $('.hint', dlg);
+  const memToggle = $('.mem-toggle', dlg);
   let shown = null;                    // verse currently in the result card
 
   /* ===== WHEEL DRAWING =====
@@ -374,6 +376,7 @@
     $('.result-count', dlg).textContent =
       times === 1 ? 'First time this session.' : `Selected ${times} times this session.`;
     shown = v;
+    progress.syncToggle(memToggle, v.id);
     setReveal(null);
 
     dlg.showModal();
@@ -395,6 +398,7 @@
     else setTimeout(done, 240);
   }
 
+  memToggle.addEventListener('click', () => { if (shown) progress.toggle(shown.id); });
   revealBtns.forEach((btn) => btn.addEventListener('click', () => {
     const active = btn.getAttribute('aria-expanded') === 'true';
     setReveal(active ? null : btn.dataset.reveal);
@@ -415,7 +419,10 @@
     li.title = v.section;
     const ref = document.createElement('span');
     ref.className = 'chip-ref';
-    ref.textContent = v.ref;
+    ref.innerHTML = '<span class="chip-mem" aria-hidden="true">' + progress.CHECK_SVG + '</span>';
+    const refText = document.createElement('span');
+    refText.textContent = v.ref;
+    ref.appendChild(refText);
     li.appendChild(ref);
     const tail = document.createElement('span');
     tail.className = 'chip-tail';
@@ -479,6 +486,12 @@
     chipGrid.querySelectorAll('.chip-remove').forEach((b) => { b.disabled = lock || atMin; });
     removedGrid.querySelectorAll('.chip-add').forEach((b) => { b.disabled = lock; });
     restoreBtn.disabled = lock;
+    /* Quick sets: off while spinning, when the set is too small, or when the wheel already shows it. */
+    const memIds = verses.filter((v) => progress.has(v.id)).map((v) => v.id);
+    const todoIds = verses.filter((v) => !progress.has(v.id)).map((v) => v.id);
+    const sameAs = (ids) => ids.length === N && ids.every((id) => !state.removed.has(id));
+    $('[data-set="memorized"]').disabled = lock || memIds.length < MIN_ACTIVE || sameAs(memIds);
+    $('[data-set="todo"]').disabled = lock || todoIds.length < MIN_ACTIVE || memIds.length === 0 || sameAs(todoIds);
     sectionGrid.querySelectorAll('.section-btn').forEach((b) => {
       const sec = sections.find((s) => s.name === b.dataset.section);
       const onCount = sec.verses.filter((v) => !state.removed.has(v.id)).length;
@@ -534,11 +547,16 @@
   }
 
   function render({ flash } = {}) {
+    removedGrid.querySelectorAll('.chip').forEach((li) => {
+      li.classList.toggle('is-mem', progress.has(li.dataset.id));
+    });
     chipGrid.querySelectorAll('.chip').forEach((li) => {
       const n = state.counts[li.dataset.id] || 0;
+      const mem = progress.has(li.dataset.id);
       li.classList.toggle('is-hit', n > 0);
+      li.classList.toggle('is-mem', mem);
       li.querySelector('.chip-count').textContent = n;
-      li.setAttribute('aria-label', `${verses[byId.get(li.dataset.id)].ref}: selected ${n} ${n === 1 ? 'time' : 'times'}`);
+      li.setAttribute('aria-label', `${verses[byId.get(li.dataset.id)].ref}: selected ${n} ${n === 1 ? 'time' : 'times'}${mem ? ', memorized' : ''}`);
       li.classList.remove('is-new');
       if (flash === li.dataset.id) {
         void li.offsetWidth;
@@ -646,6 +664,20 @@
       const b = e.target.closest('.section-btn');
       if (b) toggleSection(b.dataset.section);
     });
+    /* Quick sets: put only memorized (or only not-yet-memorized) verses on the wheel. */
+    document.querySelectorAll('.set-btn').forEach((btn) => btn.addEventListener('click', () => {
+      if (state.spinning) return;
+      const want = btn.dataset.set === 'memorized';
+      const keep = new Set(verses.filter((v) => progress.has(v.id) === want).map((v) => v.id));
+      if (keep.size < MIN_ACTIVE) return;
+      state.removed = new Set(verses.filter((v) => !keep.has(v.id)).map((v) => v.id));
+      updateWheel(`${keep.size} ${want ? 'memorized' : 'not yet memorized'} verses on the wheel.`);
+    }));
+    progress.subscribe(() => {
+      render();
+      if (dlg.open && shown) progress.syncToggle(memToggle, shown.id);
+    });
+
     restoreBtn.addEventListener('click', () => {
       if (state.spinning || !state.removed.size) return;
       state.removed.clear();

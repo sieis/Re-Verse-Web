@@ -9,7 +9,8 @@ import { launch } from 'chrome-launcher';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const reportDirectory = resolve(root, 'lighthouse-reports');
 const routes = [
-  ['library', '/'],
+  ['home', '/'],
+  ['library', '/app/'],
   ['verse-wheel', '/verse-wheel/'],
 ];
 const types = {
