@@ -35,14 +35,8 @@
 
 body:has(dialog[open]) { overflow: hidden; }
 
-/* ===== TOOLBAR ===== */
-.toolbar {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-xs);
-  flex-wrap: wrap;
-  margin-bottom: var(--sp-md);
-}
+/* Back pill sits in the header beside the progress pill, matched to its height. */
+.head-actions .back-link { height: 40px; padding: 0 18px; box-shadow: var(--shadow-sm); }
 
 /* ===== STAGE: wheel + controls ===== */
 .stage {
@@ -272,8 +266,8 @@ body:has(dialog[open]) { overflow: hidden; }
 }
 
 /* ===== SECTIONS + REMOVAL ===== */
-.section-tools { margin-top: var(--sp-sm); }
-.set-toggle { flex-wrap: wrap; }
+.set-toggle { display: flex; flex-wrap: wrap; }
+.set-toggle button { flex: 1; text-align: center; padding-left: var(--sp-xs); padding-right: var(--sp-xs); }
 .set-toggle button:disabled:not(.is-active) { opacity: 0.4; cursor: not-allowed; }
 .chip-ref { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
 .chip-mem { display: none; flex: none; width: 16px; height: 16px; border-radius: 50%; background: var(--accent); color: #fff; }
@@ -540,6 +534,7 @@ body:has(dialog[open]) { overflow: hidden; }
     <div class="head-top">
       <div class="eyebrow">Progress &amp; Perfection</div>
       <div class="head-actions">
+      <a class="back-link" href="/app/">&larr; Verses</a>
       <a class="progress-pill" data-progress-pill href="/app/"></a>
       <button type="button" class="theme-toggle" aria-label="Switch to dark theme" aria-pressed="false">
         <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
@@ -552,10 +547,6 @@ body:has(dialog[open]) { overflow: hidden; }
   </header>
 
   <main>
-    <div class="toolbar">
-      <a class="back-link" href="/app/">&larr; Verses</a>
-    </div>
-
     <section class="stage" aria-label="Verse wheel">
       <div class="wheel-wrap">
         <div class="pointer" aria-hidden="true"></div>
@@ -578,6 +569,17 @@ body:has(dialog[open]) { overflow: hidden; }
         </div>
         <p class="mode-note"></p>
 
+        <div class="set-tools">
+          <div class="control-label" id="set-label">Verses on the wheel</div>
+          <div class="segmented set-toggle" role="group" aria-labelledby="set-label">
+            <button type="button" data-set="all" aria-pressed="true">All</button>
+            <div class="divider"></div>
+            <button type="button" data-set="memorized" aria-pressed="false">Memorized</button>
+            <div class="divider"></div>
+            <button type="button" data-set="todo" aria-pressed="false">Not memorized</button>
+          </div>
+        </div>
+
         <div class="speed">
           <div class="control-label" id="speed-label">Spin time</div>
           <div class="segmented speed-toggle" role="group" aria-labelledby="speed-label">
@@ -590,7 +592,6 @@ body:has(dialog[open]) { overflow: hidden; }
         <div class="stats" aria-label="Session stats">
           <div class="stat"><div class="stat-label">Spins</div><div class="stat-value" data-stat="spins">0</div></div>
           <div class="stat"><div class="stat-label">Verses seen</div><div class="stat-value" data-stat="seen">0</div></div>
-          <div class="stat"><div class="stat-label">Round</div><div class="stat-value" data-stat="round">1</div></div>
         </div>
       </div>
     </section>
@@ -607,16 +608,6 @@ body:has(dialog[open]) { overflow: hidden; }
         <div class="control-label" id="sections-label">Sections on the wheel</div>
         <p class="sections-hint">Every section starts on the wheel. Tap a section to deselect it and take it off. Tap again to put it back.</p>
         <ul class="section-grid" aria-labelledby="sections-label"><!-- rendered by wheel.js --></ul>
-        <div class="section-tools">
-          <div class="control-label" id="set-label">Verses on the wheel</div>
-          <div class="segmented set-toggle" role="group" aria-labelledby="set-label">
-            <button type="button" data-set="all" aria-pressed="true">All</button>
-            <div class="divider"></div>
-            <button type="button" data-set="memorized" aria-pressed="false">Memorized</button>
-            <div class="divider"></div>
-            <button type="button" data-set="todo" aria-pressed="false">Not memorized</button>
-          </div>
-        </div>
         <p class="edit-note">Use × on a verse below to drop just that one. The wheel keeps at least two verses.</p>
       </div>
       <ul class="chip-grid"><!-- rendered by wheel.js --></ul>

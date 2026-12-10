@@ -576,7 +576,6 @@
     const seen = active.reduce((n, v) => n + (state.counts[v.id] ? 1 : 0), 0);
     $('[data-stat="spins"]').textContent = state.spins;
     $('[data-stat="seen"]').innerHTML = `${seen}<small> / ${N}</small>`;
-    $('[data-stat="round"]').textContent = state.round;
 
     const left = N - seenInRound();
     if (state.mode === 'random') {
