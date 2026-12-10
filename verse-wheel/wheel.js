@@ -209,6 +209,9 @@
   const isDeck = () => state.view !== 'wheel';   // both card views "draw" rather than "spin"
   const verb = () => (isDeck() ? 'Draw' : 'Spin');
 
+  /* "1 Peter 5:6-7" may wrap before the chapter, never inside the book name. */
+  const keepBook = (ref) => ref.replace(/^(\d) /, '$1\u00a0');
+
   function buildDeck() {
     deckEl.innerHTML = '';
     deckEl.style.setProperty('--cols', Math.ceil(Math.sqrt(N)));
@@ -218,7 +221,7 @@
       card.dataset.id = v.id;
       card.style.setProperty('--accent', v.color);
       card.innerHTML = '<div class="card-side card-back"></div><div class="card-side card-face"></div>';
-      card.lastChild.textContent = v.ref;
+      card.lastChild.textContent = keepBook(v.ref);
       if (v.id === state.last && !state.spinning) card.classList.add('is-drawn');
       deckEl.appendChild(card);
     });
@@ -282,7 +285,15 @@
     const face = $('.pull-face', pullEl);
     face.style.setProperty('--accent', v.color);
     $('.pf-sec', face).textContent = v.section;
-    $('.pf-ref', face).textContent = v.ref;
+    const ref = $('.pf-ref', face);
+    ref.textContent = keepBook(v.ref);
+    /* Shrink up to ~25% to keep the reference on one line; past that, let it
+       wrap (between book and chapter) at the smaller size. */
+    ref.style.setProperty('--fit', 1);
+    ref.style.whiteSpace = 'nowrap';
+    const room = ref.parentElement.clientWidth * 0.8;
+    if (room && ref.scrollWidth > room) ref.style.setProperty('--fit', Math.max(0.75, room / ref.scrollWidth).toFixed(3));
+    ref.style.whiteSpace = '';
     $('.pf-no', face).textContent = `No. ${byId.get(v.id) + 1} of ${verses.length}`;
   }
 
