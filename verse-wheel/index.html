@@ -176,7 +176,7 @@ body:has(dialog[open]) { overflow: hidden; }
   color: var(--body);
   font-size: 14px;
   line-height: 1.5;
-  min-height: 3em;
+  min-height: 1.5em;
 }
 
 .stats {
@@ -521,6 +521,14 @@ body:has(dialog[open]) { overflow: hidden; }
   .result-top::after { left: var(--sp-sm); }
   .result-body { padding: var(--sp-sm); }
 }
+/* Narrow screens: keep the wordmark inline with the header pills by
+   collapsing it to just the ampersand (overrides the shared wrap rule). */
+@media (max-width: 520px) {
+  .head-top { flex-wrap: nowrap; }
+  .head-top .eyebrow { order: 0; flex: 0 0 auto; font-size: 20px; letter-spacing: 0; }
+  .eb-word { display: none; }
+  .head-actions .back-link { padding: 0 12px; }
+}
 @media (max-width: 420px) {
   .segmented button { padding: 8px 10px; font-size: 12px; }
   .chip-grid { grid-template-columns: 1fr; }
@@ -532,7 +540,7 @@ body:has(dialog[open]) { overflow: hidden; }
 
   <header class="page-head">
     <div class="head-top">
-      <div class="eyebrow">Progress &amp; Perfection</div>
+      <div class="eyebrow" aria-label="Progress &amp; Perfection"><span class="eb-word">Progress </span>&amp;<span class="eb-word"> Perfection</span></div>
       <div class="head-actions">
       <a class="back-link" href="/app/">&larr; Verses</a>
       <a class="progress-pill" data-progress-pill href="/app/"></a>
@@ -543,7 +551,7 @@ body:has(dialog[open]) { overflow: hidden; }
       </div>
     </div>
     <h1>Verse Wheel</h1>
-    <p>Spin for a random memory verse, say it from memory, and peek at a hint or the full verse if you get stuck.</p>
+    <p>Spin to quiz yourself.</p>
   </header>
 
   <main>
