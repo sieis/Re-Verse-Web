@@ -211,6 +211,9 @@ button {
   text-transform: uppercase;
   color: var(--clay-text);
 }
+/* The wordmark doubles as the Home link. */
+a.wordmark { text-decoration: none; white-space: nowrap; flex: none; transition: color 0.15s var(--ease-out); }
+a.wordmark:hover { color: var(--ink); }
 
 h1 {
   font-family: var(--font-serif);
@@ -399,6 +402,7 @@ footer.social svg { width: 18px; height: 18px; }
    MEMORIZED PROGRESS (progress.js)
    ------------------------------------------------------------ */
 .head-actions { display: flex; align-items: center; gap: var(--sp-xxs); }
+.head-actions .back-link { height: 40px; padding: 0 18px; }
 
 .progress-pill {
   display: inline-flex;
@@ -684,10 +688,20 @@ button.progress-pill[aria-expanded="true"] { border-color: var(--primary); }
 .toast-title { font-family: var(--font-serif); font-size: 19px; font-weight: 600; }
 .toast-body { font-size: 14px; color: var(--body); margin-top: 2px; }
 
+/* Phones: a compact one-row header. The wordmark collapses to its
+   ampersand so it stays inline with the pills, and everything shrinks a step. */
 @media (max-width: 520px) {
-  .head-top { flex-wrap: wrap; }
-  .head-top .eyebrow { order: 2; flex: 1 1 100%; }
-  .head-actions { margin-left: auto; }
+  .wrap { padding-top: var(--sp-xs); }
+  .page-head { margin-bottom: var(--sp-md); }
+  .head-top { margin-bottom: var(--sp-sm); }
+  .eb-word { display: none; }
+  .eb-amp { font-family: var(--font-serif); font-size: 28px; line-height: 1; letter-spacing: 0; text-transform: none; }
+  .head-actions { gap: 6px; }
+  .head-actions .progress-pill,
+  .head-actions .wheel-link,
+  .head-actions .back-link { height: 36px; padding-left: 12px; padding-right: 12px; }
+  .head-actions .progress-pill { padding-left: 6px; }
+  .theme-toggle { width: 36px; height: 36px; }
   .pill-count { display: none; }
 }
 @media (max-width: 420px) {

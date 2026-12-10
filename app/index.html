@@ -334,7 +334,6 @@
   .popup-close:hover { border-color: var(--primary); color: var(--primary-text); }
 
   @media (max-width: 420px) {
-    .head-actions { gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
     .wheel-link { padding: 0 12px; }
     .panel-nav { flex-wrap: nowrap; }
     .panel-nav .segmented button { padding: 10px 12px; }
@@ -348,9 +347,8 @@
 
   <header class="page-head">
     <div class="head-top">
-      <div class="eyebrow">Progress &amp; Perfection</div>
+      <a class="eyebrow wordmark" href="/" aria-label="Progress &amp; Perfection home"><span class="eb-word">Progress </span><span class="eb-amp">&amp;</span><span class="eb-word"> Perfection</span></a>
       <div class="head-actions">
-      <a class="wheel-link" href="/">Home</a>
       <button type="button" class="progress-pill" data-progress-pill aria-expanded="false" aria-controls="progress-drawer"></button>
       <a class="wheel-link" href="/verse-wheel/">Verse Wheel</a>
       <button type="button" class="theme-toggle" aria-label="Switch to dark theme" aria-pressed="false">

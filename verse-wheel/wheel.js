@@ -576,15 +576,14 @@
     const seen = active.reduce((n, v) => n + (state.counts[v.id] ? 1 : 0), 0);
     $('[data-stat="spins"]').textContent = state.spins;
     $('[data-stat="seen"]').innerHTML = `${seen}<small> / ${N}</small>`;
-    $('[data-stat="round"]').textContent = state.round;
 
     const left = N - seenInRound();
     if (state.mode === 'random') {
-      modeNote.textContent = 'Every spin is independent, so the same verse can come up again, even back to back.';
+      modeNote.textContent = 'Any verse can come up, even back to back.';
     } else if (left === 0) {
-      modeNote.textContent = `Round ${state.round} is complete. The next spin starts round ${state.round + 1}.`;
+      modeNote.textContent = 'All seen. The next spin starts fresh.';
     } else {
-      modeNote.textContent = `No verse repeats until all ${N} have come up. ${left} left in round ${state.round}.`;
+      modeNote.textContent = `No repeats until all ${N} are seen. ${left} left.`;
     }
 
     resetBtn.disabled = state.spinning || (state.spins === 0 && state.removed.size === 0);
