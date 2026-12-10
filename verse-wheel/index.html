@@ -497,90 +497,23 @@ body:has(dialog[open]) { overflow: hidden; }
 .btn-ghost { background: var(--surface); }
 .btn-ghost:hover { border-color: var(--primary); color: var(--primary-text); }
 
-/* ===== DECK VIEW: the same verses as a grid of face-down cards ===== */
+/* ===== VIEW SWITCH ===== */
 /* view switcher lives in the header, sized to match the pills beside it */
 .head-actions .view-pick-toggle { padding: 3px; }
 .head-actions .view-pick-toggle button { height: 32px; padding: 0 14px; font-size: 13px; }
-.stage-visual { min-width: 0; }
 .stage-visual:not([data-view="wheel"]) .wheel-wrap,
-.stage-visual:not([data-view="deck"]) .deck,
 .stage-visual:not([data-view="stack"]) .stack-stage { display: none; }
+/* Wheel or deck, with the spin button right under it, sized to fit the
+   screen height so the button never needs a scroll. */
+.stage-visual {
+  display: grid;
+  gap: var(--sp-sm);
+  min-width: 0;
+  width: min(100%, max(280px, 100svh - 330px));
+  justify-self: center;
+}
+.stage-visual .spin-btn { padding: 16px var(--sp-md); font-size: 18px; }
 
-.deck {
-  --cols: 7;
-  display: grid;
-  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
-  gap: clamp(5px, 1.2vw, 9px);
-  padding: clamp(10px, 2vw, 18px);
-  border-radius: var(--r-xl);
-  background: var(--surface);
-  border: 1px solid var(--hairline);
-  box-shadow: var(--shadow-md);
-  perspective: 900px;
-  cursor: pointer;
-}
-.card {
-  position: relative;
-  aspect-ratio: 3 / 4;
-  transform-style: preserve-3d;
-  transition: transform 0.5s var(--ease-out);
-}
-.card-side {
-  position: absolute;
-  inset: 0;
-  border-radius: clamp(5px, 1vw, 9px);
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-}
-.card-back {
-  background: var(--accent);
-  box-shadow: var(--shadow-sm);
-  transition: filter 0.12s var(--ease-out), box-shadow 0.12s var(--ease-out);
-}
-/* inset frame + center pip, like a playing-card back */
-.card-back::before {
-  content: "";
-  position: absolute;
-  inset: 14%;
-  border: 1.5px solid rgba(255,255,255,0.45);
-  border-radius: 4px;
-}
-.card-back::after {
-  content: "";
-  position: absolute;
-  top: 50%; left: 50%;
-  width: 18%; aspect-ratio: 1;
-  transform: translate(-50%, -50%) rotate(45deg);
-  background: rgba(255,255,255,0.55);
-  border-radius: 2px;
-}
-.card.is-seen .card-back { filter: saturate(0.55) brightness(1.08); }
-.card-face {
-  transform: rotateY(180deg);
-  background: var(--surface);
-  border: 2px solid var(--accent);
-  display: grid;
-  place-items: center;
-  padding: 4px;
-  font-family: var(--font-serif);
-  font-size: clamp(7px, 1.15vw, 10.5px);
-  font-weight: 600;
-  line-height: 1.15;
-  text-align: center;
-  text-wrap: balance;
-  color: var(--ink);
-  overflow: hidden;
-}
-.card.is-lit { transform: translateY(-5px) scale(1.08); z-index: 2; transition-duration: 0.1s; }
-.card.is-lit .card-back {
-  filter: brightness(1.2);
-  box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--clay), var(--shadow-md);
-}
-.card.is-drawn { transform: rotateY(180deg) scale(1.12); z-index: 3; }
-.card.is-drawn .card-face { box-shadow: 0 0 0 3px var(--clay), var(--shadow-lg); }
-@media (prefers-reduced-motion: reduce) {
-  .card, .card.is-lit { transition: none; }
-}
 @media (max-width: 520px) {
   .head-top { gap: 6px; }
   .head-actions { gap: 5px; }
@@ -784,7 +717,7 @@ body:has(dialog[open]) { overflow: hidden; }
   .segmented button { padding: 9px 14px; font-size: 13px; }
   .readout { min-height: 96px; padding: var(--sp-xs) var(--sp-sm); }
   .readout-ref { font-size: 26px; }
-  .spin-btn { padding: 20px var(--sp-sm); font-size: 18px; }
+  .stage-visual .spin-btn { padding: 14px var(--sp-sm); font-size: 17px; }
   .tracker { margin-top: var(--sp-xl); }
   .result { padding: var(--sp-xs); }
   .result-top { height: 56px; }
@@ -807,8 +740,6 @@ body:has(dialog[open]) { overflow: hidden; }
       <div class="segmented view-pick-toggle" role="group" aria-label="Display">
         <button type="button" data-view="wheel" aria-pressed="true">Wheel</button>
         <div class="divider"></div>
-        <button type="button" data-view="deck" aria-pressed="false">Grid</button>
-        <div class="divider"></div>
         <button type="button" data-view="stack" aria-pressed="false">Deck</button>
       </div>
       <a class="back-link" href="/app/">Verses</a>
@@ -830,8 +761,8 @@ body:has(dialog[open]) { overflow: hidden; }
           <div class="wheel-clip"><canvas class="wheel" aria-hidden="true"></canvas></div>
           <div class="hub" aria-hidden="true"></div>
         </div>
-        <div class="deck" aria-hidden="true"><!-- rendered by wheel.js --></div>
         <div class="stack-stage" aria-hidden="true"><!-- rendered by wheel.js --></div>
+        <button type="button" class="spin-btn">Spin</button>
       </div>
 
       <div class="controls">
@@ -839,8 +770,6 @@ body:has(dialog[open]) { overflow: hidden; }
           <div class="readout-label">Ready</div>
           <div class="readout-ref">Press spin</div>
         </div>
-
-        <button type="button" class="spin-btn">Spin</button>
 
         <div class="segmented mode-toggle" role="group" aria-label="Selection mode">
           <button type="button" data-mode="random" aria-pressed="false">True Random</button>

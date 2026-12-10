@@ -54,7 +54,7 @@
   /* ===== STATE ===== */
   const state = {
     mode: 'norepeat',      // 'random' | 'norepeat'
-    view: 'wheel',         // 'wheel' | 'deck' (grid) | 'stack'
+    view: 'wheel',         // 'wheel' | 'stack' (deck)
     spinMs: DEFAULT_MS,    // 1000 | 3000
     counts: {},            // verse id -> times selected this session
     roundSeen: new Set(),  // verse ids seen in the current round (drives no-repeat)
@@ -85,7 +85,7 @@
       state.pending = byId.has(raw.pending) ? raw.pending : null;
       if (raw.mode === 'random' || raw.mode === 'norepeat') state.mode = raw.mode;
       if (SPEEDS[raw.spinMs]) state.spinMs = raw.spinMs;
-      if (['wheel', 'deck', 'stack'].includes(raw.view)) state.view = raw.view;
+      if (['wheel', 'stack'].includes(raw.view)) state.view = raw.view;
     } catch (e) { /* storage unavailable or corrupt — start fresh */ }
   }
 
@@ -110,7 +110,6 @@
   const $ = (sel, root = document) => root.querySelector(sel);
   const canvas = $('.wheel');
   const stageVisual = $('.stage-visual');
-  const deckEl = $('.deck');
   const stackEl = $('.stack-stage');
   const pointer = $('.pointer');
   const readout = $('.readout');
@@ -203,29 +202,12 @@
     return Math.min(N - 1, Math.floor(a / SLICE));
   }
 
-  /* ===== DECK VIEW =====
-     The same active verses as face-down cards. A draw lights cards one after
-     another, slowing down, then flips the chosen one. */
-  const isDeck = () => state.view !== 'wheel';   // both card views "draw" rather than "spin"
+  /* ===== VIEWS ===== */
+  const isDeck = () => state.view === 'stack';   // the deck "draws" rather than "spins"
   const verb = () => (isDeck() ? 'Draw' : 'Spin');
 
   /* "1 Peter 5:6-7" may wrap before the chapter, never inside the book name. */
   const keepBook = (ref) => ref.replace(/^(\d) /, '$1\u00a0');
-
-  function buildDeck() {
-    deckEl.innerHTML = '';
-    deckEl.style.setProperty('--cols', Math.ceil(Math.sqrt(N)));
-    active.forEach((v) => {
-      const card = document.createElement('div');
-      card.className = 'card';
-      card.dataset.id = v.id;
-      card.style.setProperty('--accent', v.color);
-      card.innerHTML = '<div class="card-side card-back"></div><div class="card-side card-face"></div>';
-      card.lastChild.textContent = keepBook(v.ref);
-      if (v.id === state.last && !state.spinning) card.classList.add('is-drawn');
-      deckEl.appendChild(card);
-    });
-  }
 
   function setView(view) {
     if (state.spinning) return;
@@ -499,12 +481,11 @@
       setReadout(v, { label: v.section, mode: 'final' });
       live.textContent = `Landed on ${v.ref}.`;
       render({ flash: v.id });
-      const pause = { wheel: 450, deck: 650, stack: 1000 }[state.view];
+      const pause = { wheel: 450, stack: 1000 }[state.view];
       setTimeout(() => showResult(v), reducedMotion.matches ? 0 : pause);
     };
 
     if (state.view === 'stack') { stackDraw(index, land); return; }
-    if (state.view === 'deck') { draw(index, land); return; }
 
     /* Land somewhere inside the target slice (not on an edge), after a few full turns. */
     const within = (0.2 + Math.random() * 0.6) * SLICE;
@@ -556,51 +537,6 @@
 
       if (x < 1) requestAnimationFrame(frame);
       else finish();
-    }
-    requestAnimationFrame(frame);
-  }
-
-  /* Light a run of random cards, each hop a little later than the last
-     (hop k at duration * (k/H)^2), ending on the target, then flip it. */
-  function draw(index, done) {
-    const cards = deckEl.children;
-    [...cards].forEach((c) => c.classList.remove('is-drawn', 'is-lit'));
-    setReadout(null, { label: 'Drawing', mode: 'spinning' });
-    const reveal = () => {
-      [...cards].forEach((c) => c.classList.remove('is-lit'));
-      cards[index].classList.add('is-drawn');
-      done();
-    };
-    if (reducedMotion.matches || N < 2) { setTimeout(reveal, 150); return; }
-
-    const hops = state.spinMs > 1000 ? 24 : 12;
-    const seq = [];
-    let prev = -1;
-    for (let k = 0; k < hops - 1; k++) {
-      let i;
-      do { i = Math.floor(Math.random() * N); } while (i === prev || (k === hops - 2 && i === index));
-      seq.push(i);
-      prev = i;
-    }
-    seq.push(index);
-
-    const duration = state.spinMs;
-    const t0 = performance.now();
-    let k = 0;
-    let lit = null;
-    function frame(now) {
-      const x = (now - t0) / duration;
-      while (k < seq.length && x >= Math.pow(k / (seq.length - 1), 2)) {
-        if (lit) lit.classList.remove('is-lit');
-        lit = cards[seq[k]];
-        lit.classList.add('is-lit');
-        const v = active[seq[k]];
-        readoutRef.textContent = v.ref;
-        readout.style.setProperty('--accent', v.color);
-        k++;
-      }
-      if (k < seq.length) requestAnimationFrame(frame);
-      else setTimeout(reveal, 260);       // let the last card sit lit for a beat before it turns
     }
     requestAnimationFrame(frame);
   }
@@ -777,7 +713,6 @@
   function updateWheel(message) {
     applyActive();
     buildTracker();
-    buildDeck();
     restStack();
     drawWheel();
     saveSession();
@@ -839,8 +774,6 @@
         li.classList.add('is-new');
       }
     });
-
-    [...deckEl.children].forEach((c) => c.classList.toggle('is-seen', state.roundSeen.has(c.dataset.id)));
 
     const seen = active.reduce((n, v) => n + (state.counts[v.id] ? 1 : 0), 0);
     $('[data-stat="spins"]').textContent = state.spins;
@@ -912,14 +845,12 @@
     loadSession();
     applyActive();
     buildTracker();
-    buildDeck();
     buildStack();
     setMode(state.mode);
     setSpinMs(state.spinMs);
     setView(state.view);
     document.querySelectorAll('.view-pick-toggle button')
       .forEach((btn) => btn.addEventListener('click', () => setView(btn.dataset.view)));
-    deckEl.addEventListener('click', spin);
     stackEl.addEventListener('click', spin);
 
     document.querySelectorAll('.mode-toggle button')
