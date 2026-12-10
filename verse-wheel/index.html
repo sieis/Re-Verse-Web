@@ -497,6 +497,92 @@ body:has(dialog[open]) { overflow: hidden; }
 .btn-ghost { background: var(--surface); }
 .btn-ghost:hover { border-color: var(--primary); color: var(--primary-text); }
 
+/* ===== DECK VIEW: the same verses as a grid of face-down cards ===== */
+.view-pick { display: flex; justify-content: center; margin-bottom: var(--sp-md); }
+.view-pick .segmented button { min-width: 110px; }
+.stage-visual { min-width: 0; }
+.stage-visual[data-view="deck"] .wheel-wrap { display: none; }
+.stage-visual[data-view="wheel"] .deck { display: none; }
+
+.deck {
+  --cols: 7;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  gap: clamp(5px, 1.2vw, 9px);
+  padding: clamp(10px, 2vw, 18px);
+  border-radius: var(--r-xl);
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  box-shadow: var(--shadow-md);
+  perspective: 900px;
+  cursor: pointer;
+}
+.card {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  transform-style: preserve-3d;
+  transition: transform 0.5s var(--ease-out);
+}
+.card-side {
+  position: absolute;
+  inset: 0;
+  border-radius: clamp(5px, 1vw, 9px);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.card-back {
+  background: var(--accent);
+  box-shadow: var(--shadow-sm);
+  transition: filter 0.12s var(--ease-out), box-shadow 0.12s var(--ease-out);
+}
+/* inset frame + center pip, like a playing-card back */
+.card-back::before {
+  content: "";
+  position: absolute;
+  inset: 14%;
+  border: 1.5px solid rgba(255,255,255,0.45);
+  border-radius: 4px;
+}
+.card-back::after {
+  content: "";
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 18%; aspect-ratio: 1;
+  transform: translate(-50%, -50%) rotate(45deg);
+  background: rgba(255,255,255,0.55);
+  border-radius: 2px;
+}
+.card.is-seen .card-back { filter: saturate(0.55) brightness(1.08); }
+.card-face {
+  transform: rotateY(180deg);
+  background: var(--surface);
+  border: 2px solid var(--accent);
+  display: grid;
+  place-items: center;
+  padding: 4px;
+  font-family: var(--font-serif);
+  font-size: clamp(8px, 1.5vw, 12px);
+  font-weight: 600;
+  line-height: 1.15;
+  text-align: center;
+  color: var(--ink);
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.card.is-lit { transform: translateY(-5px) scale(1.08); z-index: 2; transition-duration: 0.1s; }
+.card.is-lit .card-back {
+  filter: brightness(1.2);
+  box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--clay), var(--shadow-md);
+}
+.card.is-drawn { transform: rotateY(180deg) scale(1.12); z-index: 3; }
+.card.is-drawn .card-face { box-shadow: 0 0 0 3px var(--clay), var(--shadow-lg); }
+@media (prefers-reduced-motion: reduce) {
+  .card, .card.is-lit { transition: none; }
+}
+@media (max-width: 420px) {
+  .view-pick .segmented button { min-width: 90px; }
+}
+
 /* ===== RESPONSIVE ===== */
 @media (min-width: 1000px) {
   .stage {
@@ -545,11 +631,22 @@ body:has(dialog[open]) { overflow: hidden; }
   </header>
 
   <main>
+    <div class="view-pick">
+      <div class="segmented view-pick-toggle" role="group" aria-label="Display">
+        <button type="button" data-view="wheel" aria-pressed="true">Wheel</button>
+        <div class="divider"></div>
+        <button type="button" data-view="deck" aria-pressed="false">Deck</button>
+      </div>
+    </div>
+
     <section class="stage" aria-label="Verse wheel">
-      <div class="wheel-wrap">
-        <div class="pointer" aria-hidden="true"></div>
-        <div class="wheel-clip"><canvas class="wheel" aria-hidden="true"></canvas></div>
-        <div class="hub" aria-hidden="true"></div>
+      <div class="stage-visual" data-view="wheel">
+        <div class="wheel-wrap">
+          <div class="pointer" aria-hidden="true"></div>
+          <div class="wheel-clip"><canvas class="wheel" aria-hidden="true"></canvas></div>
+          <div class="hub" aria-hidden="true"></div>
+        </div>
+        <div class="deck" aria-hidden="true"><!-- rendered by wheel.js --></div>
       </div>
 
       <div class="controls">
