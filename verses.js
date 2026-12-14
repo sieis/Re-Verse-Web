@@ -253,5 +253,10 @@ const VERSES = [
     slug: "james-1-2-4", date: "Dec 07", section: "Perseverence",
     ref: "James 1:2-4", anchor: "Trials", translation: "ESV",
     words: ["Count","it","all","joy,","my","brothers,","when","you","meet","trials","of","various","kinds,","for","you","know","that","the","testing","of","your","faith","produces","steadfastness.","And","let","steadfastness","have","its","full","effect,","that","you","may","be","perfect","and","complete,","lacking","in","nothing."]
+  },
+  {
+    slug: "philippians-3-12-14", date: "Dec 14", section: "Perseverence",
+    ref: "Philippians 3:12-14", anchor: "Pursuit", translation: "ESV",
+    words: ["Not","that","I","have","already","obtained","this","or","am","already","perfect,","but","I","press","on","to","make","it","my","own,","because","Christ","Jesus","has","made","me","his","own.","Brothers,","I","do","not","consider","that","I","have","made","it","my","own.","But","one","thing","I","do:","forgetting","what","lies","behind","and","straining","forward","to","what","lies","ahead,","I","press","on","toward","the","goal","for","the","prize","of","the","upward","call","of","God","in","Christ","Jesus."]
   }
 ];
