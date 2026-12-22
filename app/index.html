@@ -392,7 +392,7 @@
   // ---------- flashcards ----------
   const progress = window.reverseProgress;
   const sections = progress.sections;
-  const artwork = ['mountain', 'dove', 'chain', 'book', 'shoe', 'strength', 'flower', 'clouds', 'hands', 'heart'];
+  const artwork = ['mountain', 'dove', 'chain', 'book', 'strength', 'hands', 'flower', 'clouds', 'heart', 'shoe'];
   let activeSection = null;              // index of the open theme panel, if any
   const themeGrid = document.getElementById('themeGrid');
   const panelContainer = document.getElementById('panelContainer');
@@ -902,8 +902,19 @@
   allVersesBtn.addEventListener('click', openAllVerses);
 
   renderThemeGrid();
+  // Keep previously shared theme links working. openTheme updates the URL.
+  const previousThemes = new Map([
+    ['Fearless and Free', 'Courage'],
+    ['Spirit and Truth', 'Faith'],
+    ['Grace for the Race', 'Strength'],
+    ['Doers of the Word', 'Obedience'],
+    ['Eternal Hope', 'Hope'],
+    ['Love in Practice', 'Love'],
+    ['Enduring Love', 'Endurance']
+  ]);
   const requestedTheme = new URLSearchParams(location.search).get('theme');
-  const themeIndex = sections.findIndex(s => s.name === requestedTheme);
+  const themeName = previousThemes.get(requestedTheme) ?? requestedTheme;
+  const themeIndex = sections.findIndex(s => s.name === themeName);
   if (themeIndex >= 0) openTheme(themeIndex);
 </script>
 </body>

@@ -873,60 +873,82 @@ dialog.is-in::backdrop { opacity: 1; }
 .hero-art img { display: block; inline-size: 100%; block-size: auto; }
 .hero-art { display: block; inline-size: 97%; justify-self: end; block-size: auto; transform: rotate(3deg); }
 
-/* A shelf of direct links into the library. */
+/* The theme links stay in normal reading order for keyboard navigation. */
 .theme-strip {
   display: flex;
   align-items: center;
-  padding-inline: clamp(.25rem, 1.5dvw, 2rem);
   background: var(--blue) url('/art/grain.svg');
   color: white;
   font-size: clamp(1.18rem, .25rem + 1.26dvw, 1.75rem);
   font-weight: 720;
   letter-spacing: -.04em;
 }
-.theme-strip button {
+.ticker-toggle {
+  display: none;
   flex: none;
-  display: grid;
+  order: 1;
   place-items: center;
-  inline-size: 2.5rem;
+  inline-size: 2.75rem;
   aspect-ratio: 1;
+  margin-inline: .65rem 1rem;
   border-radius: 50%;
   border: 1px solid currentColor;
 }
-.theme-strip button:disabled { opacity: .45; cursor: default; }
-.theme-strip button:hover:enabled { color: var(--blue); background: white; }
-.theme-strip button:focus-visible { outline-color: white; }
-.theme-strip svg { width: 1.25rem; stroke: currentColor; stroke-width: 2; fill: none; }
-.theme-links {
-  display: flex;
-  flex: auto;
-  align-items: center;
-  justify-content: safe center;
+.ticker-toggle:hover { color: var(--blue); background: white; }
+.ticker-toggle:focus-visible { outline-color: white; }
+.ticker-toggle svg { inline-size: 1.25rem; fill: currentColor; }
+.ticker-toggle:not(.is-paused) .play-icon,
+.ticker-toggle.is-paused .pause-icon { display: none; }
+.ticker-window {
+  flex: 1;
+  min-inline-size: 0;
   overflow-x: auto;
   overscroll-behavior-inline: contain;
-  scrollbar-width: none;
-  mask-image: linear-gradient(to right, transparent, black 1em, black calc(100% - 1em), transparent);
 }
-@media (prefers-reduced-motion: no-preference) {
-  .theme-links { scroll-behavior: smooth; }
+.theme-links {
+  position: relative;
+  display: flex;
+  inline-size: max-content;
+  min-inline-size: 100%;
 }
-.theme-strip a {
+.theme-links a {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: 1.15em;
-  padding: 1em 0 1em 1.15em;
-  white-space: nowrap;
+  justify-content: center;
+  flex: auto;
+  padding: 1em 2.15em 1em 1.15em;
   text-decoration: none;
+  transform: translateX(0);
 }
-.theme-strip a:last-child { padding-inline-end: 1.15em; }
-.theme-strip a:not(:last-child)::after {
+.theme-links a::after {
   content: "";
+  position: absolute;
+  inset-inline-end: 0;
   background: url('/art/burst.svg') center / cover;
-  inline-size: 1.05em;
+  inline-size: 1em;
   aspect-ratio: 1;
 }
-.theme-strip a:hover { text-decoration: underline; text-underline-offset: .17em; }
-.theme-strip a:focus-visible { outline: 2px dashed white; outline-offset: -4px; }
+.theme-links a:hover { text-decoration: underline; text-underline-offset: .17em; }
+.theme-links a:focus-visible { outline: 2px dashed white; outline-offset: -4px; }
+@keyframes theme-ticker {
+  from { transform: translateX(calc(var(--distance) - var(--end))); }
+  to { transform: translateX(calc(-1 * var(--end))); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .theme-strip:has(.theme-links a) .ticker-toggle { display: grid; }
+  .ticker-window:not(:has(:focus-visible)) {
+    overflow: clip;
+    mask-image: linear-gradient(to right, transparent, black 1em, black calc(100% - 1em), transparent);
+    /* Leave room offscreen for the widest link to wrap, even on wide screens. */
+    .theme-links { min-inline-size: max(125%, 100% + 11em); }
+    .theme-links a { animation: theme-ticker var(--duration) linear var(--delay) infinite; }
+  }
+  .ticker-toggle.is-paused + .ticker-window .theme-links a { animation-play-state: paused; }
+  @media (hover: hover) {
+    .ticker-window:hover .theme-links a { animation-play-state: paused; }
+  }
+}
 
 .tutorial { gap: 6%; padding-block-start: clamp(4rem, 7dvw, 7rem); }
 .tutorial h2 { font-size: clamp(2.25rem, 1rem + 3.5dvw, 4.3rem); }
@@ -993,7 +1015,7 @@ dialog.is-in::backdrop { opacity: 1; }
   .eyebrow { font-size: .73rem; }
   .hero-actions { margin-block-start: 1.4rem; }
   .hero-actions a { font-size: clamp(.845rem, .5rem + 1.45dvw, 1rem); flex: 1 0 auto; }
-  .theme-strip { font-size: 1.07rem; padding-inline: .6rem; }
+  .theme-strip { font-size: 1.07rem; }
   .hero-art { inline-size: 94%; justify-self: center; }
 }
 @media (max-width: 23rem) {

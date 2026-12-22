@@ -76,13 +76,15 @@
   </section>
 
   <nav class="theme-strip" aria-label="Browse verses by theme">
-    <button type="button" aria-label="Previous themes" disabled>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+    <button type="button" class="ticker-toggle" aria-label="Pause theme ticker">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path class="pause-icon" d="M6 4h4v16H6zM14 4h4v16h-4z"/>
+        <path class="play-icon" d="M6 3l15 9-15 9z"/>
+      </svg>
     </button>
-    <div class="theme-links"></div>
-    <button type="button" aria-label="Next themes">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-    </button>
+    <div class="ticker-window">
+      <div class="theme-links"></div>
+    </div>
   </nav>
 
   <section class="wrap tutorial" id="how-it-works" aria-labelledby="guide">
@@ -164,16 +166,32 @@
     strip.appendChild(link);
   }
 
-  const [prev, next] = document.querySelectorAll('.theme-strip button');
-  function updateArrows() {
-    prev.disabled = strip.scrollLeft <= 1;
-    next.disabled = strip.scrollLeft + strip.clientWidth >= strip.scrollWidth - 1;
+  // Wrap each link just after it clears the left edge. One set of links
+  // keeps keyboard navigation in reading order, with no duplicate targets.
+  const speed = 48; // CSS pixels per second
+  function sizeTicker() {
+    const width = strip.offsetWidth;
+    const ends = Array.from(strip.children, link => link.offsetLeft + link.offsetWidth);
+    strip.style.setProperty('--distance', width + 'px');
+    strip.style.setProperty('--duration', width / speed + 's');
+    ends.forEach((end, i) => {
+      strip.children[i].style.setProperty('--end', end + 'px');
+      strip.children[i].style.setProperty('--delay', (end - width) / speed + 's');
+    });
   }
-  strip.addEventListener('scroll', updateArrows);
-  new ResizeObserver(updateArrows).observe(strip);
-  document.fonts.ready.then(updateArrows);
-  prev.addEventListener('click', () => strip.scrollBy(-strip.clientWidth * .8, 0));
-  next.addEventListener('click', () => strip.scrollBy(strip.clientWidth * .8, 0));
+  new ResizeObserver(sizeTicker).observe(strip);
+  document.fonts.ready.then(sizeTicker);
+  strip.addEventListener('focusin', ({ target }) => {
+    if (target.matches(':focus-visible')) {
+      target.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    }
+  });
+
+  const tickerToggle = document.querySelector('.ticker-toggle');
+  tickerToggle.addEventListener('click', () => {
+    const paused = tickerToggle.classList.toggle('is-paused');
+    tickerToggle.setAttribute('aria-label', paused ? 'Play theme ticker' : 'Pause theme ticker');
+  });
 
   const video = document.querySelector('.tutorial-video');
   video.querySelector('button').addEventListener('click', () => {

@@ -19,13 +19,13 @@ Anyone memorizing Bible verses — individually or as part of a group study.
 
 ## Pages
 
-- **Home** (`/`): signup for weekly verse reminders, links to practice by theme, and a tutorial video.
+- **Home** (`/`): signup for weekly verse reminders, a scrolling ticker that links to each theme, and a tutorial video.
 - **Library** (`/app/`): the verse flashcards (formerly the home page).
 - **Verse Wheel** (`/verse-wheel/`): random verse spinner.
 
 ## Reading plan
 
-The ten themes follow the [year of verses](https://github.com/sieis/progress-and-perfection-scheduled/blob/main/Progress_and_Perfection_Year_of_Verses.md). Weeks 1–45 form nine groups of five. **Enduring Love** covers weeks 46–52 and ends with Hebrews 12:1–2. The library, progress levels and quiz share the section order from `verses.js`. Existing checkmarks stay attached to the same verses. Level numbers can change as the app recalculates completed themes.
+The ten themes follow the [year of verses](https://github.com/sieis/progress-and-perfection-scheduled/blob/main/Progress_and_Perfection_Year_of_Verses.md). Weeks 1–45 form nine groups of five. **Endurance** covers weeks 46–52 and ends with Hebrews 12:1–2. The library, progress levels and quiz share the section order from `verses.js`. Existing checkmarks stay attached to the same verses. Level numbers can change as the app recalculates completed themes.
 
 ## Memorized progress
 

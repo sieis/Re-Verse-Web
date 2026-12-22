@@ -19,8 +19,8 @@ function loadProgress(saved = {}) {
 test('ten themes cover 52 distinct weeks in scheduled order', () => {
   const { sections } = loadProgress();
   const plan = [
-    'Foundation', 'Fearless and Free', 'Freedom', 'Spirit and Truth', 'Grace for the Race',
-    'Doers of the Word', 'Renewal', 'Eternal Hope', 'Love in Practice', 'Enduring Love'
+    'Foundation', 'Courage', 'Freedom', 'Faith', 'Strength',
+    'Obedience', 'Renewal', 'Hope', 'Love', 'Endurance'
   ];
   assert.deepEqual(Array.from(sections, s => s.name), plan);
   assert.deepEqual(Array.from(sections, s => s.verses.length), [5, 5, 5, 5, 5, 5, 5, 5, 5, 7]);
@@ -40,7 +40,7 @@ test('saved marks survive regrouping and levels follow the new boundaries', () =
   assert.equal(progress.stats().sections[1].done, 3);
   progress.replaceAll(marks(51));
   assert.equal(progress.stats().level, 9);
-  assert.equal(progress.stats().next.name, 'Enduring Love');
+  assert.equal(progress.stats().next.name, 'Endurance');
   progress.replaceAll(marks(52));
   assert.equal(progress.stats().level, 10);
   assert.equal(progress.stats().next, null);
