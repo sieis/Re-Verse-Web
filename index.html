@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Scripture Memory — Progress &amp; Perfection</title>
-<meta name="description" content="One passage, every week, all year. A free scripture memory tool: flip through themed Bible verse flashcards, or spin the Verse Wheel for a random one.">
+<title>Re-Verse — Scripture Memory Challenge · Progress &amp; Perfection</title>
+<meta name="description" content="Join the Progress &amp; Perfection email list for weekly Scripture memory reminders. Practice all 52 passages with Re-Verse flashcards and the Verse Wheel.">
 <link rel="canonical" href="https://re-verse-web.netlify.app/">
-<meta name="theme-color" content="#faf8f5">
+<meta name="theme-color" content="#faf8f1">
 <meta property="og:title" content="Scripture Memory — Progress &amp; Perfection">
-<meta property="og:description" content="One passage, every week, all year.">
+<meta property="og:description" content="Get weekly verse reminders from Progress &amp; Perfection and practice with Re-Verse all year.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://re-verse-web.netlify.app/">
 <meta property="og:image" content="https://re-verse-web.netlify.app/my-favicon/twitterimg.png">
@@ -16,56 +16,125 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Scripture Memory — Progress &amp; Perfection">
-<meta name="twitter:description" content="One passage, every week, all year.">
+<meta name="twitter:description" content="Get weekly verse reminders from Progress &amp; Perfection and practice with Re-Verse all year.">
 <meta name="twitter:image" content="https://re-verse-web.netlify.app/my-favicon/twitterimg.png">
 <link rel="icon" type="image/png" href="/my-favicon/favicon-96x96.png" sizes="96x96" />
 <link rel="icon" type="image/svg+xml" href="/my-favicon/favicon.svg" />
 <link rel="shortcut icon" href="/my-favicon/favicon.ico" />
 <link rel="apple-touch-icon" sizes="180x180" href="/my-favicon/apple-touch-icon.png" />
 <link rel="manifest" href="/my-favicon/site.webmanifest" />
-<link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/dm-sans-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/fraunces-latin-italic.woff2" as="font" type="font/woff2" crossorigin>
 <script src="/theme.js"></script>
 <link rel="stylesheet" href="/styles.css">
-<style>
-  .wheel-link {
-    display: inline-flex; white-space: nowrap; align-items: center; height: 40px; padding: 0 18px;
-    border: 1px solid var(--hairline); border-radius: var(--r-pill); background: var(--surface);
-    box-shadow: var(--shadow-sm); color: var(--body); font-size: 14px; font-weight: 600; text-decoration: none;
-    transition: color 0.15s ease, border-color 0.15s ease;
-  }
-  .wheel-link:hover { color: var(--ink); border-color: var(--hairline-strong); }
-</style>
 </head>
 <body>
-<div class="wrap is-hero">
-
-  <header class="page-head" style="margin-bottom: 0">
-    <div class="head-top">
-      <a class="eyebrow wordmark" href="/" aria-label="Progress &amp; Perfection home"><span class="eb-word">Progress </span><span class="eb-amp">&amp;</span><span class="eb-word"> Perfection</span></a>
-      <div class="head-actions">
-        <a class="progress-pill" data-progress-pill href="/app/"></a>
-        <a class="wheel-link" href="/verse-wheel/">Quiz</a>
-        <button type="button" class="theme-toggle" aria-label="Switch to dark theme" aria-pressed="false">
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-        </button>
-      </div>
+<header class="site-header">
+  <div class="wrap head-top">
+    <a class="wordmark" href="/" aria-label="Re-Verse home">
+      <svg viewBox="0 0 48 42" fill="currentColor" aria-hidden="true">
+        <path d="M22.8 24C18 18 10 16 4 16v18c7 0 14 2 18.8 6V24ZM25.2 24C30 18 38 16 44 16v18c-7 0-14 2-18.8 6V24Z"/>
+        <path d="M24 2v12M12 6l5.5 9M36 6l-5.5 9" fill="none" stroke="currentColor" stroke-width="3.8"/>
+      </svg>
+      Re-Verse
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/" aria-current="page">Home</a>
+      <a href="/app/">Verse Library</a>
+      <a href="/verse-wheel/">Quiz</a>
+      <a href="/#how-it-works">How it works</a>
+    </nav>
+    <div class="head-actions">
+      <a class="progress-pill" data-progress-pill href="/app/"></a>
+      <button type="button" class="theme-toggle" aria-label="Switch to dark theme" aria-pressed="false">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
     </div>
-  </header>
+  </div>
+</header>
 
-  <main class="home-hero">
+<main>
+  <section class="wrap home-hero" aria-labelledby="challenge">
     <div class="hero-copy">
-      <h1>Scripture Memory Challenge</h1>
-      <p class="lede">One passage, every week, all year. Flip through themed verse flashcards, spin the Verse Wheel to quiz yourself, and track the verses you've memorized.</p>
+      <p class="eyebrow">Progress &amp; Perfection</p>
+      <h1 id="challenge">Scripture<br> Memory<br> <em>Challenge</em></h1>
+      <p class="lede">One verse a week, all year. Sign up below for weekly email reminders from Progress &amp; Perfection, then practice each verse here with Re-Verse.</p>
       <div class="hero-actions">
-        <a class="hero-cta" href="/app/">Start memorizing</a>
-        <a class="hero-secondary" href="/verse-wheel/">or spin the Verse Wheel</a>
+        <a class="hero-cta" href="#subscribe">Join the email list
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg>
+        </a>
+        <a class="hero-secondary" href="/app/">Start memorizing
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+        </a>
       </div>
     </div>
-    <div class="hero-media is-video">
-      <iframe src="https://www.youtube-nocookie.com/embed/-067VT4YJ3M" title="How to use Re-Verse" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    <picture class="hero-art">
+      <source media="(max-width: 62rem)" type="image/avif" srcset="/art/scripture-small.avif">
+      <img src="/art/scripture.webp" alt="" width="1200" height="1200" fetchpriority="high">
+    </picture>
+  </section>
+
+  <nav class="theme-strip" aria-label="Browse verses by theme">
+    <button type="button" class="ticker-toggle" aria-label="Pause theme ticker">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path class="pause-icon" d="M6 4h4v16H6zM14 4h4v16h-4z"/>
+        <path class="play-icon" d="M6 3l15 9-15 9z"/>
+      </svg>
+    </button>
+    <div class="ticker-window">
+      <div class="theme-links"></div>
     </div>
-  </main>
+  </nav>
+
+  <section class="wrap tutorial" id="how-it-works" aria-labelledby="guide">
+    <div>
+      <h2 id="guide">How it <em>works</em></h2>
+      <ol>
+        <li><a href="#subscribe">Join the Progress &amp; Perfection email list</a> for a reminder each week with your next verse.</li>
+        <li>Find the verse in the <a href="/app/">library</a>. Say it out loud, then reveal the passage to check yourself.</li>
+        <li>Mark it memorized and <a href="/verse-wheel/">spin the Verse Wheel</a> to review past verses.</li>
+      </ol>
+    </div>
+    <div class="tutorial-video">
+      <button type="button" aria-label="Watch the tutorial on how to use Re-Verse">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="currentColor"/><path d="M26 19v26l20-13Z" fill="#141413"/></svg>
+        Watch the tutorial
+      </button>
+      <template>
+        <iframe src="https://www.youtube-nocookie.com/embed/-067VT4YJ3M?autoplay=1" title="How to use Re-Verse" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </template>
+    </div>
+  </section>
+</main>
+
+<div class="wrap">
+  <section class="subscribe" id="subscribe" tabindex="-1">
+    <p class="eyebrow">Progress &amp; Perfection</p>
+    <h2>Get the <em>weekly verse</em></h2>
+    <p class="subscribe-text">Sign up below and we’ll email you each week with the next verse to memorize in the 52-week plan. You’ll also receive daily reflections on faith and recovery.</p>
+    <div class="subscribe-form">
+      <script>
+        // Beehiiv creates its iframe asynchronously without an accessible title.
+        // Observe only this container so replacements receive a title as well.
+        (() => {
+          const container = document.currentScript.parentElement;
+          const titleFrames = () => {
+            container.querySelectorAll('iframe').forEach(frame => {
+              if (!frame.title.trim()) {
+                frame.title = 'Subscribe to Progress and Perfection';
+              }
+            });
+          };
+          new MutationObserver(titleFrames).observe(container, {
+            childList: true, subtree: true
+          });
+          titleFrames();
+        })();
+      </script>
+      <script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="8a24cf25-a181-44c7-a2c6-5a18144d1e4d"></script>
+    </div>
+  </section>
 
   <footer class="social">
     <a href="https://x.com/EamonnCottrell" aria-label="X (Twitter)" target="_blank" rel="noopener">
@@ -82,41 +151,60 @@
     </a>
   </footer>
 
-  <div class="subscribe">
-    <p class="subscribe-text">Subscribe to Progress and Perfection, a recovery-themed, Christian-flavored daily reflection</p>
-    <script>
-      // Beehiiv creates its iframe asynchronously without an accessible title.
-      // Observe only this container so replacements receive a title as well.
-      (() => {
-        const container = document.currentScript.parentElement;
-        const titleFrames = () => {
-          container.querySelectorAll('iframe').forEach(frame => {
-            if (!frame.title.trim()) {
-              frame.title = 'Subscribe to Progress and Perfection';
-            }
-          });
-        };
-        new MutationObserver(titleFrames).observe(container, {
-          childList: true, subtree: true
-        });
-        titleFrames();
-      })();
-    </script>
-    <script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="8a24cf25-a181-44c7-a2c6-5a18144d1e4d"></script>
-  </div>
-
   <p class="translation-notice">Unless noted otherwise, verses are quoted from The Holy Bible, English Standard Version&reg; (ESV&reg;), copyright &copy; 2001 by Crossway, a publishing ministry of Good News Publishers. Used by permission. Some passages are quoted from the New International Version&reg; (NIV&reg;), copyright &copy; 1973, 1978, 1984, 2011 by Biblica, Inc.&trade; Used by permission.</p>
 
 </div>
 
 <script src="/verses.js"></script>
 <script src="/progress.js"></script>
+<script>
+  const strip = document.querySelector('.theme-links');
+  for (const section of window.reverseProgress.sections) {
+    const link = document.createElement('a');
+    link.href = '/app/?theme=' + encodeURIComponent(section.name);
+    link.textContent = section.name;
+    strip.appendChild(link);
+  }
+
+  // Wrap each link just after it clears the left edge. One set of links
+  // keeps keyboard navigation in reading order, with no duplicate targets.
+  const speed = 48; // CSS pixels per second
+  function sizeTicker() {
+    const width = strip.offsetWidth;
+    const ends = Array.from(strip.children, link => link.offsetLeft + link.offsetWidth);
+    strip.style.setProperty('--distance', width + 'px');
+    strip.style.setProperty('--duration', width / speed + 's');
+    ends.forEach((end, i) => {
+      strip.children[i].style.setProperty('--end', end + 'px');
+      strip.children[i].style.setProperty('--delay', (end - width) / speed + 's');
+    });
+  }
+  new ResizeObserver(sizeTicker).observe(strip);
+  document.fonts.ready.then(sizeTicker);
+  strip.addEventListener('focusin', ({ target }) => {
+    if (target.matches(':focus-visible')) {
+      target.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    }
+  });
+
+  const tickerToggle = document.querySelector('.ticker-toggle');
+  tickerToggle.addEventListener('click', () => {
+    const paused = tickerToggle.classList.toggle('is-paused');
+    tickerToggle.setAttribute('aria-label', paused ? 'Play theme ticker' : 'Pause theme ticker');
+  });
+
+  const video = document.querySelector('.tutorial-video');
+  video.querySelector('button').addEventListener('click', () => {
+    video.replaceChildren(video.querySelector('template').content);
+    video.querySelector('iframe').focus();
+  });
+</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebSite",
   "name": "Scripture Memory — Progress & Perfection",
-  "description": "One passage, every week, all year. A free scripture memory tool: flip through themed Bible verse flashcards, or spin the Verse Wheel for a random one.",
+  "description": "Join the Progress & Perfection email list for weekly Scripture memory reminders. Practice all 52 passages with Re-Verse flashcards and the Verse Wheel.",
   "url": "https://re-verse-web.netlify.app/",
   "inLanguage": "en"
 }

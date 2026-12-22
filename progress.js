@@ -16,7 +16,6 @@
   if (typeof VERSES === 'undefined') return;
 
   const KEY = 'reverse-progress-v1';
-  const SECTION_COLOR_COUNT = 7;
   const listeners = new Set();
 
   /* Sections in verses.js order, with the same colors the library and wheel use. */
@@ -25,8 +24,9 @@
   VERSES.forEach((v) => {
     let sec = sections.find((s) => s.name === v.section);
     if (!sec) {
-      sec = { index: sections.length, name: v.section,
-        color: `var(--sec-${(sections.length % SECTION_COLOR_COUNT) + 1})`, verses: [] };
+      const index = sections.length;
+      const token = `--sec-${index + 1}`;
+      sec = { index, name: v.section, token, color: `var(${token}, var(--sec-1))`, verses: [] };
       sections.push(sec);
     }
     sec.verses.push(v);
@@ -211,6 +211,7 @@
   }
 
   window.reverseProgress = {
+    sections,
     has,
     all: () => ({ ...marks }),
     replaceAll,

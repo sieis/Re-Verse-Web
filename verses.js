@@ -35,27 +35,27 @@ const VERSES = [
     words: ["Little","children,","you","are","from","God","and","have","overcome","them,","for","he","who","is","in","you","is","greater","than","he","who","is","in","the","world."]
   },
   {
-    slug: "psalm-27-1", date: "Feb 09", section: "Foundation",
+    slug: "psalm-27-1", date: "Feb 09", section: "Courage",
     ref: "Psalm 27:1", anchor: "Dauntless", translation: "ESV",
     words: ["The","LORD","is","my","light","and","my","salvation;","whom","shall","I","fear?","The","LORD","is","the","stronghold","of","my","life;","of","whom","shall","I","be","afraid?"]
   },
   {
-    slug: "isaiah-41-10", date: "Feb 16", section: "Foundation",
+    slug: "isaiah-41-10", date: "Feb 16", section: "Courage",
     ref: "Isaiah 41:10", anchor: "Confidence", translation: "ESV",
     words: ["Fear","not,","for","I","am","with","you;","be","not","dismayed,","for","I","am","your","God;","I","will","strengthen","you,","I","will","help","you,","I","will","uphold","you","with","my","righteous","right","hand."]
   },
   {
-    slug: "jeremiah-29-11", date: "Feb 23", section: "Foundation",
+    slug: "jeremiah-29-11", date: "Feb 23", section: "Courage",
     ref: "Jeremiah 29:11", anchor: "Hope", translation: "ESV",
     words: ["For","I","know","the","plans","I","have","for","you,","declares","the","LORD,","plans","for","welfare","and","not","for","evil,","to","give","you","a","future","and","a","hope."]
   },
   {
-    slug: "romans-6-6", date: "Mar 02", section: "Freedom",
+    slug: "romans-6-6", date: "Mar 02", section: "Courage",
     ref: "Romans 6:6", anchor: "Release", translation: "ESV",
     words: ["We","know","that","our","old","self","was","crucified","with","him","in","order","that","the","body","of","sin","might","be","brought","to","nothing,","so","that","we","would","no","longer","be","enslaved","to","sin."]
   },
   {
-    slug: "romans-8-1", date: "Mar 09", section: "Freedom",
+    slug: "romans-8-1", date: "Mar 09", section: "Courage",
     ref: "Romans 8:1", anchor: "Relief", translation: "ESV",
     words: ["There","is","therefore","now","no","condemnation","for","those","who","are","in","Christ","Jesus."]
   },
@@ -85,87 +85,87 @@ const VERSES = [
     words: ["The","mouth","of","the","righteous","utters","wisdom,","and","his","tongue","speaks","justice.","The","law","of","his","God","is","in","his","heart;","his","steps","do","not","slip."]
   },
   {
-    slug: "2-timothy-1-6-7", date: "Apr 20", section: "Freedom",
+    slug: "2-timothy-1-6-7", date: "Apr 20", section: "Faith",
     ref: "2 Timothy 1:6-7", anchor: "Spirit", translation: "ESV",
     words: ["For","this","reason","I","remind","you","to","fan","into","flame","the","gift","of","God,","which","is","in","you","through","the","laying","on","of","my","hands,","for","God","gave","us","a","spirit","not","of","fear","but","of","power","and","love","and","self-control."]
   },
   {
-    slug: "psalm-23-4", date: "Apr 27", section: "God's Presence",
+    slug: "psalm-23-4", date: "Apr 27", section: "Faith",
     ref: "Psalm 23:4", anchor: "Beam", translation: "ESV",
     words: ["Even","though","I","walk","through","the","valley","of","the","shadow","of","death,","I","will","fear","no","evil,","for","you","are","with","me;","your","rod","and","your","staff,","they","comfort","me."]
   },
   {
-    slug: "john-8-31-32", date: "May 04", section: "God's Presence",
+    slug: "john-8-31-32", date: "May 04", section: "Faith",
     ref: "John 8:31-32", anchor: "Truth", translation: "ESV",
     words: ["So","Jesus","said","to","the","Jews","who","had","believed","him,","“If","you","abide","in","my","word,","you","are","truly","my","disciples,","and","you","will","know","the","truth,","and","the","truth","will","set","you","free.”"]
   },
   {
-    slug: "philippians-1-6", date: "May 11", section: "God's Presence",
+    slug: "philippians-1-6", date: "May 11", section: "Faith",
     ref: "Philippians 1:6", anchor: "Completion", translation: "ESV",
     words: ["And","I","am","sure","of","this,","that","he","who","began","a","good","work","in","you","will","bring","it","to","completion","at","the","day","of","Jesus","Christ."]
   },
   {
-    slug: "1-thessalonians-5-16-18", date: "May 18", section: "God's Presence",
+    slug: "1-thessalonians-5-16-18", date: "May 18", section: "Faith",
     ref: "1 Thessalonians 5:16-18", anchor: "Will", translation: "ESV",
     words: ["Rejoice","always,","pray","without","ceasing,","give","thanks","in","all","circumstances;","for","this","is","the","will","of","God","in","Christ","Jesus","for","you."]
   },
   {
-    slug: "1-corinthians-9-24-25", date: "May 25", section: "God's Presence",
+    slug: "1-corinthians-9-24-25", date: "May 25", section: "Strength",
     ref: "1 Corinthians 9:24-25", anchor: "Prize", translation: "ESV",
     words: ["Do","you","not","know","that","in","a","race","all","the","runners","run,","but","only","one","receives","the","prize?","So","run","that","you","may","obtain","it.","Every","athlete","exercises","self-control","in","all","things.","They","do","it","to","receive","a","perishable","wreath,","but","we","an","imperishable."]
   },
   {
-    slug: "1-corinthians-9-26-27", date: "Jun 01", section: "God's Presence",
+    slug: "1-corinthians-9-26-27", date: "Jun 01", section: "Strength",
     ref: "1 Corinthians 9:26-27", anchor: "Discipline", translation: "ESV",
     words: ["So","I","do","not","run","aimlessly;","I","do","not","box","as","one","beating","the","air.","But","I","discipline","my","body","and","keep","it","under","control,","lest","after","preaching","to","others","I","myself","should","be","disqualified."]
   },
   {
-    slug: "isaiah-43-2", date: "Jun 08", section: "God's Presence",
+    slug: "isaiah-43-2", date: "Jun 08", section: "Strength",
     ref: "Isaiah 43:2", anchor: "Reliance", translation: "ESV",
     words: ["When","you","pass","through","the","waters,","I","will","be","with","you;","and","through","the","rivers,","they","shall","not","overwhelm","you;","when","you","walk","through","fire","you","shall","not","be","burned,","and","the","flame","shall","not","consume","you."]
   },
   {
-    slug: "hebrews-13-5-6", date: "Jun 15", section: "God's Presence",
+    slug: "hebrews-13-5-6", date: "Jun 15", section: "Strength",
     ref: "Hebrews 13:5-6", anchor: "Contentment", translation: "ESV",
     words: ["Keep","your","life","free","from","love","of","money,","and","be","content","with","what","you","have,","for","he","has","said,","“I","will","never","leave","you","nor","forsake","you.”","So","we","can","confidently","say,","“The","Lord","is","my","helper;","I","will","not","fear;","what","can","man","do","to","me?”"]
   },
   {
-    slug: "2-corinthians-12-9", date: "Jun 22", section: "Strength in Weakness",
+    slug: "2-corinthians-12-9", date: "Jun 22", section: "Strength",
     ref: "2 Corinthians 12:9", anchor: "Perfection", translation: "ESV",
     words: ["But","he","said","to","me,","“My","grace","is","sufficient","for","you,","for","my","power","is","made","perfect","in","weakness.”","Therefore","I","will","boast","all","the","more","gladly","of","my","weaknesses,","so","that","the","power","of","Christ","may","rest","upon","me."]
   },
   {
-    slug: "philippians-4-8-9", date: "Jun 29", section: "Strength in Weakness",
+    slug: "philippians-4-8-9", date: "Jun 29", section: "Obedience",
     ref: "Philippians 4:8-9", anchor: "Excellence", translation: "ESV",
     words: ["Finally,","brothers,","whatever","is","true,","whatever","is","honorable,","whatever","is","just,","whatever","is","pure,","whatever","is","lovely,","whatever","is","commendable,","if","there","is","any","excellence,","if","there","is","anything","worthy","of","praise,","think","about","these","things.","What","you","have","learned","and","received","and","heard","and","seen","in","me—","practice","these","things,","and","the","God","of","peace","will","be","with","you."]
   },
   {
-    slug: "james-1-22-24", date: "Jul 06", section: "Strength in Weakness",
+    slug: "james-1-22-24", date: "Jul 06", section: "Obedience",
     ref: "James 1:22-24", anchor: "Doers", translation: "ESV",
     words: ["But","be","doers","of","the","word,","and","not","hearers","only,","deceiving","yourselves.","For","if","anyone","is","a","hearer","of","the","word","and","not","a","doer,","he","is","like","a","man","who","looks","intently","at","his","natural","face","in","a","mirror.","For","he","looks","at","himself","and","goes","away","and","at","once","forgets","what","he","was","like."]
   },
   {
-    slug: "james-1-25", date: "Jul 13", section: "Strength in Weakness",
+    slug: "james-1-25", date: "Jul 13", section: "Obedience",
     ref: "James 1:25", anchor: "Action", translation: "ESV",
     words: ["But","the","one","who","looks","into","the","perfect","law,","the","law","of","liberty,","and","perseveres,","being","no","hearer","who","forgets","but","a","doer","who","acts,","he","will","be","blessed","in","his","doing."]
   },
   {
-    slug: "1-corinthians-15-56-57", date: "Jul 20", section: "Strength in Weakness",
+    slug: "1-corinthians-15-56-57", date: "Jul 20", section: "Obedience",
     ref: "1 Corinthians 15:56-57", anchor: "Sting", translation: "ESV",
     words: ["The","sting","of","death","is","sin,","and","the","power","of","sin","is","the","law.","But","thanks","be","to","God,","who","gives","us","the","victory","through","our","Lord","Jesus","Christ."]
   },
   {
-    slug: "hebrews-4-12-13", date: "Jul 27", section: "Strength in Weakness",
+    slug: "hebrews-4-12-13", date: "Jul 27", section: "Obedience",
     ref: "Hebrews 4:12-13", anchor: "Activate", translation: "ESV",
     words: ["For","the","word","of","God","is","living","and","active,","sharper","than","any","two-edged","sword,","piercing","to","the","division","of","soul","and","of","spirit,","of","joints","and","of","marrow,","and","discerning","the","thoughts","and","intentions","of","the","heart.","And","no","creature","is","hidden","from","his","sight,","but","all","are","naked","and","exposed","to","the","eyes","of","him","to","whom","we","must","give","account."]
   },
   {
-    slug: "1-peter-5-6-7", date: "Aug 03", section: "Strength in Weakness",
+    slug: "1-peter-5-6-7", date: "Aug 03", section: "Renewal",
     ref: "1 Peter 5:6-7", anchor: "Humble", translation: "ESV",
     words: ["Humble","yourselves,","therefore,","under","the","mighty","hand","of","God","so","that","at","the","proper","time","he","may","exalt","you,","casting","all","your","anxieties","on","him,","because","he","cares","for","you."]
   },
   {
-    slug: "psalm-31-24", date: "Aug 10", section: "Strength in Weakness",
+    slug: "psalm-31-24", date: "Aug 10", section: "Renewal",
     ref: "Psalm 31:24", anchor: "Heart", translation: "ESV",
     words: ["Be","strong,","and","let","your","heart","take","courage,","all","you","who","wait","for","the","LORD!"]
   },
@@ -185,27 +185,27 @@ const VERSES = [
     words: ["But","when","the","goodness","and","loving","kindness","of","God","our","Savior","appeared,","he","saved","us,","not","because","of","works","done","by","us","in","righteousness,","but","according","to","his","own","mercy,","by","the","washing","of","regeneration","and","renewal","of","the","Holy","Spirit,"]
   },
   {
-    slug: "jeremiah-33-2-3", date: "Sep 07", section: "Renewal",
+    slug: "jeremiah-33-2-3", date: "Sep 07", section: "Hope",
     ref: "Jeremiah 33:2-3", anchor: "Plead", translation: "ESV",
     words: ["Thus","says","the","LORD","who","made","the","earth,","the","LORD","who","formed","it","to","establish","it—","the","LORD","is","his","name:","Call","to","me,","and","I","will","answer","you,","and","will","tell","you","great","and","hidden","things","that","you","have","not","known."]
   },
   {
-    slug: "2-corinthians-4-16-17", date: "Sep 14", section: "Renewal",
+    slug: "2-corinthians-4-16-17", date: "Sep 14", section: "Hope",
     ref: "2 Corinthians 4:16-17", anchor: "Transient", translation: "ESV",
     words: ["So","we","do","not","lose","heart.","Though","our","outer","self","is","wasting","away,","our","inner","self","is","being","renewed","day","by","day.","For","this","light","momentary","affliction","is","preparing","for","us","an","eternal","weight","of","glory","beyond","all","comparison,"]
   },
   {
-    slug: "1-corinthians-10-13", date: "Sep 21", section: "Renewal",
+    slug: "1-corinthians-10-13", date: "Sep 21", section: "Hope",
     ref: "1 Corinthians 10:13", anchor: "Way Out", translation: "ESV",
     words: ["No","temptation","has","overtaken","you","that","is","not","common","to","man.","God","is","faithful,","and","he","will","not","let","you","be","tempted","beyond","your","ability,","but","with","the","temptation","he","will","also","provide","the","way","of","escape,","that","you","may","be","able","to","endure","it."]
   },
   {
-    slug: "1-peter-1-3-4", date: "Sep 28", section: "Renewal",
+    slug: "1-peter-1-3-4", date: "Sep 28", section: "Hope",
     ref: "1 Peter 1:3-4", anchor: "Inheritance", translation: "ESV",
     words: ["Blessed","be","the","God","and","Father","of","our","Lord","Jesus","Christ!","According","to","his","great","mercy,","he","has","caused","us","to","be","born","again","to","a","living","hope","through","the","resurrection","of","Jesus","Christ","from","the","dead,","to","an","inheritance","that","is","imperishable,","undefiled,","and","unfading,","kept","in","heaven","for","you,"]
   },
   {
-    slug: "revelation-21-4", date: "Oct 05", section: "Renewal",
+    slug: "revelation-21-4", date: "Oct 05", section: "Hope",
     ref: "Revelation 21:4", anchor: "Respite", translation: "ESV",
     words: ["He","will","wipe","away","every","tear","from","their","eyes,","and","death","shall","be","no","more,","neither","shall","there","be","mourning,","nor","crying,","nor","pain","anymore,","for","the","former","things","have","passed","away."]
   },
@@ -235,33 +235,38 @@ const VERSES = [
     words: ["it","does","not","rejoice","at","wrongdoing,","but","rejoices","with","the","truth.","Love","bears","all","things,","believes","all","things,","hopes","all","things,","endures","all","things."]
   },
   {
-    slug: "matthew-6-14-15", date: "Nov 16", section: "Love",
+    slug: "matthew-6-14-15", date: "Nov 16", section: "Endurance",
     ref: "Matthew 6:14-15", anchor: "Pervade", translation: "ESV",
     words: ["For","if","you","forgive","others","their","trespasses,","your","heavenly","Father","will","also","forgive","you,","but","if","you","do","not","forgive","others","their","trespasses,","neither","will","your","Father","forgive","your","trespasses."]
   },
   {
-    slug: "1-peter-4-8", date: "Nov 23", section: "Love",
+    slug: "1-peter-4-8", date: "Nov 23", section: "Endurance",
     ref: "1 Peter 4:8", anchor: "Coverage", translation: "ESV",
     words: ["Above","all,","keep","loving","one","another","earnestly,","since","love","covers","a","multitude","of","sins."]
   },
   {
-    slug: "john-15-12", date: "Nov 30", section: "Love",
+    slug: "john-15-12", date: "Nov 30", section: "Endurance",
     ref: "John 15:12", anchor: "Command", translation: "ESV",
     words: ["This","is","my","commandment,","that","you","love","one","another","as","I","have","loved","you."]
   },
   {
-    slug: "james-1-2-4", date: "Dec 07", section: "Perseverence",
+    slug: "james-1-2-4", date: "Dec 07", section: "Endurance",
     ref: "James 1:2-4", anchor: "Trials", translation: "ESV",
     words: ["Count","it","all","joy,","my","brothers,","when","you","meet","trials","of","various","kinds,","for","you","know","that","the","testing","of","your","faith","produces","steadfastness.","And","let","steadfastness","have","its","full","effect,","that","you","may","be","perfect","and","complete,","lacking","in","nothing."]
   },
   {
-    slug: "philippians-3-12-14", date: "Dec 14", section: "Perseverence",
+    slug: "philippians-3-12-14", date: "Dec 14", section: "Endurance",
     ref: "Philippians 3:12-14", anchor: "Pursuit", translation: "ESV",
     words: ["Not","that","I","have","already","obtained","this","or","am","already","perfect,","but","I","press","on","to","make","it","my","own,","because","Christ","Jesus","has","made","me","his","own.","Brothers,","I","do","not","consider","that","I","have","made","it","my","own.","But","one","thing","I","do:","forgetting","what","lies","behind","and","straining","forward","to","what","lies","ahead,","I","press","on","toward","the","goal","for","the","prize","of","the","upward","call","of","God","in","Christ","Jesus."]
   },
   {
-    slug: "romans-5-3-4", date: "Dec 21", section: "Perseverence",
+    slug: "romans-5-3-4", date: "Dec 21", section: "Endurance",
     ref: "Romans 5:3-4", anchor: "Character", translation: "ESV",
     words: ["More","than","that,","we","rejoice","in","our","sufferings,","knowing","that","suffering","produces","endurance,","and","endurance","produces","character,","and","character","produces","hope,"]
+  },
+  {
+    slug: "hebrews-12-1-2", date: "Dec 28", section: "Endurance",
+    ref: "Hebrews 12:1-2", anchor: "Endurance", translation: "ESV",
+    words: ["Therefore,","since","we","are","surrounded","by","so","great","a","cloud","of","witnesses,","let","us","also","lay","aside","every","weight,","and","sin","which","clings","so","closely,","and","let","us","run","with","endurance","the","race","that","is","set","before","us,","looking","to","Jesus,","the","founder","and","perfecter","of","our","faith,","who","for","the","joy","that","was","set","before","him","endured","the","cross,","despising","the","shame,","and","is","seated","at","the","right","hand","of","the","throne","of","God."]
   }
 ];

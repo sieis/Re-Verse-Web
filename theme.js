@@ -6,7 +6,7 @@
 (function () {
   var KEY = 'reverse-theme';
   var root = document.documentElement;
-  var META_COLORS = { light: '#faf8f5', dark: '#14181c' };   // keep in step with --canvas in styles.css
+  var META_COLORS = { light: '#faf8f1', dark: '#141419' };   // keep in step with --canvas in styles.css
 
   function saved() {
     try {
