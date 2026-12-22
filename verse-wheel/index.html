@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Quiz — Progress &amp; Perfection</title>
+<title>Re-Verse — Verse Quiz · Progress &amp; Perfection</title>
 <meta name="description" content="Spin a wheel to pull a random verse from the Progress &amp; Perfection scripture memory challenge, then say it from memory.">
 <link rel="canonical" href="https://re-verse-web.netlify.app/verse-wheel/">
-<meta name="theme-color" content="#faf8f5">
+<meta name="theme-color" content="#faf8f1">
 <meta property="og:title" content="Quiz — Progress &amp; Perfection">
 <meta property="og:description" content="Spin for a random memory verse, say it from memory, and peek at a hint if you get stuck.">
 <meta property="og:type" content="website">
@@ -23,18 +23,15 @@
 <link rel="shortcut icon" href="/my-favicon/favicon.ico" />
 <link rel="apple-touch-icon" sizes="180x180" href="/my-favicon/apple-touch-icon.png" />
 <link rel="manifest" href="/my-favicon/site.webmanifest" />
-<link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/dm-sans-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/fraunces-latin-italic.woff2" as="font" type="font/woff2" crossorigin>
 <script src="/theme.js"></script>
 <link rel="stylesheet" href="/styles.css">
 <style>
 /* Verse Wheel page styles. Colors come from the tokens in styles.css. */
 
-.wrap { max-width: 1080px; }
-.page-head { margin-bottom: var(--sp-md); }
-.page-head h1 { margin-bottom: 0; }
-
-body:has(dialog[open]) { overflow: hidden; }
-
+.page-head { margin-block: clamp(1.5rem, 4dvh, 3rem); }
+.page-head h1 { font-size: clamp(2rem, 1.1rem + 3.4dvw, 4.25rem); }
 
 /* ===== STAGE: wheel + controls ===== */
 .stage {
@@ -48,10 +45,10 @@ body:has(dialog[open]) { overflow: hidden; }
   position: relative;
   width: 100%;
   margin-top: 14px; /* room for the pointer tip that overhangs the rim */
-  padding: 12px;
+  padding: 9px;
   border-radius: 50%;
   background: var(--surface);
-  border: 1px solid var(--hairline);
+  border: 2px solid var(--ink);
   box-shadow: var(--shadow-md);
 }
 /* The canvas is square, so its corners swing outside the circle while it
@@ -77,7 +74,7 @@ body:has(dialog[open]) { overflow: hidden; }
   transform: translate(-50%, -50%);
   border-radius: 50%;
   background: var(--surface);
-  border: 3px solid var(--surface-2);
+  border: 2px solid var(--ink);
   box-shadow: var(--shadow-md);
   display: grid;
   place-items: center;
@@ -85,21 +82,27 @@ body:has(dialog[open]) { overflow: hidden; }
 }
 .hub::after {
   content: "";
-  width: 24%; aspect-ratio: 1;
-  border-radius: 50%;
-  background: var(--clay);
+  width: 65%; aspect-ratio: 1;
+  background: url('/art/burst.svg') center / contain no-repeat;
 }
 .pointer {
   position: absolute;
   top: -14px; left: 50%;
   width: 34px; height: 46px;
   margin-left: -17px;
-  background: var(--clay);
+  background: #141413;
   clip-path: polygon(8% 0, 92% 0, 50% 100%);
   transform-origin: 50% 10%;
   z-index: 2;
   pointer-events: none;
   filter: drop-shadow(0 2px 2px rgba(0,0,0,0.25));
+}
+.pointer::after {
+  content: "";
+  position: absolute;
+  inset: 2px 3px 8px;
+  background: var(--orange);
+  clip-path: inherit;
 }
 .pointer.is-settling { transition: transform 0.28s var(--ease-out); }
 
@@ -113,7 +116,7 @@ body:has(dialog[open]) { overflow: hidden; }
   background: var(--surface);
   box-shadow: var(--shadow-sm);
   padding: var(--sp-sm);
-  min-height: 112px;
+  min-height: 100px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -128,9 +131,9 @@ body:has(dialog[open]) { overflow: hidden; }
   color: var(--body);
 }
 .readout-ref {
-  font-family: var(--font-serif);
-  font-size: 32px;
-  font-weight: 600;
+  font-size: clamp(1.35rem, 1rem + 1.15dvw, 2.2rem);
+  letter-spacing: -.04em;
+  font-weight: 800;
   line-height: 1.15;
   white-space: nowrap;
   overflow: hidden;
@@ -139,12 +142,25 @@ body:has(dialog[open]) { overflow: hidden; }
 .readout.is-link { cursor: pointer; }
 .readout.is-link:hover { box-shadow: var(--shadow-md); border-color: var(--hairline-strong); border-left-color: var(--accent); }
 .readout.is-link:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
-.readout.is-idle .readout-ref { color: var(--muted); font-weight: 500; }
+.readout.is-idle {
+  background: var(--ink);
+  color: var(--canvas);
+  border: 1px solid var(--ink);
+  position: relative;
+}
+.readout.is-idle::after {
+  content: "";
+  position: absolute;
+  inset: 10% 1rem 10% auto;
+  width: 24%;
+  background: url('/art/dove.webp') center / contain no-repeat;
+}
+.readout.is-idle .readout-label { color: inherit; }
 .readout.is-spinning .readout-ref { color: var(--body); }
 
 .spin-btn {
   width: 100%;
-  padding: 24px var(--sp-md);
+  padding: 16px var(--sp-md);
   background: var(--primary);
   color: var(--on-primary);
   border: none;
@@ -152,7 +168,7 @@ body:has(dialog[open]) { overflow: hidden; }
   box-shadow: var(--shadow-md);
   font-size: 20px;
   font-weight: 700;
-  letter-spacing: 1px;
+  letter-spacing: -.02em;
   text-align: center;
   transition: background 0.15s var(--ease-out), transform 0.15s var(--ease-out), opacity 0.15s var(--ease-out), box-shadow 0.15s var(--ease-out);
 }
@@ -187,7 +203,7 @@ body:has(dialog[open]) { overflow: hidden; }
   border: 1px solid var(--hairline);
   border-radius: var(--r-md);
   box-shadow: var(--shadow-sm);
-  padding: var(--sp-xs) var(--sp-sm);
+  padding: .85rem 1.2rem;
 }
 .stat-label {
   font-size: 12px;
@@ -199,7 +215,7 @@ body:has(dialog[open]) { overflow: hidden; }
 }
 .stat-value {
   font-size: 32px;
-  font-weight: 600;
+  font-weight: 810;
   line-height: 1;
   letter-spacing: -0.4px;
   font-variant-numeric: tabular-nums;
@@ -223,10 +239,10 @@ body:has(dialog[open]) { overflow: hidden; }
   font-weight: 600;
   letter-spacing: 1.1px;
   text-transform: uppercase;
-  color: var(--clay-text);
+  color: var(--primary-text);
   margin-bottom: var(--sp-xxs);
 }
-.section-head { font-family: var(--font-serif); font-size: 30px; font-weight: 600; letter-spacing: -0.2px; }
+.section-head { font-size: clamp(2rem, 1rem + 2.4dvw, 3.4rem); }
 .reset-btn {
   padding: 10px var(--sp-sm);
   border: 1px solid var(--hairline-strong);
@@ -277,7 +293,7 @@ body:has(dialog[open]) { overflow: hidden; }
   padding: 0;
   margin: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
   gap: var(--sp-xxs);
 }
 .section-btn {
@@ -286,7 +302,8 @@ body:has(dialog[open]) { overflow: hidden; }
   align-items: center;
   justify-content: space-between;
   gap: var(--sp-xs);
-  padding: 12px var(--sp-xs);
+  padding: 12px;
+  min-height: 4rem;
   text-align: left;
   background: var(--surface);
   border: 1px solid var(--hairline);
@@ -297,7 +314,8 @@ body:has(dialog[open]) { overflow: hidden; }
   transition: background 0.15s var(--ease-out), color 0.15s var(--ease-out), border-color 0.15s var(--ease-out);
 }
 .section-btn:hover:not(:disabled) { color: var(--ink); border-color: var(--hairline-strong); border-left-color: var(--accent); }
-.section-btn.is-on { background: var(--primary-soft); color: var(--ink); border-color: var(--primary); border-left-color: var(--accent); }
+.section-btn.is-on { background: var(--accent); color: white; border-color: var(--accent); }
+.section-btn.is-on:hover { box-shadow: var(--shadow-md); }
 .section-btn.is-partial { color: var(--ink); border-color: var(--primary); border-style: dashed; border-left-style: solid; border-left-color: var(--accent); }
 .section-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 .section-name { font-size: 14px; font-weight: 600; }
@@ -357,120 +375,12 @@ body:has(dialog[open]) { overflow: hidden; }
 }
 
 /* ===== RESULT DIALOG ===== */
-.result {
-  border: none;
-  background: transparent;
-  color: var(--ink);
-  width: 100%;
-  height: 100%;
-  max-width: none;
-  max-height: none;
-  padding: var(--sp-sm);
-  overflow-y: auto;
-}
-.result[open] { display: flex; }
-.result::backdrop {
-  background: var(--overlay);
-  backdrop-filter: blur(3px);
-  opacity: 0;
-  transition: opacity 0.25s var(--ease-out);
-}
-.result.is-in::backdrop { opacity: 1; }
-
-.result-card {
-  --accent: var(--primary);
-  width: 100%;
-  max-width: 880px;
-  margin: auto;
-  overflow: hidden;
-  background: var(--surface);
-  border: 1px solid var(--hairline);
-  border-radius: var(--r-xl);
-  box-shadow: var(--shadow-lg);
-  opacity: 0;
-  transform: translateY(20px) scale(0.97);
-  transition: opacity 0.26s var(--ease-out), transform 0.38s var(--ease-out);
-}
-.result.is-in .result-card { opacity: 1; transform: none; }
-
-.result-top {
-  height: 72px;
-  background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 62%, white));
-  position: relative;
-}
-.result-top::after {
-  content: "";
-  position: absolute;
-  bottom: var(--sp-xs);
-  left: var(--sp-lg);
-  width: 28px;
-  height: 3px;
-  border-radius: 2px;
-  background: rgba(255,255,255,0.75);
-}
-.result-body { padding: var(--sp-lg); }
-.result-eyebrow {
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 1.1px;
-  text-transform: uppercase;
-  color: var(--body);
-  margin-bottom: var(--sp-sm);
-}
 .result-refrow {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: var(--sp-xs) var(--sp-sm);
 }
-.result-ref {
-  font-family: var(--font-serif);
-  font-size: clamp(34px, 6vw, 54px);
-  font-weight: 600;
-  line-height: 1.05;
-  letter-spacing: -0.6px;
-}
-.reveal-btns { display: flex; flex-wrap: wrap; gap: var(--sp-xxs); }
-.hint-btn {
-  padding: 10px var(--sp-xs);
-  border: 1px solid var(--hairline-strong);
-  border-radius: var(--r-pill);
-  background: var(--surface);
-  font-size: 14px;
-  font-weight: 600;
-  white-space: nowrap;
-  transition: background 0.15s var(--ease-out), color 0.15s var(--ease-out), border-color 0.15s var(--ease-out);
-}
-.hint-btn:hover { border-color: var(--primary); color: var(--primary-text); }
-.hint-btn[aria-expanded="true"] { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
-
-/* Accordion via grid-template-rows, same technique as the home page's verse cards */
-.hint {
-  display: grid;
-  grid-template-rows: minmax(0, 0fr);
-  transition: grid-template-rows 0.36s var(--ease-out);
-}
-.hint.is-open { grid-template-rows: minmax(0, 1fr); }
-.hint-inner { min-height: 0; overflow: hidden; }
-.hint-body {
-  margin-top: var(--sp-sm);
-  padding-top: var(--sp-sm);
-  border-top: 1px solid var(--hairline);
-}
-.hint-label {
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 1.1px;
-  text-transform: uppercase;
-  color: var(--body);
-  margin-bottom: var(--sp-xxs);
-}
-.hint-text {
-  font-family: var(--font-serif);
-  font-size: clamp(21px, 3.6vw, 28px);
-  line-height: 1.35;
-}
-.hint.is-verse .hint-text { font-size: clamp(18px, 2.6vw, 22px); line-height: 1.6; }
 .result-count {
   margin-top: var(--sp-md);
   font-size: 13px;
@@ -483,8 +393,8 @@ body:has(dialog[open]) { overflow: hidden; }
   flex-wrap: wrap;
 }
 .btn {
-  flex: 1 1 180px;
-  padding: 16px var(--sp-sm);
+  flex: 1 1 auto;
+  padding: 14px;
   border: 1px solid var(--hairline-strong);
   border-radius: var(--r-pill);
   font-size: 15px;
@@ -498,9 +408,6 @@ body:has(dialog[open]) { overflow: hidden; }
 .btn-ghost:hover { border-color: var(--primary); color: var(--primary-text); }
 
 /* ===== VIEW SWITCH ===== */
-/* view switcher lives in the header, sized to match the pills beside it */
-.head-actions .view-pick-toggle { padding: 3px; }
-.head-actions .view-pick-toggle button { height: 32px; padding: 0 14px; font-size: 13px; }
 .stage-visual:not([data-view="wheel"]) .wheel-wrap,
 .stage-visual:not([data-view="stack"]) .stack-stage { display: none; }
 /* Wheel or deck, with the spin button right under it, sized to fit the
@@ -509,43 +416,17 @@ body:has(dialog[open]) { overflow: hidden; }
   display: grid;
   gap: var(--sp-sm);
   min-width: 0;
-  width: min(100%, max(280px, 100svh - 330px));
+  width: min(100%, max(280px, 100svh - 365px));
   justify-self: center;
 }
-.stage-visual .spin-btn { padding: 16px var(--sp-md); font-size: 18px; }
-
-@media (max-width: 520px) {
-  .head-top { gap: 6px; }
-  .head-actions { gap: 5px; }
-  .head-actions .view-pick-toggle { padding: 2px; gap: 0; }
-  .head-actions .view-pick-toggle button { height: 30px; padding: 0 8px; font-size: 12px; }
-  .head-actions .back-link,
-  .head-actions .progress-pill { height: 34px; font-size: 12px; padding-left: 9px; padding-right: 9px; }
-  .head-actions .progress-pill { padding-left: 5px; gap: 4px; }
-  .head-actions .pill-ring { width: 20px; height: 20px; }
-  .head-actions .theme-toggle { width: 34px; height: 34px; }
-  .head-actions .theme-toggle svg { width: 16px; height: 16px; }
-}
-@media (max-width: 380px) {
-  .head-top, .head-actions { gap: 4px; }
-  .head-actions .view-pick-toggle button { padding: 0 6px; }
-  .head-actions .back-link { padding-left: 8px; padding-right: 8px; }
-  .head-actions .progress-pill { padding-right: 7px; }
-}
-@media (max-width: 345px) {
-  .head-actions .pill-level { display: none; }      /* ring alone still shows progress */
-  .head-actions .progress-pill { padding: 0 6px; }
-  .head-actions .view-pick-toggle button { padding: 0 4px; font-size: 11.5px; }
-}
-
 /* ===== STACK VIEW: a physical deck that riffles, then deals one card =====
    Cards are objects, so they keep a paper-white edge in both themes. All
    sizes are in container units so the deck scales as one piece. */
 .stack-stage {
   --paper: #fbf9f5;
-  --back-1: color-mix(in srgb, var(--primary) 78%, #0b1420);
-  --back-2: var(--primary);
-  --gilt: #d3a174;
+  --back-1: #1420a4;
+  --back-2: var(--blue);
+  --gilt: #ffdf9e;
   position: relative;
   aspect-ratio: 1;
   container-type: inline-size;
@@ -705,8 +586,8 @@ body:has(dialog[open]) { overflow: hidden; }
 /* ===== RESPONSIVE ===== */
 @media (min-width: 1000px) {
   .stage {
-    max-width: none;
-    grid-template-columns: minmax(0, 560px) minmax(320px, 440px);
+    max-width: 71rem;
+    grid-template-columns: minmax(0, 1.14fr) minmax(375px, 1fr);
     justify-content: center;
     align-items: center;
     gap: var(--sp-xl);
@@ -715,42 +596,53 @@ body:has(dialog[open]) { overflow: hidden; }
 @media (max-width: 720px) {
   .stage { gap: var(--sp-md); }
   .segmented button { padding: 9px 14px; font-size: 13px; }
-  .readout { min-height: 96px; padding: var(--sp-xs) var(--sp-sm); }
-  .readout-ref { font-size: 26px; }
+  .readout { min-height: 96px; padding: .85rem 1.2rem; }
+  .readout-ref { font-size: clamp(1.18rem, .75rem + 2.8dvw, 1.75rem); }
   .stage-visual .spin-btn { padding: 14px var(--sp-sm); font-size: 17px; }
   .tracker { margin-top: var(--sp-xl); }
-  .result { padding: var(--sp-xs); }
-  .result-top { height: 56px; }
-  .result-top::after { left: var(--sp-sm); }
-  .result-body { padding: var(--sp-sm); }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 420px) {
-  .segmented button { padding: 8px 10px; font-size: 12px; }
+  .segmented button { padding: 10px 6px; font-size: 12px; }
   .chip-grid { grid-template-columns: 1fr; }
+  .page-head { gap: .5rem; }
 }
 </style>
 </head>
 <body>
-<div class="wrap">
-
-  <header class="page-head">
-    <div class="head-top">
-      <a class="eyebrow wordmark" href="/" aria-label="Progress &amp; Perfection home"><span class="eb-word">Progress </span><span class="eb-amp">&amp;</span><span class="eb-word"> Perfection</span></a>
-      <div class="head-actions">
-      <div class="segmented view-pick-toggle" role="group" aria-label="Display">
-        <button type="button" data-view="wheel" aria-pressed="true">Wheel</button>
-        <div class="divider"></div>
-        <button type="button" data-view="stack" aria-pressed="false">Deck</button>
-      </div>
-      <a class="back-link" href="/app/">Verses</a>
+<header class="site-header">
+  <div class="wrap head-top">
+    <a class="wordmark" href="/" aria-label="Re-Verse home">
+      <svg viewBox="0 0 48 42" fill="currentColor" aria-hidden="true">
+        <path d="M22.8 24C18 18 10 16 4 16v18c7 0 14 2 18.8 6V24ZM25.2 24C30 18 38 16 44 16v18c-7 0-14 2-18.8 6V24Z"/>
+        <path d="M24 2v12M12 6l5.5 9M36 6l-5.5 9" fill="none" stroke="currentColor" stroke-width="3.8"/>
+      </svg>
+      Re-Verse
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/app/">Verse Library</a>
+      <a href="/verse-wheel/" aria-current="page">Quiz</a>
+      <a href="/#how-it-works">How it works</a>
+    </nav>
+    <div class="head-actions">
       <a class="progress-pill" data-progress-pill href="/app/"></a>
       <button type="button" class="theme-toggle" aria-label="Switch to dark theme" aria-pressed="false">
         <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
         <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       </button>
-      </div>
     </div>
-    <h1>Quiz</h1>
+  </div>
+</header>
+
+<div class="wrap">
+  <header class="page-head">
+    <h1>Verse <em>Quiz</em></h1>
+    <div class="segmented view-pick-toggle" role="group" aria-label="Display">
+      <button type="button" data-view="wheel" aria-pressed="true">Wheel</button>
+      <div class="divider"></div>
+      <button type="button" data-view="stack" aria-pressed="false">Deck</button>
+    </div>
   </header>
 
   <main>
@@ -766,7 +658,7 @@ body:has(dialog[open]) { overflow: hidden; }
       </div>
 
       <div class="controls">
-        <div class="readout is-idle" aria-hidden="true">
+        <div class="readout is-idle">
           <div class="readout-label">Ready</div>
           <div class="readout-ref">Press spin</div>
         </div>
@@ -809,7 +701,7 @@ body:has(dialog[open]) { overflow: hidden; }
       <div class="tracker-head">
         <div>
           <div class="section-label">This session</div>
-          <h2 class="section-head" id="tracker-title">Verse Tracker</h2>
+          <h2 class="section-head" id="tracker-title">Verse <em>Tracker</em></h2>
         </div>
         <button type="button" class="reset-btn">Reset session</button>
       </div>

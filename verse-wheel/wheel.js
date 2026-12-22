@@ -5,11 +5,6 @@
   }
 
   const SESSION_KEY = 'reverse-wheel-session-v1';
-  /* Section colors come from the CSS tokens (--sec-1 … --sec-7 in styles.css), the
-     same ones the library uses. DOM elements reference them as var(--sec-N) so they
-     follow the theme automatically; the canvas resolves them at draw time. */
-  const SECTION_COLOR_COUNT = 7;
-  const secVar = (i) => `var(--sec-${(i % SECTION_COLOR_COUNT) + 1})`;
   const cssVar = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
   /* Spin-time options: duration -> full turns before landing (fewer turns at
      shorter times so it stays readable, but always enough to pass every slice). */
@@ -20,24 +15,15 @@
   const progress = window.reverseProgress;
 
   /* ===== DATA ===== */
-  const sectionIndex = new Map();
-  const verses = VERSES.map((v) => {
-    if (!sectionIndex.has(v.section)) sectionIndex.set(v.section, sectionIndex.size);
-    return {
-      id: v.slug,
-      ref: v.ref,
-      text: v.words.join(' '),
-      section: v.section,
-      ci: sectionIndex.get(v.section),
-      color: secVar(sectionIndex.get(v.section))
-    };
-  });
-  const byId = new Map(verses.map((v, i) => [v.id, i]));
-  const sections = [...sectionIndex.keys()].map((name) => ({
-    name,
-    color: secVar(sectionIndex.get(name)),
-    verses: verses.filter((v) => v.section === name)
+  const sections = progress.sections.map(({ name, color, token, index, verses }) => ({
+    name, color, token,
+    verses: verses.map(v => ({
+      id: v.slug, ref: v.ref, text: v.words.join(' '),
+      section: name, ci: index, color
+    }))
   }));
+  const verses = sections.flatMap(section => section.verses);
+  const byId = new Map(verses.map((v, i) => [v.id, i]));
   const MIN_ACTIVE = 2;   // a wheel needs at least two verses to be worth spinning
 
   /* `active` is the verses currently on the wheel (everything not removed).
@@ -147,7 +133,7 @@
     const hubR = R * 0.17;
     const step = (Math.PI * 2) / N;
     const start = -Math.PI / 2;
-    const palette = Array.from({ length: SECTION_COLOR_COUNT }, (_, i) => cssVar(`--sec-${i + 1}`));
+    const palette = sections.map(s => cssVar(s.token) || cssVar('--sec-1'));
     const gap = cssVar('--wheel-gap');
     const shade = cssVar('--wheel-shade');
     const labelColor = cssVar('--wheel-text');
@@ -159,7 +145,7 @@
       ctx.moveTo(c, c);
       ctx.arc(c, c, R, a0, a1);
       ctx.closePath();
-      ctx.fillStyle = palette[v.ci % SECTION_COLOR_COUNT];
+      ctx.fillStyle = palette[v.ci];
       ctx.fill();
       if (i % 2) {            // alternate shading so neighbours in one section stay distinct
         ctx.fillStyle = shade;
@@ -171,7 +157,7 @@
     });
 
     /* One font size for the whole wheel, shrunk until the longest reference fits. */
-    const family = "'Inter', -apple-system, system-ui, sans-serif";
+    const family = cssVar("--font");
     const maxLen = R - hubR - 24;
     let fs = Math.max(8, Math.min(14, ((2 * Math.PI * R * 0.7) / N) * 0.5));
     ctx.font = `600 ${fs}px ${family}`;

@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Scripture Memory — Progress &amp; Perfection</title>
+<title>Re-Verse — Verse Library · Progress &amp; Perfection</title>
 <meta name="description" content="One passage, every week, all year. A free scripture memory tool: flip through themed Bible verse flashcards, or spin the Verse Wheel for a random one.">
 <link rel="canonical" href="https://re-verse-web.netlify.app/app/">
-<meta name="theme-color" content="#faf8f5">
+<meta name="theme-color" content="#faf8f1">
 <meta property="og:title" content="Scripture Memory — Progress &amp; Perfection">
 <meta property="og:description" content="One passage, every week, all year.">
 <meta property="og:type" content="website">
@@ -23,86 +23,82 @@
 <link rel="shortcut icon" href="/my-favicon/favicon.ico" />
 <link rel="apple-touch-icon" sizes="180x180" href="/my-favicon/apple-touch-icon.png" />
 <link rel="manifest" href="/my-favicon/site.webmanifest" />
-<link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/dm-sans-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/fraunces-latin-italic.woff2" as="font" type="font/woff2" crossorigin>
 <script src="/theme.js"></script>
 <link rel="stylesheet" href="/styles.css">
 <style>
   /* Library page styles. Colors come from the tokens in styles.css. */
 
-  .head-actions { display: flex; align-items: center; gap: var(--sp-xxs); }
-  .wheel-link {
-    display: inline-flex;
-    white-space: nowrap;
+  .mode-row {
+    display: flex;
     align-items: center;
-    height: 40px;
-    padding: 0 18px;
-    border: 1px solid var(--hairline);
-    border-radius: var(--r-pill);
-    background: var(--surface);
-    box-shadow: var(--shadow-sm);
-    color: var(--body);
-    font-size: 14px;
-    font-weight: 600;
-    text-decoration: none;
-    transition: color 0.15s ease, border-color 0.15s ease;
+    gap: .8rem;
+    font-weight: 650;
+    font-size: .95rem;
   }
-  .wheel-link:hover { color: var(--ink); border-color: var(--hairline-strong); }
-  .segmented button { border: 0; background: transparent; font-family: inherit; cursor: pointer; }
-  .segmented button.is-active, .segmented button:disabled.is-active { background: var(--primary); color: var(--on-primary); cursor: default; }
+  .segmented button:disabled { cursor: default; }
 
-  /* ---------- theme grid ---------- */
-  .theme-grid {
+  /* Theme covers and individual flashcards share the same five-column grid. */
+  .theme-grid, .verse-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    gap: var(--sp-xs);
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: clamp(.75rem, 1.45dvw, 1.25rem);
   }
+  /* Reserve the first screen until verses.js populates the collection. */
+  .theme-grid:empty { min-block-size: 75svh; }
   .theme-grid[hidden] { display: none; }
-
-  .theme-card {
+  .theme-card, .verse-card {
     display: flex;
     flex-direction: column;
     background: var(--surface);
-    border: 1px solid var(--hairline);
-    border-radius: var(--r-lg);
+    border: 1.5px solid var(--ink);
+    border-radius: var(--r-md);
     box-shadow: var(--shadow-sm);
-    cursor: pointer;
-    aspect-ratio: 4 / 3;
-    overflow: hidden;
-    width: 100%;
-    transition: transform 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out), border-color 0.2s var(--ease-out);
+    overflow: clip;
+    transition: transform .2s var(--ease-out), box-shadow .2s var(--ease-out);
   }
-  .theme-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--accent); }
-  .theme-card:active { transform: translateY(0); }
-
-  .theme-card .card-top {
-    flex: 1 1 55%;
-    background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 62%, white));
+  :is(.theme-card, .verse-card):hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+  .theme-card:active { transform: none; }
+  .card-top, .verse-top {
     position: relative;
+    display: grid;
+    place-items: center;
+    background: var(--accent);
+    border-block-end: 1.5px solid var(--ink);
+    overflow: clip;
   }
-  .theme-card .card-top::after {
-    content: "";
+  .card-top { aspect-ratio: 1.23; }
+  .card-number {
     position: absolute;
-    bottom: var(--sp-xs);
-    left: var(--sp-xs);
-    width: 28px;
-    height: 3px;
-    border-radius: 2px;
-    background: rgba(255,255,255,0.75);
+    inset: .4em auto auto .55em;
+    color: #fff;
+    font: italic 630 1.3rem var(--display);
   }
-  .theme-card .card-bottom { flex: 0 0 auto; padding: var(--sp-xs) var(--sp-xs) 18px; }
+  .card-top img, .verse-top img {
+    position: absolute;
+    inline-size: 72%;
+    block-size: 72%;
+    inset-block-end: 6%;
+    object-fit: contain;
+    transition: transform .3s var(--ease-out);
+  }
+  .theme-card:hover img { transform: rotate(-6deg) scale(1.08); }
+  .card-bottom {
+    padding: 1rem;
+    flex: 1;
+    display: grid;
+    align-content: space-between;
+    gap: .45rem;
+  }
   .theme-card-name {
-    font-family: var(--font-serif);
-    font-size: 19px;
-    font-weight: 600;
-    color: var(--ink);
-    line-height: 1.2;
+    font-size: clamp(1.14rem, .75rem + .63dvw, 1.4rem);
+    font-weight: 800;
+    letter-spacing: -.04em;
+    line-height: 1.1;
+    text-wrap: balance;
   }
-  .theme-card-range {
-    font-size: 12px;
-    color: var(--muted);
-    margin-top: 4px;
-    letter-spacing: 0.3px;
-  }
+  .theme-card-range { font-size: .84rem; color: var(--muted); font-weight: 550; }
 
   /* ---------- panel ---------- */
   .panel-toolbar {
@@ -121,66 +117,27 @@
   .verse-section { color: var(--muted); font-weight: 600; }
 
   .panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-xxs);
+    flex-wrap: wrap;
     margin: var(--sp-md) 0 var(--sp-sm);
     padding-bottom: var(--sp-xs);
     border-bottom: 1px solid var(--hairline);
   }
   .panel-title {
-    font-family: var(--font-serif);
-    font-weight: 600;
-    font-size: clamp(26px, 4vw, 36px);
-    letter-spacing: -0.3px;
-    line-height: 1.15;
+    font-size: clamp(1.8rem, 1.3rem + 1.4dvw, 2.6rem);
+    line-height: 1.1;
   }
 
-  /* ---------- verse cards ---------- */
-  .verse-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: var(--sp-xs);
-    align-items: start;
-  }
-  .verse-card {
-    background: var(--surface);
-    border: 1px solid var(--hairline);
-    border-radius: var(--r-lg);
-    box-shadow: var(--shadow-sm);
-    overflow: hidden;
-    transition: border-color 0.2s ease, transform 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
-  }
-  .verse-head {
-    display: block;
-    width: 100%;
-    padding: 0;
-    border: 0;
-    background: none;
-    text-align: left;
-    font: inherit;
-    color: inherit;
-    cursor: pointer;
-  }
-  .verse-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
-  .verse-card.is-open { border-color: var(--accent); box-shadow: var(--shadow-md); }
-  .verse-card.is-open .verse-top { height: 14px; }
-
-  .verse-top {
-    height: 84px;
-    background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 62%, white));
-    position: relative;
-    transition: height 0.32s ease;
-  }
-  .verse-top::after {
-    content: "";
-    position: absolute;
-    bottom: var(--sp-xxs);
-    left: var(--sp-xs);
-    width: 22px;
-    height: 3px;
-    border-radius: 2px;
-    background: rgba(255,255,255,0.7);
-    transition: opacity 0.2s ease;
-  }
-  .verse-card.is-open .verse-top::after { opacity: 0; }
+  .verse-grid { align-items: start; }
+  .verse-head { width: 100%; display: block; }
+  .verse-head:focus-visible { outline: 3px dashed var(--ink); outline-offset: -5px; }
+  .verse-top { height: 100px; transition: height .32s ease; }
+  .verse-top img { inset-block-end: 10%; block-size: 80%; }
+  .verse-card.is-open .verse-top { height: 12px; }
+  .verse-card.is-open img { visibility: hidden; }
   .verse-date {
     padding: var(--sp-xs) var(--sp-xs) 0;
     font-size: 11px;
@@ -191,12 +148,14 @@
   }
   .verse-anchor {
     padding: 4px var(--sp-xs) var(--sp-xs);
-    font-family: var(--font-serif);
-    font-size: 20px;
-    font-weight: 600;
+    font-size: 1.3rem;
+    font-weight: 800;
+    letter-spacing: -.035em;
+    overflow-wrap: anywhere;
     color: var(--ink);
   }
   .verse-anchor .ref {
+    letter-spacing: normal;
     display: block;
     font-family: var(--font);
     font-size: 13px;
@@ -227,97 +186,10 @@
     margin-bottom: var(--sp-xs);
   }
   .verse-text .hint-btn { padding: 8px var(--sp-xs); }
-  .mode-row { margin-bottom: var(--sp-xs); }
 
-  /* ---------- verse popup (same pattern as the Verse Wheel result card) ---------- */
-  .popup {
-    border: none;
-    background: transparent;
-    color: var(--ink);
-    width: 100%;
-    height: 100%;
-    max-width: none;
-    max-height: none;
-    padding: var(--sp-sm);
-    overflow-y: auto;
-  }
-  .popup[open] { display: flex; }
-  .popup::backdrop {
-    background: var(--overlay);
-    backdrop-filter: blur(3px);
-    opacity: 0;
-    transition: opacity 0.25s var(--ease-out);
-  }
-  .popup.is-in::backdrop { opacity: 1; }
-  .popup-card {
-    width: 100%;
-    max-width: 640px;
-    margin: auto;
-    overflow: hidden;
-    background: var(--surface);
-    border: 1px solid var(--hairline);
-    border-radius: var(--r-xl);
-    box-shadow: var(--shadow-lg);
-    opacity: 0;
-    transform: translateY(20px) scale(0.97);
-    transition: opacity 0.26s var(--ease-out), transform 0.38s var(--ease-out);
-  }
-  .popup.is-in .popup-card { opacity: 1; transform: none; }
-  .popup-top {
-    height: 72px;
-    background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 62%, white));
-  }
-  .popup-body { padding: var(--sp-lg); }
-  .popup-eyebrow {
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 1.1px;
-    text-transform: uppercase;
-    color: var(--body);
-    margin-bottom: var(--sp-xxs);
-  }
-  .popup-anchor {
-    font-family: var(--font-serif);
-    font-size: clamp(30px, 6vw, 44px);
-    font-weight: 600;
-    line-height: 1.1;
-    letter-spacing: -0.4px;
-  }
-  .popup-ref { margin-top: 4px; font-size: 15px; color: var(--body); }
-  .reveal-btns { display: flex; flex-wrap: wrap; gap: var(--sp-xxs); margin-top: var(--sp-sm); }
-  .hint-btn {
-    padding: 10px var(--sp-xs);
-    border: 1px solid var(--hairline-strong);
-    border-radius: var(--r-pill);
-    background: var(--surface);
-    color: inherit;
-    font: inherit;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    white-space: nowrap;
-    transition: background 0.15s var(--ease-out), color 0.15s var(--ease-out), border-color 0.15s var(--ease-out);
-  }
-  .hint-btn:hover { border-color: var(--primary); color: var(--primary-text); }
-  .hint-btn[aria-expanded="true"] { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
-  .hint {
-    display: grid;
-    grid-template-rows: minmax(0, 0fr);
-    transition: grid-template-rows 0.36s var(--ease-out);
-  }
-  .hint.is-open { grid-template-rows: minmax(0, 1fr); }
-  .hint-inner { min-height: 0; overflow: hidden; }
-  .hint-body { margin-top: var(--sp-sm); padding-top: var(--sp-sm); border-top: 1px solid var(--hairline); }
-  .hint-label {
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 1.1px;
-    text-transform: uppercase;
-    color: var(--body);
-    margin-bottom: var(--sp-xxs);
-  }
-  .hint-text { font-family: var(--font-serif); font-size: clamp(21px, 3.6vw, 28px); line-height: 1.35; }
-  .hint.is-verse .hint-text { font-size: clamp(18px, 2.6vw, 22px); line-height: 1.6; }
+
+  .popup-ref { margin-top: 4px; font-size: 1.05rem; color: var(--body); }
+  .reveal-btns { margin-top: var(--sp-sm); }
   .popup-actions { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-xxs); margin-top: var(--sp-md); }
   .popup-step { display: inline-flex; align-items: center; gap: var(--sp-xxs); }
   .popup-pos { font-size: 13px; color: var(--body); min-width: 4.5em; text-align: center; }
@@ -333,56 +205,84 @@
   }
   .popup-close:hover { border-color: var(--primary); color: var(--primary-text); }
 
-  @media (max-width: 420px) {
-    .wheel-link { padding: 0 12px; }
-    .panel-nav { flex-wrap: nowrap; }
-    .panel-nav .segmented button { padding: 10px 12px; }
-    .theme-grid { grid-template-columns: 1fr 1fr; }
+  @media (max-width: 76rem) {
+    .theme-grid, .verse-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  @media (max-width: 60rem) {
+    .theme-grid, .verse-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 45rem) {
+    .theme-grid, .verse-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .segmented button { padding: 10px 12px; }
+    .card-bottom { padding: .8rem; }
+    .card-number { font-size: 1rem; }
+    .theme-card-range { font-size: .76rem; }
+    .card-top img { block-size: 65%; }
+    .popup-close { padding: 10px 14px; font-size: .875rem; }
+    .popup-step { gap: .25rem; }
+  }
+  @media (max-width: 31rem) {
     .verse-grid { grid-template-columns: 1fr; }
+    .mode-row { gap: .6rem; }
+    .nav-link { min-width: 36px; padding-inline: 6px; }
+    .panel-nav { gap: 4px; }
+    .panel-nav .segmented button { font-size: .815rem; padding: 10px 8px; }
+    .verse-top { height: 74px; }
   }
 </style>
 </head>
 <body>
-<div class="wrap">
-
-  <header class="page-head">
-    <div class="head-top">
-      <a class="eyebrow wordmark" href="/" aria-label="Progress &amp; Perfection home"><span class="eb-word">Progress </span><span class="eb-amp">&amp;</span><span class="eb-word"> Perfection</span></a>
-      <div class="head-actions">
+<header class="site-header">
+  <div class="wrap head-top">
+    <a class="wordmark" href="/" aria-label="Re-Verse home">
+      <svg viewBox="0 0 48 42" fill="currentColor" aria-hidden="true">
+        <path d="M22.8 24C18 18 10 16 4 16v18c7 0 14 2 18.8 6V24ZM25.2 24C30 18 38 16 44 16v18c-7 0-14 2-18.8 6V24Z"/>
+        <path d="M24 2v12M12 6l5.5 9M36 6l-5.5 9" fill="none" stroke="currentColor" stroke-width="3.8"/>
+      </svg>
+      Re-Verse
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/app/" aria-current="page">Verse Library</a>
+      <a href="/verse-wheel/">Quiz</a>
+      <a href="/#how-it-works">How it works</a>
+    </nav>
+    <div class="head-actions">
       <button type="button" class="progress-pill" data-progress-pill aria-expanded="false" aria-controls="progress-drawer"></button>
-      <a class="wheel-link" href="/verse-wheel/">Quiz</a>
       <button type="button" class="theme-toggle" aria-label="Switch to dark theme" aria-pressed="false">
         <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
         <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       </button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="progress-drawer" id="progress-drawer" inert>
+    <div class="progress-drawer-inner">
+      <section class="progress-card" aria-labelledby="progress-title"><!-- rendered below --></section>
+    </div>
+  </div>
+  <header class="page-head">
+    <h1>Verse <em>Library</em></h1>
+    <div class="mode-row">
+      <span>Card view</span>
+      <div class="segmented" role="group" aria-label="Verse card style">
+        <button type="button" data-mode="popup" class="is-active" aria-pressed="true">Pop-up</button>
+        <button type="button" data-mode="inline" aria-pressed="false">Inline</button>
       </div>
     </div>
-    <div class="progress-drawer" id="progress-drawer" inert>
-      <div class="progress-drawer-inner">
-        <section class="progress-card" aria-labelledby="progress-title"><!-- rendered below --></section>
-      </div>
-    </div>
-    <h1>Scripture Memory Challenge</h1>
-    <p>One passage, every week, all year.</p>
   </header>
 
   <main>
-    <div>
-      <div class="mode-row">
-        <div class="segmented" role="group" aria-label="Verse card style">
-          <button type="button" data-mode="popup" class="is-active" aria-pressed="true">Pop-up</button>
-          <button type="button" data-mode="inline" aria-pressed="false">Inline</button>
-        </div>
+    <div class="panel-toolbar" id="gridToolbar">
+      <div class="segmented" role="group" aria-label="Browse">
+        <button type="button" class="is-active" disabled>All Themes</button>
+        <button type="button" id="allVersesBtn">All Verses</button>
       </div>
-      <div class="panel-toolbar" id="gridToolbar">
-        <div class="segmented" role="group" aria-label="Browse">
-          <button type="button" class="is-active" disabled>All Themes</button>
-          <button type="button" id="allVersesBtn">All Verses</button>
-        </div>
-      </div>
-      <div class="theme-grid" id="themeGrid"></div>
-      <div class="panel-container" id="panelContainer"></div>
     </div>
+    <div class="theme-grid" id="themeGrid"></div>
+    <div class="panel-container" id="panelContainer"></div>
   </main>
 
   <footer class="social">
@@ -485,22 +385,10 @@
   ldScript.textContent = JSON.stringify(structuredData);
   document.head.appendChild(ldScript);
 
-  const sections = [];
-  const bySection = {};
-  VERSES.forEach(v => {
-    if (!bySection[v.section]) {
-      bySection[v.section] = { name: v.section, verses: [] };
-      sections.push(bySection[v.section]);
-    }
-    bySection[v.section].verses.push(v);
-  });
-
   // ---------- flashcards ----------
-  // Section colors live in styles.css (--sec-1 … --sec-7); recolor them there.
-  const SECTION_COLOR_COUNT = 7;
-  const themeColor = (i) => `var(--sec-${(i % SECTION_COLOR_COUNT) + 1})`;
-
   const progress = window.reverseProgress;
+  const sections = progress.sections;
+  const artwork = ['mountain', 'dove', 'chain', 'book', 'shoe', 'strength', 'flower', 'clouds', 'hands', 'heart'];
   let activeSection = null;              // index of the open theme panel, if any
   const themeGrid = document.getElementById('themeGrid');
   const panelContainer = document.getElementById('panelContainer');
@@ -517,14 +405,18 @@
     sections.forEach((section, si) => {
       const first = section.verses[0].date;
       const last = section.verses[section.verses.length - 1].date;
-      const range = first.slice(0, 3) + ' – ' + last.slice(0, 3);
+      const range = first + ' – ' + last;
 
       const card = document.createElement('button');
       card.type = 'button';
       card.className = 'theme-card';
-      card.style.setProperty('--accent', themeColor(si));
+      card.style.setProperty('--accent', sections[si].color);
       card.innerHTML = `
-        <div class="card-top"><span class="card-progress" aria-hidden="true"></span></div>
+        <div class="card-top">
+          <span class="card-number" aria-hidden="true">${String(si + 1).padStart(2, '0')}</span>
+          <img fetchpriority="${si < 4 ? 'auto' : 'low'}" src="/art/${artwork[si] || 'book'}.webp" alt="">
+          <span class="card-progress" aria-hidden="true"></span>
+        </div>
         <div class="card-bottom">
           <div class="theme-card-name">${section.name}</div>
           <div class="theme-card-range">${range}</div>
@@ -544,6 +436,7 @@
   function closeInlineCards() {
     panelContainer.querySelectorAll('.verse-card.is-open').forEach(c => {
       c.classList.remove('is-open');
+      c.querySelector('.verse-text-inner').inert = true;
       c.querySelector('.verse-head').setAttribute('aria-expanded', 'false');
     });
   }
@@ -570,12 +463,14 @@
     card.innerHTML = `
       <div class="verse-headrow">
         <button type="button" class="verse-head" aria-expanded="false">
-          <div class="verse-top"></div>
+          <div class="verse-top" aria-hidden="true">
+            <img src="/art/${artwork[sectionIndexBySlug[v.slug]] || 'book'}.webp" alt="">
+          </div>
           <div class="verse-date">${v.date}${sectionName ? ` <span class="verse-section">&middot; ${sectionName}</span>` : ''}</div>
           <div class="verse-anchor">${v.anchor}<span class="ref">${v.ref}</span></div>
         </button>
       </div>
-      <div class="verse-text-inner"><div class="verse-text">
+      <div class="verse-text-inner" inert><div class="verse-text">
         <p class="verse-snippet"></p>
         <button type="button" class="hint-btn" aria-expanded="false">Show verse</button>
       </div></div>
@@ -607,6 +502,7 @@
       if (!wasOpen) {
         setFull(false);
         card.classList.add('is-open');
+        card.querySelector('.verse-text-inner').inert = false;
         head.setAttribute('aria-expanded', 'true');
       }
     });
@@ -710,9 +606,18 @@
   });
   dlg.addEventListener('cancel', e => { e.preventDefault(); dismiss(); });
 
+  // Keep shared theme links in sync with the visible collection.
+  function setThemeParam(name) {
+    const url = new URL(location.href);
+    if (name) url.searchParams.set('theme', name);
+    else url.searchParams.delete('theme');
+    if (url.href !== location.href) history.replaceState(history.state, '', url);
+  }
+
   function openTheme(si) {
+    setThemeParam(sections[si].name);
     const section = sections[si];
-    const accent = themeColor(si);
+    const accent = section.color;
     const prev = si > 0 ? si - 1 : null;
     const next = si < sections.length - 1 ? si + 1 : null;
 
@@ -759,6 +664,7 @@
   }
 
   function openAllVerses() {
+    setThemeParam(null);
     activeSection = null;
     panelContainer.innerHTML = '';
     const panel = document.createElement('section');
@@ -781,7 +687,7 @@
     const grid = panel.querySelector('.verse-grid');
     const items = VERSES.map(v => {
       const si = sectionIndexBySlug[v.slug];
-      return { v, accent: themeColor(si), sectionName: sections[si].name };
+      return { v, accent: sections[si].color, sectionName: sections[si].name };
     });
     items.forEach(it => grid.appendChild(renderVerseCard(it, items)));
 
@@ -794,6 +700,7 @@
   }
 
   function closeTheme() {
+    setThemeParam(null);
     activeSection = null;
     panelContainer.innerHTML = '';
     themeGrid.hidden = false;
@@ -991,6 +898,9 @@
   allVersesBtn.addEventListener('click', openAllVerses);
 
   renderThemeGrid();
+  const requestedTheme = new URLSearchParams(location.search).get('theme');
+  const themeIndex = sections.findIndex(s => s.name === requestedTheme);
+  if (themeIndex >= 0) openTheme(themeIndex);
 </script>
 </body>
 </html>
