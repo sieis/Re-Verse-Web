@@ -1,6 +1,6 @@
 # Re-Verse design guide
 
-Re-Verse pairs a printed weekly reading plan with the feel of a cut-paper music poster. Use the collage and oversized lettering for discovery. Give the verse text a quiet background and enough space to read out loud.
+Re-Verse helps readers practice the weekly verse from Progress & Perfection. The design takes its cues from cut-paper music posters. Use the collage and oversized lettering for discovery. Give the verse text a quiet background and enough space to read out loud.
 
 ## Type and illustration
 
@@ -27,14 +27,14 @@ Keep cobalt and white together on the home action and theme links. In dark mode 
 
 ## Layout
 
-- Center the masthead and content in a 76rem column with fluid side margins. The home hero pairs a three-line title with the collage. Stack the artwork after the actions on phones. Keep both actions in view before the artwork.
+- Center the masthead and content in a 76rem column with fluid side margins. The home hero pairs a three-line title with the collage. Make the email signup the primary action and link it to the form below the tutorial. Stack the artwork after the actions on phones. Keep both actions in view before the artwork.
 - Under the hero, the full-width theme strip scrolls horizontally with arrow buttons, touch or keyboard. Each link opens the corresponding library collection. The tutorial follows the links and loads YouTube on demand.
 - At full width, the library has two rows of five covers. Use the same columns for the cards within each collection. Narrow layouts keep two covers per row and switch to one verse per row. Place the count at the top right of a cover and the dates under the name.
-- On the quiz screen, keep the wheel or deck and its action together. The settings go alongside them on large screens and below them on small screens. Keep the orange pointer and hub visible on every slice.
+- On the quiz screen, keep the wheel and its Spin button together. The settings go alongside them on large screens and below them on small screens. Keep the orange pointer and hub visible on every slice.
 - Use a thin ink outline and a short offset shadow for interactive cards. Use rounded buttons for actions and a filled segment for the current selection. Dialogs share a checkerboard band in the theme color, a native modal backdrop and one expandable panel for the hint or verse.
 
 ## Behavior
 
-Light is the default. Load `theme.js` before paint, keep its theme colors in sync with the page backgrounds and repaint canvas content on `themechange`. Preserve visible focus outlines, button state attributes and keyboard navigation. Collapsed panels stay inert. Respect reduced motion for transitions, horizontal scrolling, spinning and card draws.
+Light is the default. Load `theme.js` before paint, keep its theme colors in sync with the page backgrounds and repaint canvas content on `themechange`. Preserve visible focus outlines, button state attributes and keyboard navigation. Collapsed panels stay inert. Respect reduced motion for transitions, horizontal scrolling and spinning.
 
 Serve the site from the repository root. Run `npm ci` and `npm run audit` with Chrome or Chromium installed to check mobile and desktop versions of all three pages.

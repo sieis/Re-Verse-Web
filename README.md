@@ -2,7 +2,7 @@
 
 # Re-Verse
 
-Re-Verse is a scripture memory app for [Progress & Perfection](https://progressandperfection.com). Practice 52 weekly passages with flashcards, spin the Verse Wheel or draw a random card.
+Re-Verse is a practice tool for the yearlong [Progress & Perfection](https://progressandperfection.com) Scripture Memory Challenge. [Join the email list](https://re-verse-web.netlify.app/#subscribe) for weekly reminders, then practice the 52 passages with flashcards and the Verse Wheel.
 
 **Live site:** https://re-verse-web.netlify.app/
 
@@ -19,7 +19,7 @@ Anyone memorizing Bible verses — individually or as part of a group study.
 
 ## Pages
 
-- **Home** (`/`): landing page with the title, tagline, a **Start memorizing** button, and a tutorial video.
+- **Home** (`/`): signup for weekly verse reminders, links to practice by theme, and a tutorial video.
 - **Library** (`/app/`): the verse flashcards (formerly the home page).
 - **Verse Wheel** (`/verse-wheel/`): random verse spinner.
 
@@ -39,7 +39,7 @@ Sign in from the progress card in the library with an emailed link and your prog
 
 ## Verse Wheel
 
-Prefer to be surprised? Open the [Verse Wheel](https://re-verse-web.netlify.app/verse-wheel/) from **Quiz** in the header. Press **Spin** to land on a random verse, or switch to **Deck** and press **Draw**. The pick appears full screen until dismissed, with a **Show hint** button (first five words) and a **Show verse** button (full ESV text). Choose a spin time of 1 or 3 seconds. **No Repeats** waits until every verse has appeared before starting a new round. **True Random** can pick the same verse twice in a row. A session tracker shows which verses were picked and how many times. Use the **Sections** controls to add or remove whole sections from the wheel, and the **×** on any tracker entry to drop a single verse (restore it from the **Removed verses** list). Session data lives in `sessionStorage`, so it survives leaving the page but resets when the tab closes. The wheel reads `verses.js`, so new weekly verses appear on it automatically.
+Prefer to be surprised? Open the [Verse Wheel](https://re-verse-web.netlify.app/verse-wheel/) from **Quiz** in the header. Press **Spin** or tap the wheel to land on a random verse. The pick appears full screen until dismissed, with a **Show hint** button (first five words) and a **Show verse** button (full ESV text). Choose a spin time of 1 or 3 seconds. **No Repeats** waits until every verse has appeared before starting a new round. **True Random** can pick the same verse twice in a row. A session tracker shows which verses were picked and how many times. Use the **Sections** controls to add or remove whole sections from the wheel, and the **×** on any tracker entry to drop a single verse (restore it from the **Removed verses** list). Session data lives in `sessionStorage`, so it survives leaving the page but resets when the tab closes. The wheel reads `verses.js`, so new weekly verses appear on it automatically.
 
 ## Look and feel
 

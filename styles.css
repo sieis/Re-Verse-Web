@@ -331,11 +331,32 @@ footer.social a:focus-visible {
 }
 footer.social svg { width: 18px; height: 18px; }
 
-.subscribe {
-  margin: var(--sp-sm) auto 0;
-  max-width: 420px;
-  text-align: center;
+.reminder-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  min-block-size: 44px;
+  color: var(--primary-text);
+  font-weight: 700;
+  text-underline-offset: .2em;
 }
+.subscribe {
+  margin-block-start: var(--sp-lg);
+  padding: clamp(1.75rem, 4dvw, 3.5rem) clamp(.75rem, 3dvw, 2rem);
+  text-align: center;
+  background: var(--surface);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-md);
+  scroll-margin-block-start: 2rem;
+}
+.subscribe .eyebrow { justify-content: center; font-size: .75rem; }
+.subscribe h2 {
+  font-size: clamp(2rem, 1.2rem + 3dvw, 4.3rem);
+  margin-block: .25em;
+  text-wrap: balance;
+}
+.subscribe-form { max-inline-size: 26.25rem; margin-inline: auto; }
 .subscribe iframe {
   display: block;
   width: 100%;
@@ -346,10 +367,12 @@ footer.social svg { width: 18px; height: 18px; }
   color-scheme: light;
 }
 .subscribe-text {
-  font-size: 13px;
+  max-inline-size: 52ch;
+  font-size: clamp(1rem, .85rem + .35dvw, 1.15rem);
   line-height: 1.5;
   color: var(--body);
-  margin: 0 0 var(--sp-xs);
+  text-wrap: pretty;
+  margin: 0 auto var(--sp-sm);
 }
 
 .translation-notice {
@@ -832,7 +855,7 @@ dialog.is-in::backdrop { opacity: 1; }
   text-decoration: none;
   transition: transform .2s var(--ease-out), box-shadow .2s var(--ease-out);
 }
-.hero-actions svg {
+.hero-actions svg, .reminder-link svg {
   inline-size: 1.25em;
   fill: none;
   stroke: currentColor;
