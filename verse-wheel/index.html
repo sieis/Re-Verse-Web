@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Quiz — Progress &amp; Perfection</title>
-<meta name="description" content="Spin a wheel to pull a random verse from the Progress &amp; Perfection scripture memory challenge, then say it from memory.">
+<meta name="description" content="Spin a wheel to pull a random passage from the Progress &amp; Perfection scripture memory challenge, then say it from memory.">
 <link rel="canonical" href="https://re-verse-web.netlify.app/verse-wheel/">
 <meta name="theme-color" content="#faf8f5">
 <meta property="og:title" content="Quiz — Progress &amp; Perfection">
-<meta property="og:description" content="Spin for a random memory verse, say it from memory, and peek at a hint if you get stuck.">
+<meta property="og:description" content="Spin for a random memory passage, say it from memory, and peek at a hint if you get stuck.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://re-verse-web.netlify.app/verse-wheel/">
 <meta property="og:image" content="https://re-verse-web.netlify.app/my-favicon/twitterimg.png">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Quiz — Progress &amp; Perfection">
-<meta name="twitter:description" content="Spin for a random memory verse, say it from memory, and peek at a hint if you get stuck.">
+<meta name="twitter:description" content="Spin for a random memory passage, say it from memory, and peek at a hint if you get stuck.">
 <meta name="twitter:image" content="https://re-verse-web.netlify.app/my-favicon/twitterimg.png">
 <link rel="icon" type="image/png" href="/my-favicon/favicon-96x96.png" sizes="96x96" />
 <link rel="icon" type="image/svg+xml" href="/my-favicon/favicon.svg" />
@@ -27,7 +27,7 @@
 <script src="/theme.js"></script>
 <link rel="stylesheet" href="/styles.css">
 <style>
-/* Verse Wheel page styles. Colors come from the tokens in styles.css. */
+/* Passage Wheel page styles. Colors come from the tokens in styles.css. */
 
 .wrap { max-width: 1080px; }
 .page-head { margin-bottom: var(--sp-md); }
@@ -742,7 +742,7 @@ body:has(dialog[open]) { overflow: hidden; }
         <div class="divider"></div>
         <button type="button" data-view="stack" aria-pressed="false">Deck</button>
       </div>
-      <a class="back-link" href="/app/">Verses</a>
+      <a class="back-link" href="/app/">Passages</a>
       <a class="progress-pill" data-progress-pill href="/app/"></a>
       <button type="button" class="theme-toggle" aria-label="Switch to dark theme" aria-pressed="false">
         <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
@@ -754,7 +754,7 @@ body:has(dialog[open]) { overflow: hidden; }
   </header>
 
   <main>
-    <section class="stage" aria-label="Verse wheel">
+    <section class="stage" aria-label="Passage wheel">
       <div class="stage-visual" data-view="wheel">
         <div class="wheel-wrap">
           <div class="pointer" aria-hidden="true"></div>
@@ -779,7 +779,7 @@ body:has(dialog[open]) { overflow: hidden; }
         <p class="mode-note"></p>
 
         <div class="set-tools">
-          <div class="control-label" id="set-label">Verses on the wheel</div>
+          <div class="control-label" id="set-label">Passages on the wheel</div>
           <div class="segmented set-toggle" role="group" aria-labelledby="set-label">
             <button type="button" data-set="all" aria-pressed="true">All</button>
             <div class="divider"></div>
@@ -800,7 +800,7 @@ body:has(dialog[open]) { overflow: hidden; }
 
         <div class="stats" aria-label="Session stats">
           <div class="stat"><div class="stat-label">Spins</div><div class="stat-value" data-stat="spins">0</div></div>
-          <div class="stat"><div class="stat-label">Verses seen</div><div class="stat-value" data-stat="seen">0</div></div>
+          <div class="stat"><div class="stat-label">Passages seen</div><div class="stat-value" data-stat="seen">0</div></div>
         </div>
       </div>
     </section>
@@ -809,7 +809,7 @@ body:has(dialog[open]) { overflow: hidden; }
       <div class="tracker-head">
         <div>
           <div class="section-label">This session</div>
-          <h2 class="section-head" id="tracker-title">Verse Tracker</h2>
+          <h2 class="section-head" id="tracker-title">Passage Tracker</h2>
         </div>
         <button type="button" class="reset-btn">Reset session</button>
       </div>
@@ -817,12 +817,12 @@ body:has(dialog[open]) { overflow: hidden; }
         <div class="control-label" id="sections-label">Sections on the wheel</div>
         <p class="sections-hint">Every section starts on the wheel. Tap a section to deselect it and take it off. Tap again to put it back.</p>
         <ul class="section-grid" aria-labelledby="sections-label"><!-- rendered by wheel.js --></ul>
-        <p class="edit-note">Use × on a verse below to drop just that one. The wheel keeps at least two verses.</p>
+        <p class="edit-note">Use × on a passage below to drop just that one. The wheel keeps at least two passages.</p>
       </div>
       <ul class="chip-grid"><!-- rendered by wheel.js --></ul>
       <div class="removed" hidden>
         <div class="removed-head">
-          <div class="control-label">Removed verses</div>
+          <div class="control-label">Removed passages</div>
           <button type="button" class="reset-btn restore-btn">Restore all</button>
         </div>
         <ul class="chip-grid removed-grid"><!-- rendered by wheel.js --></ul>
@@ -881,7 +881,7 @@ body:has(dialog[open]) { overflow: hidden; }
         <h2 class="result-ref" id="result-ref"></h2>
         <div class="reveal-btns">
           <button type="button" class="hint-btn" data-reveal="hint" aria-expanded="false" aria-controls="result-hint">Show hint</button>
-          <button type="button" class="hint-btn" data-reveal="verse" aria-expanded="false" aria-controls="result-hint">Show verse</button>
+          <button type="button" class="hint-btn" data-reveal="verse" aria-expanded="false" aria-controls="result-hint">Show passage</button>
         </div>
       </div>
       <div class="hint" id="result-hint" inert>

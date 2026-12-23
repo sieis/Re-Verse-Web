@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Scripture Memory — Progress &amp; Perfection</title>
-<meta name="description" content="One passage, every week, all year. A free scripture memory tool: flip through themed Bible verse flashcards, or spin the Verse Wheel for a random one.">
+<meta name="description" content="One passage, every week, all year. A free scripture memory tool: flip through themed Bible passage flashcards, or spin the Passage Wheel for a random one.">
 <link rel="canonical" href="https://re-verse-web.netlify.app/app/">
 <meta name="theme-color" content="#faf8f5">
 <meta property="og:title" content="Scripture Memory — Progress &amp; Perfection">
@@ -229,7 +229,7 @@
   .verse-text .hint-btn { padding: 8px var(--sp-xs); }
   .mode-row { margin-bottom: var(--sp-xs); }
 
-  /* ---------- verse popup (same pattern as the Verse Wheel result card) ---------- */
+  /* ---------- verse popup (same pattern as the Passage Wheel result card) ---------- */
   .popup {
     border: none;
     background: transparent;
@@ -369,7 +369,7 @@
   <main>
     <div>
       <div class="mode-row">
-        <div class="segmented" role="group" aria-label="Verse card style">
+        <div class="segmented" role="group" aria-label="Passage card style">
           <button type="button" data-mode="popup" class="is-active" aria-pressed="true">Pop-up</button>
           <button type="button" data-mode="inline" aria-pressed="false">Inline</button>
         </div>
@@ -377,7 +377,7 @@
       <div class="panel-toolbar" id="gridToolbar">
         <div class="segmented" role="group" aria-label="Browse">
           <button type="button" class="is-active" disabled>All Themes</button>
-          <button type="button" id="allVersesBtn">All Verses</button>
+          <button type="button" id="allVersesBtn">All Passages</button>
         </div>
       </div>
       <div class="theme-grid" id="themeGrid"></div>
@@ -436,7 +436,7 @@
       <div class="popup-ref"></div>
       <div class="reveal-btns">
         <button type="button" class="hint-btn" data-reveal="hint" aria-expanded="false" aria-controls="popup-hint">Show hint</button>
-        <button type="button" class="hint-btn" data-reveal="verse" aria-expanded="false" aria-controls="popup-hint">Show verse</button>
+        <button type="button" class="hint-btn" data-reveal="verse" aria-expanded="false" aria-controls="popup-hint">Show passage</button>
       </div>
       <div class="hint" id="popup-hint" inert>
         <div class="hint-inner">
@@ -451,9 +451,9 @@
       </div>
       <div class="popup-actions">
         <div class="popup-step">
-          <button type="button" class="nav-link" data-step="-1" aria-label="Previous verse">&larr;</button>
+          <button type="button" class="nav-link" data-step="-1" aria-label="Previous passage">&larr;</button>
           <span class="popup-pos" aria-live="polite"></span>
-          <button type="button" class="nav-link" data-step="1" aria-label="Next verse">&rarr;</button>
+          <button type="button" class="nav-link" data-step="1" aria-label="Next passage">&rarr;</button>
         </div>
         <button type="button" class="popup-close" data-act="dismiss">Close</button>
       </div>
@@ -470,7 +470,7 @@
     "@context": "https://schema.org",
     "@type": "WebSite",
     "name": "Scripture Memory — Progress & Perfection",
-    "description": "One passage, every week, all year. A free scripture memory tool: flip through themed Bible verse flashcards, or spin the Verse Wheel for a random one.",
+    "description": "One passage, every week, all year. A free scripture memory tool: flip through themed Bible passage flashcards, or spin the Passage Wheel for a random one.",
     "url": "https://re-verse-web.netlify.app/",
     "hasPart": VERSES.map(v => ({
       "@type": "Quotation",
@@ -577,7 +577,7 @@
       </div>
       <div class="verse-text-inner"><div class="verse-text">
         <p class="verse-snippet"></p>
-        <button type="button" class="hint-btn" aria-expanded="false">Show verse</button>
+        <button type="button" class="hint-btn" aria-expanded="false">Show passage</button>
       </div></div>
     `;
     const head = card.querySelector('.verse-head');
@@ -592,7 +592,7 @@
     function setFull(full) {
       snippet.textContent = full ? fullText : firstWords(fullText, HINT_WORDS);
       toggle.setAttribute('aria-expanded', String(full));
-      toggle.textContent = full ? 'Show hint' : 'Show verse';
+      toggle.textContent = full ? 'Show hint' : 'Show passage';
     }
     setFull(false);
     toggle.addEventListener('click', () => setFull(toggle.getAttribute('aria-expanded') !== 'true'));
@@ -641,7 +641,7 @@
     const open = mode === 'hint' || mode === 'verse';
     if (open && shown) {
       const text = shown.words.join(' ');
-      dlg.querySelector('.hint-label').textContent = mode === 'hint' ? 'First five words' : 'Full verse · ' + (shown.translation || 'ESV');
+      dlg.querySelector('.hint-label').textContent = mode === 'hint' ? 'First five words' : 'Full passage · ' + (shown.translation || 'ESV');
       dlg.querySelector('.hint-text').textContent = mode === 'hint' ? firstWords(text, HINT_WORDS) : text;
     }
     hintEl.classList.toggle('is-open', open);
@@ -726,7 +726,7 @@
           <button type="button" class="nav-link nav-prev" aria-label="Previous theme"${prev === null ? ' disabled' : ''}>&larr;</button>
           <div class="segmented" role="group" aria-label="Browse">
             <button type="button" data-action="all-themes">All Themes</button>
-            <button type="button" data-action="all-verses">All Verses</button>
+            <button type="button" data-action="all-verses">All Passages</button>
           </div>
           <button type="button" class="nav-link nav-next" aria-label="Next theme"${next === null ? ' disabled' : ''}>&rarr;</button>
         </div>
@@ -768,12 +768,12 @@
         <div class="panel-nav">
           <div class="segmented" role="group" aria-label="Browse">
             <button type="button" data-action="all-themes">All Themes</button>
-            <button type="button" class="is-active" disabled>All Verses</button>
+            <button type="button" class="is-active" disabled>All Passages</button>
           </div>
         </div>
       </div>
       <div class="panel-header">
-        <h2 class="panel-title">All Verses</h2>
+        <h2 class="panel-title">All Passages</h2>
       </div>
       <div class="verse-grid"></div>
     `;
@@ -811,7 +811,7 @@
       card.classList.toggle('is-complete', m.complete);
       badge.innerHTML = m.complete ? CHECK_SVG : '';
       badge.append(m.complete ? 'Done' : `${m.done}/${m.total}`);
-      card.setAttribute('aria-label', `${m.name}. ${m.done} of ${m.total} verses memorized.`);
+      card.setAttribute('aria-label', `${m.name}. ${m.done} of ${m.total} passages memorized.`);
     });
   }
 
@@ -900,12 +900,12 @@
 
     let nextText;
     if (!s.next) {
-      nextText = `Every verse memorized. You've reached the top level.`;
+      nextText = `Every passage memorized. You've reached the top level.`;
     } else if (s.done === 0) {
-      nextText = 'Tap the check on a verse once you can say it from memory. Finish every verse in a theme to reach Level 1.';
+      nextText = 'Tap the check on a passage once you can say it from memory. Finish every passage in a theme to reach Level 1.';
     } else {
       const left = s.next.total - s.next.done;
-      nextText = `${left} ${left === 1 ? 'verse' : 'verses'} left in ${s.next.name} to reach Level ${s.level + 1}.`;
+      nextText = `${left} ${left === 1 ? 'passage' : 'passages'} left in ${s.next.name} to reach Level ${s.level + 1}.`;
     }
 
     const segs = s.sections.map(m => el('span', {
@@ -941,7 +941,7 @@
           el('div', { class: 'pc-eyebrow' }, 'Your progress'),
           el('h2', { class: 'pc-title', id: 'progress-title' }, `Level ${s.level} of ${s.maxLevel}`),
           el('div', { class: 'pc-sub' },
-            `${s.done} of ${s.total} verses · ${s.level} of ${s.maxLevel} themes complete`)
+            `${s.done} of ${s.total} passages · ${s.level} of ${s.maxLevel} themes complete`)
         ])
       ]),
       el('div', {

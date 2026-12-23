@@ -7,7 +7,7 @@
 
    Levels: one level per section (theme) with every verse checked.
    The rule lives in stats() below; change it there and every screen follows.
-   Sections grow as weekly verses are added, so a finished section can
+   Sections grow as weekly passages are added, so a finished section can
    reopen when a new verse joins it.
 
    Also renders the shared progress pill ([data-progress-pill]) and the
@@ -127,8 +127,8 @@
         .setAttribute('stroke-dashoffset', String(RING_C * (1 - (s.total ? s.done / s.total : 0))));
       pill.querySelector('.pill-level').textContent = `Lv ${s.level}`;
       pill.querySelector('.pill-count').textContent = `${s.done}/${s.total}`;
-      pill.setAttribute('aria-label', `Level ${s.level}. ${s.done} of ${s.total} verses memorized.`);
-      pill.title = `Level ${s.level} · ${s.done} of ${s.total} verses memorized`;
+      pill.setAttribute('aria-label', `Level ${s.level}. ${s.done} of ${s.total} passages memorized.`);
+      pill.title = `Level ${s.level} · ${s.done} of ${s.total} passages memorized`;
     });
   }
 
@@ -168,7 +168,7 @@
     if (c.external || c.cleared || !c.on || c.after.level <= c.before.level) return;
     const { sec } = verseIndex.get(c.id);
     if (c.after.level === c.after.maxLevel) {
-      toast(`Level ${c.after.level}: every theme done`, `All ${c.after.total} verses memorized.`, sec.color);
+      toast(`Level ${c.after.level}: every theme done`, `All ${c.after.total} passages memorized.`, sec.color);
     } else {
       toast(`Level ${c.after.level}`, `Theme complete: ${sec.name}`, sec.color);
     }
