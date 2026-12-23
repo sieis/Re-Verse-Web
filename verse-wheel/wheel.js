@@ -24,7 +24,7 @@
   }));
   const verses = sections.flatMap(section => section.verses);
   const byId = new Map(verses.map((v, i) => [v.id, i]));
-  const MIN_ACTIVE = 2;   // a wheel needs at least two verses to be worth spinning
+  const MIN_ACTIVE = 2;   // a wheel needs at least two passages to be worth spinning
 
   /* `active` is the verses currently on the wheel (everything not removed).
      N and SLICE follow it, so slices re-divide whenever the set changes. */
