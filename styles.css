@@ -399,7 +399,8 @@ footer.social svg { width: 18px; height: 18px; }
   transition: border-color 0.15s var(--ease-out), color 0.15s var(--ease-out), background 0.15s var(--ease-out);
 }
 .reset-btn:hover:not(:disabled) { border-color: var(--primary); color: var(--primary-text); }
-.reset-btn.is-armed { background: var(--primary); color: var(--on-primary); border-color: var(--primary); box-shadow: none; }
+.reset-btn.is-armed,
+.reset-btn.is-armed:hover:not(:disabled) { background: var(--primary); color: var(--on-primary); border-color: var(--primary); box-shadow: none; }
 .reset-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 .reset-btn[hidden] { display: none; }
 

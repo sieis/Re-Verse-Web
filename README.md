@@ -8,20 +8,20 @@ Re-Verse is a practice tool for the yearlong [Progress & Perfection](https://pro
 
 ## Who it's for
 
-Anyone memorizing Bible verses — individually or as part of a group study.
+Anyone memorizing Scripture — individually or as part of a group study.
 
 ## How to use it
 
-1. Open [Re-Verse](https://re-verse-web.netlify.app/), press **Start memorizing**, and browse verses by theme in the [library](https://re-verse-web.netlify.app/app/).
-2. Pick a theme to flip through its verse flashcards, or choose **All Verses**.
-3. Say the verse from memory, then check yourself against the card.
+1. Open [Re-Verse](https://re-verse-web.netlify.app/), press **Start memorizing**, and browse passages by theme in the [library](https://re-verse-web.netlify.app/app/).
+2. Pick a theme to flip through its passage flashcards, or choose **All Passages**.
+3. Say the passage from memory, then check yourself against the card.
 4. Once you can say it, tap the check on the card (or **Mark memorized** in the pop-up).
 
 ## Pages
 
-- **Home** (`/`): signup for weekly verse reminders, a scrolling ticker that links to each theme, and a tutorial video.
-- **Library** (`/app/`): the verse flashcards (formerly the home page).
-- **Verse Wheel** (`/verse-wheel/`): random verse spinner.
+- **Home** (`/`): signup for weekly passage reminders, a scrolling ticker that links to each theme, and a tutorial video.
+- **Library** (`/app/`): the passage flashcards (formerly the home page).
+- **Verse Wheel** (`/verse-wheel/`): random passage spinner.
 
 ## Reading plan
 
@@ -29,9 +29,9 @@ The ten themes follow the [year of verses](https://github.com/sieis/progress-and
 
 ## Memorized progress
 
-Check off a verse once you can say it from memory (on the card, with **Mark memorized** in the pop-up, or on the Verse Wheel result). Each theme card shows its count, and finishing every verse in a theme earns a level. The level pill in the header shows where you stand; in the library, tap it to open or close the full progress card. Progress is honor-system and saved in this browser (`localStorage`, key `reverse-progress-v1`), keyed by the verse `slug` in `verses.js`. The level rule lives in `stats()` in `progress.js`. Since themes grow week by week, a finished theme reopens when a new verse joins it.
+Check off a passage once you can say it from memory (on the card, with **Mark memorized** in the pop-up, or on the Verse Wheel result). Each theme card shows its count, and finishing every passage in a theme earns a level. The level pill in the header shows where you stand; in the library, tap it to open or close the full progress card. Progress is honor-system and saved in this browser (`localStorage`, key `reverse-progress-v1`), keyed by the verse `slug` in `verses.js`. The level rule lives in `stats()` in `progress.js`. Since themes grow week by week, a finished theme reopens when a new verse joins it.
 
-On the Verse Wheel, the **All / Memorized / Not memorized** toggle chooses which verses are on the wheel.
+On the Verse Wheel, the **All / Memorized / Not memorized** toggle chooses which passages are on the wheel.
 
 ## Sync across devices
 
@@ -39,7 +39,7 @@ Sign in from the progress card in the library with an emailed link and your prog
 
 ## Verse Wheel
 
-Prefer to be surprised? Open the [Verse Wheel](https://re-verse-web.netlify.app/verse-wheel/) from **Quiz** in the header. Press **Spin** or tap the wheel to land on a random verse. The pick appears full screen until dismissed, with a **Show hint** button (first five words) and a **Show verse** button (full ESV text). Choose a spin time of 1 or 3 seconds. **No Repeats** waits until every verse has appeared before starting a new round. **True Random** can pick the same verse twice in a row. A session tracker shows which verses were picked and how many times. Use the **Sections** controls to add or remove whole sections from the wheel, and the **×** on any tracker entry to drop a single verse (restore it from the **Removed verses** list). Session data lives in `sessionStorage`, so it survives leaving the page but resets when the tab closes. The wheel reads `verses.js`, so new weekly verses appear on it automatically.
+Prefer to be surprised? Open the [Verse Wheel](https://re-verse-web.netlify.app/verse-wheel/) from **Quiz** in the header. Press **Spin** or tap the wheel to land on a random passage. The pick appears full screen until dismissed, with a **Show hint** button (first five words) and a **Show passage** button (full ESV text). Choose a spin time of 1 or 3 seconds. **No Repeats** waits until every verse has appeared before starting a new round. **True Random** can pick the same verse twice in a row. A session tracker shows which verses were picked and how many times. Use the **Sections** controls to add or remove whole sections from the wheel, and the **×** on any tracker entry to drop a single verse (restore it from the **Removed passages** list). Session data lives in `sessionStorage`, so it survives leaving the page but resets when the tab closes. The wheel reads `verses.js`, so new weekly passages appear on it automatically.
 
 ## Look and feel
 

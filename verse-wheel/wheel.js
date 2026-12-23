@@ -24,7 +24,7 @@
   }));
   const verses = sections.flatMap(section => section.verses);
   const byId = new Map(verses.map((v, i) => [v.id, i]));
-  const MIN_ACTIVE = 2;   // a wheel needs at least two verses to be worth spinning
+  const MIN_ACTIVE = 2;   // a wheel needs at least two passages to be worth spinning
 
   /* `active` is the verses currently on the wheel (everything not removed).
      N and SLICE follow it, so slices re-divide whenever the set changes. */
@@ -187,7 +187,7 @@
   /* True random: any verse. No repeats: only verses not yet seen this round;
      once every verse has been seen a new round starts (and the verse just
      picked is held out so it can't land twice in a row across the boundary). */
-  /* Verses seen this round that are still on the wheel. */
+  /* Passages seen this round that are still on the wheel. */
   function seenInRound() {
     return active.reduce((n, v) => n + (state.roundSeen.has(v.id) ? 1 : 0), 0);
   }
@@ -235,8 +235,8 @@
     if (canOpen) {
       readout.setAttribute('role', 'button');
       readout.tabIndex = 0;
-      readout.setAttribute('aria-label', `${v.ref}. Open verse pop-up`);
-      readout.title = 'Open verse pop-up';
+      readout.setAttribute('aria-label', `${v.ref}. Open passage pop-up`);
+      readout.title = 'Open passage pop-up';
     } else {
       readout.removeAttribute('role');
       readout.removeAttribute('tabindex');
@@ -343,7 +343,7 @@
     if (open && shown) {
       const text = shown.text;
       $('.hint-label', dlg).textContent =
-        mode === 'hint' ? 'First five words' : 'Full verse · ESV';
+        mode === 'hint' ? 'First five words' : 'Full passage · ESV';
       $('.hint-text', dlg).textContent = mode === 'hint' ? firstWords(text, HINT_WORDS) : text;
     }
     hintEl.classList.toggle('is-open', open);
@@ -569,7 +569,7 @@
 
     const left = N - seenInRound();
     if (state.mode === 'random') {
-      modeNote.textContent = 'Any verse can come up, even back to back.';
+      modeNote.textContent = 'Any passage can come up, even back to back.';
     } else if (left === 0) {
       modeNote.textContent = 'All seen. The next spin starts fresh.';
     } else {
@@ -666,14 +666,14 @@
       if (state.spinning || btn.disabled) return;
       if (btn.dataset.set === 'all') {
         state.removed = new Set();
-        updateWheel('All verses are on the wheel.');
+        updateWheel('All passages are on the wheel.');
         return;
       }
       const want = btn.dataset.set === 'memorized';
       const keep = new Set(verses.filter((v) => progress.has(v.id) === want).map((v) => v.id));
       if (keep.size < MIN_ACTIVE) return;
       state.removed = new Set(verses.filter((v) => !keep.has(v.id)).map((v) => v.id));
-      updateWheel(`${keep.size} ${want ? 'memorized' : 'not yet memorized'} verses on the wheel.`);
+      updateWheel(`${keep.size} ${want ? 'memorized' : 'not yet memorized'} passages on the wheel.`);
     }));
     progress.subscribe(() => {
       render();
@@ -683,7 +683,7 @@
     restoreBtn.addEventListener('click', () => {
       if (state.spinning || !state.removed.size) return;
       state.removed.clear();
-      updateWheel('All verses are back on the wheel.');
+      updateWheel('All passages are back on the wheel.');
     });
 
     drawWheel();
