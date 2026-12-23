@@ -33,9 +33,9 @@ Check off a passage once you can say it from memory (on the card, with **Mark me
 
 On the Verse Wheel, the **All / Memorized / Not memorized** toggle chooses which passages are on the wheel.
 
-## Sync across devices
+## Sync across devices (turned off)
 
-Sign in from the progress card in the library with an emailed link and your progress follows you to any device. Uses Supabase (`sync.js`, project "Progress and Perfection Verses"). The table and its access rules are in `supabase/schema.sql`; the project URL and publishable key are at the top of `sync.js` (clear them to turn sync off).
+Progress stays in the browser for now. To turn sync back on, uncomment the two script tags near the bottom of `app/index.html` and `verse-wheel/index.html`. With sync on, you sign in from the progress card in the library with an emailed link and your progress follows you to any device. Uses Supabase (`sync.js`, project "Progress and Perfection Verses"). The table and its access rules are in `supabase/schema.sql`; the project URL and publishable key are at the top of `sync.js` (clear them to turn sync off).
 
 ## Verse Wheel
 

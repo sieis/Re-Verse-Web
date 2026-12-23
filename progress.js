@@ -1,5 +1,5 @@
 /* Memorized-verse progress. Honor system, stored in this browser,
-   and synced to an account by sync.js when signed in.
+   and synced to an account by sync.js when that is loaded and signed in.
 
    Storage shape (localStorage 'reverse-progress-v1'):
      { v: 1, verses: { "<verse slug>": "<ISO date checked>" } }
