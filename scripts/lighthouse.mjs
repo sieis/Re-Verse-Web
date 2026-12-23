@@ -16,7 +16,7 @@ const routes = [
 const types = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css',
   '.js': 'text/javascript', '.woff2': 'font/woff2',
-  '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon',
+  '.svg': 'image/svg+xml', '.avif': 'image/avif', '.webp': 'image/webp', '.png': 'image/png', '.ico': 'image/x-icon',
   '.txt': 'text/plain', '.xml': 'application/xml',
   '.webmanifest': 'application/manifest+json',
 };

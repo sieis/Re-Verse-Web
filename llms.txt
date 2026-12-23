@@ -1,6 +1,6 @@
 # Re-Verse
 
-> Re-Verse is a scripture memory app for [Progress & Perfection](https://progressandperfection.com). Browse a year of weekly passages as flashcards, or spin the Passage Wheel to drill a random one.
+> Re-Verse is a practice tool for the yearlong [Progress & Perfection](https://progressandperfection.com) Scripture Memory Challenge. [Join the email list](https://re-verse-web.netlify.app/#subscribe) for weekly reminders, then practice the 52 passages with flashcards and the Verse Wheel.
 
 Re-Verse is a static, client-rendered site (no build step). `index.html` is the landing page, `app/index.html` is the passage library (flashcards), `verse-wheel/` is the random passage spinner (`index.html` plus `wheel.js`), `verses.js` holds the verse data consumed by both, `styles.css` holds the shared light/dark design tokens, `theme.js` runs the theme toggle, `progress.js` tracks memorized verses and levels in the browser, and `sync.js` optionally syncs that progress to an account through Supabase (magic-link email sign-in). Live site: https://re-verse-web.netlify.app/
 

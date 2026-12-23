@@ -5,11 +5,6 @@
   }
 
   const SESSION_KEY = 'reverse-wheel-session-v1';
-  /* Section colors come from the CSS tokens (--sec-1 … --sec-7 in styles.css), the
-     same ones the library uses. DOM elements reference them as var(--sec-N) so they
-     follow the theme automatically; the canvas resolves them at draw time. */
-  const SECTION_COLOR_COUNT = 7;
-  const secVar = (i) => `var(--sec-${(i % SECTION_COLOR_COUNT) + 1})`;
   const cssVar = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
   /* Spin-time options: duration -> full turns before landing (fewer turns at
      shorter times so it stays readable, but always enough to pass every slice). */
@@ -20,25 +15,16 @@
   const progress = window.reverseProgress;
 
   /* ===== DATA ===== */
-  const sectionIndex = new Map();
-  const verses = VERSES.map((v) => {
-    if (!sectionIndex.has(v.section)) sectionIndex.set(v.section, sectionIndex.size);
-    return {
-      id: v.slug,
-      ref: v.ref,
-      text: v.words.join(' '),
-      section: v.section,
-      ci: sectionIndex.get(v.section),
-      color: secVar(sectionIndex.get(v.section))
-    };
-  });
-  const byId = new Map(verses.map((v, i) => [v.id, i]));
-  const sections = [...sectionIndex.keys()].map((name) => ({
-    name,
-    color: secVar(sectionIndex.get(name)),
-    verses: verses.filter((v) => v.section === name)
+  const sections = progress.sections.map(({ name, color, token, index, verses }) => ({
+    name, color, token,
+    verses: verses.map(v => ({
+      id: v.slug, ref: v.ref, text: v.words.join(' '),
+      section: name, ci: index, color
+    }))
   }));
-  const MIN_ACTIVE = 2;   // a wheel needs at least two passages to be worth spinning
+  const verses = sections.flatMap(section => section.verses);
+  const byId = new Map(verses.map((v, i) => [v.id, i]));
+  const MIN_ACTIVE = 2;   // a wheel needs at least two verses to be worth spinning
 
   /* `active` is the verses currently on the wheel (everything not removed).
      N and SLICE follow it, so slices re-divide whenever the set changes. */
@@ -54,7 +40,6 @@
   /* ===== STATE ===== */
   const state = {
     mode: 'norepeat',      // 'random' | 'norepeat'
-    view: 'wheel',         // 'wheel' | 'stack' (deck)
     spinMs: DEFAULT_MS,    // 1000 | 3000
     counts: {},            // verse id -> times selected this session
     roundSeen: new Set(),  // verse ids seen in the current round (drives no-repeat)
@@ -85,7 +70,6 @@
       state.pending = byId.has(raw.pending) ? raw.pending : null;
       if (raw.mode === 'random' || raw.mode === 'norepeat') state.mode = raw.mode;
       if (SPEEDS[raw.spinMs]) state.spinMs = raw.spinMs;
-      if (['wheel', 'stack'].includes(raw.view)) state.view = raw.view;
     } catch (e) { /* storage unavailable or corrupt — start fresh */ }
   }
 
@@ -100,8 +84,7 @@
         last: state.last,
         pending: state.pending,
         mode: state.mode,
-        spinMs: state.spinMs,
-        view: state.view
+        spinMs: state.spinMs
       }));
     } catch (e) { /* ignore */ }
   }
@@ -109,8 +92,6 @@
   /* ===== ELEMENTS ===== */
   const $ = (sel, root = document) => root.querySelector(sel);
   const canvas = $('.wheel');
-  const stageVisual = $('.stage-visual');
-  const stackEl = $('.stack-stage');
   const pointer = $('.pointer');
   const readout = $('.readout');
   const readoutLabel = $('.readout-label');
@@ -147,7 +128,7 @@
     const hubR = R * 0.17;
     const step = (Math.PI * 2) / N;
     const start = -Math.PI / 2;
-    const palette = Array.from({ length: SECTION_COLOR_COUNT }, (_, i) => cssVar(`--sec-${i + 1}`));
+    const palette = sections.map(s => cssVar(s.token) || cssVar('--sec-1'));
     const gap = cssVar('--wheel-gap');
     const shade = cssVar('--wheel-shade');
     const labelColor = cssVar('--wheel-text');
@@ -159,7 +140,7 @@
       ctx.moveTo(c, c);
       ctx.arc(c, c, R, a0, a1);
       ctx.closePath();
-      ctx.fillStyle = palette[v.ci % SECTION_COLOR_COUNT];
+      ctx.fillStyle = palette[v.ci];
       ctx.fill();
       if (i % 2) {            // alternate shading so neighbours in one section stay distinct
         ctx.fillStyle = shade;
@@ -171,7 +152,7 @@
     });
 
     /* One font size for the whole wheel, shrunk until the longest reference fits. */
-    const family = "'Inter', -apple-system, system-ui, sans-serif";
+    const family = cssVar("--font");
     const maxLen = R - hubR - 24;
     let fs = Math.max(8, Math.min(14, ((2 * Math.PI * R * 0.7) / N) * 0.5));
     ctx.font = `600 ${fs}px ${family}`;
@@ -200,195 +181,6 @@
   function indexAtPointer(angle) {
     const a = (((-angle) % 360) + 360) % 360;
     return Math.min(N - 1, Math.floor(a / SLICE));
-  }
-
-  /* ===== VIEWS ===== */
-  const isDeck = () => state.view === 'stack';   // the deck "draws" rather than "spins"
-  const verb = () => (isDeck() ? 'Draw' : 'Spin');
-
-  /* "1 Peter 5:6-7" may wrap before the chapter, never inside the book name. */
-  const keepBook = (ref) => ref.replace(/^(\d) /, '$1\u00a0');
-
-  function setView(view) {
-    if (state.spinning) return;
-    state.view = view;
-    stageVisual.dataset.view = view;
-    document.querySelectorAll('.view-pick-toggle button').forEach((btn) => {
-      const on = btn.dataset.view === view;
-      btn.classList.toggle('is-active', on);
-      btn.setAttribute('aria-pressed', String(on));
-    });
-    spinBtn.textContent = verb();
-    $('[data-act="again"]', dlg).textContent = `${verb()} Again`;
-    $('.stat-label', $('[data-stat="spins"]').parentElement).textContent = isDeck() ? 'Draws' : 'Spins';
-    if (readout.classList.contains('is-idle')) readoutRef.textContent = `Press ${verb().toLowerCase()}`;
-    saveSession();
-    if (view === 'wheel') drawWheel();
-    if (view === 'stack') restStack();
-  }
-
-  /* ===== STACK VIEW =====
-     A real-looking deck: STACK_N card backs plus one "pull" card that is
-     dealt out and flipped. Moves use the Web Animations API; each phase
-     commits its end state so the next starts from where the last left off. */
-  const STACK_N = 18;
-  let stackCards = [];
-  let pullEl = null;
-  const BACK = '<div class="cb"><span>&amp;</span></div>';
-  /* Card k in the pile sits a hair up and to the side of the one below. */
-  const off = (k) => `translate(${((k * 7) % 3 - 1) * 0.35}px, ${-k * 1.1}px)`;
-  const T = (k, x = 0, y = 0, r = 0) => `${off(k)} translate(${x}%, ${y}%) rotate(${r}deg)`;
-  const P = (k, x, y, r, flip, sc) => `${off(k)} translate(${x}%, ${y}%) rotate(${r}deg) rotateY(${flip}deg) scale(${sc})`;
-  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-
-  function play(el, frames, opts) {
-    const a = el.animate(frames, { fill: 'forwards', ...opts });
-    return a.finished.then(() => { a.commitStyles(); a.cancel(); });
-  }
-
-  function buildStack() {
-    stackEl.innerHTML = '';
-    stackCards = Array.from({ length: STACK_N }, (_, k) => {
-      const c = document.createElement('div');
-      c.className = 'sc';
-      c.innerHTML = BACK;
-      stackEl.appendChild(c);
-      return c;
-    });
-    pullEl = document.createElement('div');
-    pullEl.className = 'pull';
-    pullEl.innerHTML = '<div class="pull-side pull-back">' + BACK + '</div>' +
-      '<div class="pull-side pull-face"><i class="pf-pip tl"></i><i class="pf-pip br"></i>' +
-      '<div class="pf-sec"></div><div class="pf-rule"></div><div class="pf-ref"></div><div class="pf-no"></div></div>';
-    stackEl.appendChild(pullEl);
-  }
-
-  function setPullFace(v) {
-    const face = $('.pull-face', pullEl);
-    face.style.setProperty('--accent', v.color);
-    $('.pf-sec', face).textContent = v.section;
-    const ref = $('.pf-ref', face);
-    ref.textContent = keepBook(v.ref);
-    /* Shrink up to ~25% to keep the reference on one line; past that, let it
-       wrap (between book and chapter) at the smaller size. */
-    ref.style.setProperty('--fit', 1);
-    ref.style.whiteSpace = 'nowrap';
-    const room = ref.parentElement.clientWidth * 0.8;
-    if (room && ref.scrollWidth > room) ref.style.setProperty('--fit', Math.max(0.75, room / ref.scrollWidth).toFixed(3));
-    ref.style.whiteSpace = '';
-    $('.pf-no', face).textContent = `No. ${byId.get(v.id) + 1} of ${verses.length}`;
-  }
-
-  /* Squared-up pile; the last pick (if any) lies face up in front of it. */
-  const PULL_FRONT = P(STACK_N, 0, -16, 0, 180, 1.15);
-  function restStack() {
-    if (state.spinning || !pullEl) return;
-    stackCards.forEach((c, k) => { c.style.transform = T(k); c.style.zIndex = 2 * k; });
-    if (state.last) {
-      setPullFace(verses[byId.get(state.last)]);
-      pullEl.style.transform = PULL_FRONT;
-      pullEl.style.zIndex = 1000;
-      pullEl.classList.add('is-out');
-    } else {
-      pullEl.classList.remove('is-out', 'is-revealed');
-    }
-  }
-
-  /* One riffle: cut, the halves swing apart, then fall back together
-     interleaved a card or two at a time, and the pile squares up. */
-  async function riffle(dur) {
-    const n = stackCards.length;
-    const half = Math.floor(n / 2) + (Math.random() < 0.5 ? -1 : 1);
-    const left = stackCards.slice(0, half);
-    const right = stackCards.slice(half);
-    const split = dur * 0.3;
-    await Promise.all(stackCards.map((c, k) => {
-      const isL = k < half;
-      const j = isL ? k : k - half;
-      return play(c, [{ transform: T(k) }, { transform: T(j, isL ? -54 : 54, 4, isL ? -7 : 7) }],
-        { duration: split, easing: 'cubic-bezier(.3,.7,.25,1)', delay: isL ? 0 : 40 });
-    }));
-
-    /* interleave from the bottom up, in clumps of 1–2 like real thumbs */
-    const order = [];
-    let a = 0, b = 0, fromL = Math.random() < 0.5;
-    while (a < left.length || b < right.length) {
-      const clump = Math.random() < 0.7 ? 1 : 2;
-      for (let i = 0; i < clump; i++) {
-        if (fromL && a < left.length) order.push(['L', a++]);
-        else if (!fromL && b < right.length) order.push(['R', b++]);
-      }
-      fromL = a >= left.length ? false : b >= right.length ? true : !fromL;
-    }
-    const fall = dur * 0.5;
-    const each = fall * 0.45;
-    const gap = (fall - each) / Math.max(1, n - 1);
-    await Promise.all(order.map(([side, j], k) => {
-      const c = side === 'L' ? left[j] : right[j];
-      const sx = side === 'L' ? -1 : 1;
-      c.style.zIndex = 2 * k;
-      return play(c, [
-        { transform: T(j, sx * 54, 4, sx * 7) },
-        { transform: T(k, sx * 24, -7, sx * 3), offset: 0.5 },
-        { transform: T(k) }
-      ], { duration: each, delay: k * gap, easing: 'cubic-bezier(.45,.05,.4,1)' });
-    }));
-    stackCards = order.map(([side, j]) => (side === 'L' ? left[j] : right[j]));
-
-    /* square up: a small tap down and back */
-    await Promise.all(stackCards.map((c, k) => play(c,
-      [{ transform: T(k) }, { transform: T(k, 0, 1.5, 0) }, { transform: T(k) }],
-      { duration: dur * 0.2, easing: 'ease-in-out' })));
-  }
-
-  async function stackDraw(index, done) {
-    const v = active[index];
-    setReadout(null, { label: 'Shuffling', mode: 'spinning' });
-    readoutRef.textContent = 'Riffling…';
-
-    if (reducedMotion.matches) {
-      setPullFace(v);
-      pullEl.classList.add('is-out', 'is-revealed');
-      pullEl.style.transform = PULL_FRONT;
-      pullEl.style.zIndex = 1000;
-      setTimeout(done, 150);
-      return;
-    }
-
-    /* the last pick slides back onto the pile first */
-    if (pullEl.classList.contains('is-out')) {
-      pullEl.classList.remove('is-revealed');
-      await play(pullEl, [{ transform: PULL_FRONT, opacity: 1 }, { transform: P(STACK_N, 0, -4, 0, 180, 1), opacity: 0 }],
-        { duration: 260, easing: 'ease-in' });
-      pullEl.classList.remove('is-out');
-      pullEl.style.opacity = '';
-    }
-
-    const passes = state.spinMs > 1000 ? 2 : 1;
-    const per = state.spinMs > 1000 ? 1250 : 1000;
-    for (let i = 0; i < passes; i++) await riffle(per);
-
-    /* deal: a card slides out of the middle of the pile, comes forward and turns over */
-    readoutLabel.textContent = 'Drawing';
-    readoutRef.textContent = '…';
-    setPullFace(v);
-    const mid = Math.floor(STACK_N * (0.35 + Math.random() * 0.3));
-    pullEl.style.zIndex = 2 * mid + 1;
-    pullEl.style.transform = P(mid, 0, 0, 0, 0, 1);
-    pullEl.classList.add('is-out');
-    const tilt = (Math.random() - 0.5) * 6;
-    await play(pullEl, [
-      { transform: P(mid, 0, 0, 0, 0, 1) },
-      { transform: P(mid, tilt * 1.5, -58, tilt, 0, 1) }
-    ], { duration: 520, easing: 'cubic-bezier(.3,.6,.2,1)' });
-    pullEl.style.zIndex = 1000;
-    await play(pullEl, [
-      { transform: P(mid, tilt * 1.5, -58, tilt, 0, 1) },
-      { transform: P(STACK_N, 0, -34, tilt / 2, 90, 1.22), offset: 0.5 },
-      { transform: PULL_FRONT }
-    ], { duration: 620, easing: 'cubic-bezier(.35,.1,.25,1)' });
-    pullEl.classList.add('is-revealed');
-    done();
   }
 
   /* ===== PICKING ===== */
@@ -435,7 +227,7 @@
     readout.classList.toggle('is-spinning', mode === 'spinning');
     readout.style.setProperty('--accent', v ? v.color : 'var(--hairline-strong)');
     if (label != null) readoutLabel.textContent = label;
-    readoutRef.textContent = v ? v.ref : `Press ${verb().toLowerCase()}`;
+    readoutRef.textContent = v ? v.ref : 'Press spin';
 
     /* Once a verse has landed, the card doubles as a button that reopens its pop-up. */
     const canOpen = !!v && mode === 'final';
@@ -464,15 +256,15 @@
     spinBtn.disabled = true;
     resetBtn.disabled = true;
     disarmReset();
-    spinBtn.textContent = isDeck() ? 'Drawing…' : 'Spinning…';
-    live.textContent = isDeck() ? 'Drawing.' : 'Spinning.';
+    spinBtn.textContent = 'Spinning…';
+    live.textContent = 'Spinning.';
     renderEditors();
 
     const { index, rollover } = pickTarget();
 
     const land = () => {
       state.spinning = false;
-      spinBtn.textContent = verb();
+      spinBtn.textContent = 'Spin';
       spinBtn.disabled = false;
       resetBtn.disabled = false;
 
@@ -481,11 +273,8 @@
       setReadout(v, { label: v.section, mode: 'final' });
       live.textContent = `Landed on ${v.ref}.`;
       render({ flash: v.id });
-      const pause = { wheel: 450, stack: 1000 }[state.view];
-      setTimeout(() => showResult(v), reducedMotion.matches ? 0 : pause);
+      setTimeout(() => showResult(v), reducedMotion.matches ? 0 : 450);
     };
-
-    if (state.view === 'stack') { stackDraw(index, land); return; }
 
     /* Land somewhere inside the target slice (not on an edge), after a few full turns. */
     const within = (0.2 + Math.random() * 0.6) * SLICE;
@@ -713,7 +502,6 @@
   function updateWheel(message) {
     applyActive();
     buildTracker();
-    restStack();
     drawWheel();
     saveSession();
     render();
@@ -845,14 +633,8 @@
     loadSession();
     applyActive();
     buildTracker();
-    buildStack();
     setMode(state.mode);
     setSpinMs(state.spinMs);
-    setView(state.view);
-    document.querySelectorAll('.view-pick-toggle button')
-      .forEach((btn) => btn.addEventListener('click', () => setView(btn.dataset.view)));
-    stackEl.addEventListener('click', spin);
-
     document.querySelectorAll('.mode-toggle button')
       .forEach((btn) => btn.addEventListener('click', () => setMode(btn.dataset.mode)));
     document.querySelectorAll('.speed-toggle button')
