@@ -2,9 +2,9 @@
 
 # Re-Verse
 
-Re-Verse is a practice tool for the yearlong [Progress & Perfection](https://progressandperfection.com) Scripture Memory Challenge. [Join the email list](https://re-verse-web.netlify.app/#subscribe) for weekly reminders, then practice the 52 passages with flashcards and the Verse Wheel.
+Re-Verse is a practice tool for the yearlong [Progress & Perfection](https://progressandperfection.com) Scripture Memory Challenge. [Join the email list](https://verses.progressandperfection.com/#subscribe) for weekly reminders, then practice the 52 passages with flashcards and the Verse Wheel.
 
-**Live site:** https://re-verse-web.netlify.app/
+**Live site:** https://verses.progressandperfection.com/
 
 ## Who it's for
 
@@ -12,7 +12,7 @@ Anyone memorizing Scripture — individually or as part of a group study.
 
 ## How to use it
 
-1. Open [Re-Verse](https://re-verse-web.netlify.app/), press **Start memorizing**, and browse passages by theme in the [library](https://re-verse-web.netlify.app/app/).
+1. Open [Re-Verse](https://verses.progressandperfection.com/), press **Start memorizing**, and browse passages by theme in the [library](https://verses.progressandperfection.com/app/).
 2. Pick a theme to flip through its passage flashcards, or choose **All Passages**.
 3. Say the passage from memory, then check yourself against the card.
 4. Once you can say it, tap the check on the card (or **Mark memorized** in the pop-up).
@@ -39,7 +39,7 @@ Progress stays in the browser for now. To turn sync back on, uncomment the two s
 
 ## Verse Wheel
 
-Prefer to be surprised? Open the [Verse Wheel](https://re-verse-web.netlify.app/verse-wheel/) from **Quiz** in the header. Press **Spin** or tap the wheel to land on a random passage. The pick appears full screen until dismissed, with a **Show hint** button (first five words) and a **Show passage** button (full ESV text). Choose a spin time of 1 or 3 seconds. **No Repeats** waits until every verse has appeared before starting a new round. **True Random** can pick the same verse twice in a row. A session tracker shows which verses were picked and how many times. Use the **Sections** controls to add or remove whole sections from the wheel, and the **×** on any tracker entry to drop a single verse (restore it from the **Removed passages** list). Session data lives in `sessionStorage`, so it survives leaving the page but resets when the tab closes. The wheel reads `verses.js`, so new weekly passages appear on it automatically.
+Prefer to be surprised? Open the [Verse Wheel](https://verses.progressandperfection.com/verse-wheel/) from **Quiz** in the header. Press **Spin** or tap the wheel to land on a random passage. The pick appears full screen until dismissed, with a **Show hint** button (first five words) and a **Show passage** button (full ESV text). Choose a spin time of 1 or 3 seconds. **No Repeats** waits until every verse has appeared before starting a new round. **True Random** can pick the same verse twice in a row. A session tracker shows which verses were picked and how many times. Use the **Sections** controls to add or remove whole sections from the wheel, and the **×** on any tracker entry to drop a single verse (restore it from the **Removed passages** list). Session data lives in `sessionStorage`, so it survives leaving the page but resets when the tab closes. The wheel reads `verses.js`, so new weekly passages appear on it automatically.
 
 ## Look and feel
 
