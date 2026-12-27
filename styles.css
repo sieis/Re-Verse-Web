@@ -978,6 +978,7 @@ dialog.is-in::backdrop { opacity: 1; }
   place-items: center;
 }
 .tutorial a { color: var(--primary-text); font-weight: 700; text-underline-offset: .16em; }
+.tutorial .reminder-link { margin-block-start: 1.5rem; }
 .tutorial-video {
   background: var(--blue);
   aspect-ratio: 16 / 9;
