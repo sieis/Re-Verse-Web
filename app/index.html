@@ -401,6 +401,10 @@
   const gridToolbar = document.getElementById('gridToolbar');
   const allVersesBtn = document.getElementById('allVersesBtn');
 
+  // Week numbers follow the full reading plan, not a theme or calendar year.
+  const weekBySlug = new Map(VERSES.map((v, i) => [v.slug, i + 1]));
+  const weekLabel = v => `Week ${weekBySlug.get(v.slug)}`;
+
   const sectionIndexBySlug = {};
   sections.forEach((section, si) => {
     section.verses.forEach(v => { sectionIndexBySlug[v.slug] = si; });
@@ -409,9 +413,9 @@
   function renderThemeGrid() {
     themeGrid.innerHTML = '';
     sections.forEach((section, si) => {
-      const first = section.verses[0].date;
-      const last = section.verses[section.verses.length - 1].date;
-      const range = first + ' – ' + last;
+      const first = weekBySlug.get(section.verses[0].slug);
+      const last = weekBySlug.get(section.verses[section.verses.length - 1].slug);
+      const range = `Weeks ${first}–${last}`;
 
       const card = document.createElement('button');
       card.type = 'button';
@@ -472,7 +476,7 @@
           <div class="verse-top" aria-hidden="true">
             <img src="/art/${artwork[sectionIndexBySlug[v.slug]] || 'book'}.webp" alt="">
           </div>
-          <div class="verse-date">${v.date}${sectionName ? ` <span class="verse-section">&middot; ${sectionName}</span>` : ''}</div>
+          <div class="verse-date">${weekLabel(v)}${sectionName ? ` <span class="verse-section">&middot; ${sectionName}</span>` : ''}</div>
           <div class="verse-anchor">${v.anchor}<span class="ref">${v.ref}</span></div>
         </button>
       </div>
@@ -561,7 +565,7 @@
     pos = i;
     shown = v;
     dlg.querySelector('.popup-card').style.setProperty('--accent', accent);
-    dlg.querySelector('.popup-eyebrow').textContent = v.date + (sectionName ? ' · ' + sectionName : '');
+    dlg.querySelector('.popup-eyebrow').textContent = weekLabel(v) + (sectionName ? ' · ' + sectionName : '');
     dlg.querySelector('.popup-anchor').textContent = v.anchor;
     dlg.querySelector('.popup-ref').textContent = v.ref;
     dlg.querySelector('.popup-pos').textContent = (i + 1) + ' of ' + list.length;
