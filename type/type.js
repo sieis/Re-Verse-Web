@@ -140,6 +140,7 @@
     entry.readOnly = false;
     $('time').textContent = '0.0s';
     $('accuracy').textContent = '–';
+    $('wpm').textContent = '–';
     showBest();
     $('result').hidden = true;
     $('passage-text').textContent = prefs.hard
@@ -149,9 +150,7 @@
 
   const bestKey = () => VERSES[index].slug + (prefs.hard ? ':hard' : '');
   function showBest() {
-    const best = prefs.best[bestKey()];
-    $('wpm').textContent = '–';
-    $('wpm').title = best ? `Best: ${best} WPM` : '';
+    $('best').textContent = prefs.best[bestKey()] || '–';
   }
 
   const seconds = () => (performance.now() - startedAt) / 1000;
@@ -190,7 +189,7 @@
     if (wpm > best) { prefs.best[bestKey()] = wpm; save(); }
     $('time').textContent = time.toFixed(1) + 's';
     $('wpm').textContent = wpm;
-    $('wpm').title = `Best: ${Math.max(wpm, best)} WPM`;
+    showBest();
     $('result').hidden = false;
     $('result-text').textContent = `Done! ${wpm} WPM. ` +
       (!best ? '' : wpm > best ? `New best, up from ${best}. ` : `Your best is ${best}. `) +

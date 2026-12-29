@@ -89,7 +89,7 @@
 
   .stats {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     border-block: 1px solid var(--hairline);
     padding-block: var(--sp-xs);
     gap: var(--sp-xxs);
@@ -137,6 +137,7 @@
   .actions .reset-btn { min-block-size: 44px; }
 
   @media (max-width: 40rem) {
+    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--sp-xs); }
     .sections button { font-size: .8rem; }
   }
 </style>
@@ -194,6 +195,7 @@
           <div><dt>Time</dt><dd id="time">0.0s</dd></div>
           <div><dt>WPM</dt><dd id="wpm">–</dd></div>
           <div><dt>Accuracy</dt><dd id="accuracy">–</dd></div>
+          <div><dt>Best WPM</dt><dd id="best">–</dd></div>
         </dl>
 
         <div class="passage-head">
