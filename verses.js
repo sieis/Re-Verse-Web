@@ -187,7 +187,7 @@ const VERSES = [
   {
     slug: "jeremiah-33-2-3", date: "Sep 07", section: "Hope",
     ref: "Jeremiah 33:2-3", anchor: "Plead", translation: "ESV",
-    words: ["Thus","says","the","LORD","who","made","the","earth,","the","LORD","who","formed","it","to","establish","it—","the","LORD","is","his","name:","Call","to","me,","and","I","will","answer","you,","and","will","tell","you","great","and","hidden","things","that","you","have","not","known."]
+    words: ["Thus","says","the","LORD","who","made","the","earth,","the","LORD","who","formed","it","to","establish","it—","the","LORD","is","his","name:","Call","to","me","and","I","will","answer","you,","and","will","tell","you","great","and","hidden","things","that","you","have","not","known."]
   },
   {
     slug: "2-corinthians-4-16-17", date: "Sep 14", section: "Hope",
