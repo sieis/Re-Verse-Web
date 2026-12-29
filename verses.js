@@ -262,7 +262,7 @@ const VERSES = [
   {
     slug: "romans-5-3-4", date: "Dec 21", section: "Endurance",
     ref: "Romans 5:3-4", anchor: "Character", translation: "ESV",
-    words: ["More","than","that,","we","rejoice","in","our","sufferings,","knowing","that","suffering","produces","endurance,","and","endurance","produces","character,","and","character","produces","hope,"]
+    words: ["Not","only","that,","but","we","rejoice","in","our","sufferings,","knowing","that","suffering","produces","endurance,","and","endurance","produces","character,","and","character","produces","hope,"]
   },
   {
     slug: "hebrews-12-1-2", date: "Dec 28", section: "Endurance",
