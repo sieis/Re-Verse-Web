@@ -5,7 +5,7 @@
   const PREFS = 'reverse-typing-v1';
   const SIZES = [0.85, 1, 1.15, 1.3, 1.5];
 
-  /* { verse: slug, hard: bool, size: index, best: { "slug" | "slug:hard": wpm } } */
+  /* { verse: slug, hard: bool, random: bool, size: index, best: { "slug" | "slug:hard": wpm } } */
   let prefs = { size: 1, best: {} };
   try { Object.assign(prefs, JSON.parse(localStorage.getItem(PREFS)) || {}); } catch (e) { /* start fresh */ }
   const save = () => {
@@ -29,12 +29,50 @@
   let clock = 0;
   let done = false;
 
-  /* Characters a keyboard can't easily produce accept a plain stand-in. */
-  const plain = (c) => c.replace(/[‘’]/, "'").replace(/[“”]/, '"').replace(/[–—]/, '-');
+  /* Punctuation is never checked: type it or leave it out. A dash can also be a space. */
+  const isMark = (c) => /[^A-Za-z0-9 ]/.test(c);
+  const isDash = (c) => /[-–—]/.test(c);
   /* The ESV sets LORD in small capitals; "Lord" counts. */
   let smallCaps = new Set();
-  const matches = (c, i) => plain(c) === plain(target[i]) ||
+  const matches = (c, i) => c === target[i] ||
     (smallCaps.has(i) && c === target[i].toLowerCase());
+
+  /* Line typed text up with the passage, stepping over punctuation.
+     keys: per typed character, true or false, or null when it doesn't count.
+     marks: per passage character, true or false once passed. */
+  function align(value) {
+    const keys = [];
+    const marks = [];
+    let at = 0;
+    let dashed = false;   // just passed a dash, so spaces around it are fine
+    for (const c of value) {
+      if (isMark(c)) {
+        if (isDash(c) && isDash(target[at] || '')) { marks[at++] = true; dashed = true; }
+        keys.push(null);
+        continue;
+      }
+      if (c === ' ' && isDash(target[at] || '') && target[at + 1] !== ' ') {
+        marks[at++] = true;
+        dashed = true;
+        keys.push(true);
+        continue;
+      }
+      if (c === ' ' && dashed && target[at] !== ' ') { keys.push(null); continue; }
+      dashed = false;
+      while (at < target.length && isMark(target[at])) {
+        if (isDash(target[at]) && c === ' ') dashed = true;
+        marks[at++] = true;
+      }
+      const ok = at < target.length && matches(c, at);
+      if (at < target.length) marks[at++] = ok;
+      keys.push(ok);
+    }
+    let next = at;        // the next character that has to be typed
+    while (next < target.length && isMark(target[next])) next++;
+    const complete = next === target.length && !keys.includes(false);
+    if (complete) while (at < target.length) marks[at++] = true;
+    return { keys, marks, next, complete };
+  }
 
   // ---------- passage ----------
   function render() {
@@ -48,22 +86,20 @@
         passage.appendChild(word);
       }
       const span = document.createElement('span');
-      span.className = c === ' ' ? 'ch space' : 'ch';
+      span.className = c === ' ' ? 'ch space' : isMark(c) ? 'ch mark' : 'ch';
       span.textContent = c;
       word.appendChild(span);
       chars.push(span);
-      if (c === ' ' || plain(c) === '-') word = null;   // lines may break here
+      if (c === ' ' || isDash(c)) word = null;   // lines may break here
     }
   }
 
   function paint() {
-    const value = entry.value;
-    const caret = done ? -1 : Math.min(entry.selectionStart, target.length);
+    const { marks } = align(entry.value);
+    const caret = done ? -1 : align(entry.value.slice(0, entry.selectionStart)).next;
     chars.forEach((span, i) => {
-      const has = i < value.length;
-      const ok = has && matches(value[i], i);
-      span.classList.toggle('ok', ok);
-      span.classList.toggle('bad', has && !ok);
+      span.classList.toggle('ok', marks[i] === true);
+      span.classList.toggle('bad', marks[i] === false);
       span.classList.toggle('cur', i === caret);
     });
   }
@@ -131,13 +167,15 @@
     let from = 0;
     while (from < typed.length && typed[from] === value[from]) from++;
     const added = Math.max(0, entry.selectionStart - from);
+    const result = align(value);
     for (let i = from; i < from + added && i < value.length; i++) {
+      if (result.keys[i] === null) continue;
       keys++;
-      if (i < target.length && matches(value[i], i)) hits++;
+      if (result.keys[i]) hits++;
     }
     typed = value;
     if (keys) $('accuracy').textContent = Math.floor((hits / keys) * 100) + '%';
-    if (value.length === target.length && [...value].every(matches)) finish();
+    if (result.complete) finish();
     paint();
   }
 
@@ -147,7 +185,8 @@
     entry.readOnly = true;
     const time = seconds();
     // Standard words per minute: five characters make a word.
-    const wpm = Math.round((target.length / 5) / (time / 60));
+    const length = [...target].filter((c) => !isMark(c)).length;
+    const wpm = Math.round((length / 5) / (time / 60));
     const best = prefs.best[bestKey()] || 0;
     if (wpm > best) { prefs.best[bestKey()] = wpm; save(); }
     $('time').textContent = time.toFixed(1) + 's';
@@ -193,6 +232,8 @@
     card.style.setProperty('--scale', SIZES[prefs.size]);
     $('smaller').disabled = prefs.size === 0;
     $('bigger').disabled = prefs.size === SIZES.length - 1;
+    $('random').setAttribute('aria-pressed', String(!!prefs.random));
+    $('next').textContent = prefs.random ? 'Random passage \u2192' : 'Next passage \u2192';
   }
   function resize(step) { prefs.size += step; applySettings(); save(); }
   $('smaller').addEventListener('click', () => resize(-1));
@@ -203,6 +244,29 @@
     applySettings();
     save();
     restart();
+  });
+
+  // ---------- order: the reading plan, or shuffled ----------
+  let bag = [];        // random picks left before any passage repeats
+  const seen = [];     // random mode's way back
+  function randomIndex() {
+    bag = bag.filter((i) => i !== index);
+    if (!bag.length) bag = VERSES.map((v, i) => i).filter((i) => i !== index);
+    return bag.splice(Math.floor(Math.random() * bag.length), 1)[0];
+  }
+  function goNext() {
+    if (!prefs.random) return load(index + 1);
+    seen.push(index);
+    load(randomIndex());
+  }
+  function goBack() {
+    load(prefs.random && seen.length ? seen.pop() : index - 1);
+  }
+  $('random').addEventListener('click', () => {
+    prefs.random = !prefs.random;
+    applySettings();
+    save();
+    if (prefs.random) goNext();
   });
 
   // ---------- picking a passage ----------
@@ -232,8 +296,8 @@
   }
 
   select.addEventListener('change', () => load(indexOfSlug(select.value)));
-  $('prev').addEventListener('click', () => { load(index - 1); entry.focus(); });
-  $('next').addEventListener('click', () => { load(index + 1); entry.focus(); });
+  $('prev').addEventListener('click', () => { goBack(); entry.focus(); });
+  $('next').addEventListener('click', () => { goNext(); entry.focus(); });
   $('restart').addEventListener('click', () => { restart(); entry.focus(); });
   memToggle.addEventListener('click', () => progress.toggle(memToggle.dataset.memId));
   progress.subscribe(() => {
@@ -249,7 +313,7 @@
   entry.addEventListener('keydown', (e) => {
     if (e.key !== 'Enter') return;
     e.preventDefault();                         // passages have no line breaks
-    if (done && !e.repeat) load(index + 1);
+    if (done && !e.repeat) goNext();
   });
   // No pasting, dropping or keyboard suggestions.
   entry.addEventListener('beforeinput', (e) => {
