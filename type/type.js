@@ -161,7 +161,6 @@
     if (!startedAt && value) {
       startedAt = performance.now();
       clock = setInterval(() => { $('time').textContent = seconds().toFixed(1) + 's'; }, 100);
-      startSession();
     }
     // Score only what this edit inserted, so fixed typos still count against accuracy.
     let from = 0;
@@ -198,31 +197,6 @@
       'Press Enter for the next passage.';
     progress.syncToggle(memToggle, VERSES[index].slug);
   }
-
-  // ---------- session timer ----------
-  let banked = 0;      // ms from earlier runs
-  let since = 0;       // start of the current run, 0 when stopped
-  let ticker = 0;
-  function showSession() {
-    const s = Math.floor((banked + (since ? performance.now() - since : 0)) / 1000);
-    $('session').textContent =
-      `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
-    $('session-toggle').textContent = since ? 'Pause' : banked ? 'Resume' : 'Start';
-  }
-  function startSession() {
-    if (since) return;
-    since = performance.now();
-    ticker = setInterval(showSession, 250);
-    showSession();
-  }
-  function pauseSession() {
-    if (since) banked += performance.now() - since;
-    since = 0;
-    clearInterval(ticker);
-    showSession();
-  }
-  $('session-toggle').addEventListener('click', () => (since ? pauseSession() : startSession()));
-  $('session-reset').addEventListener('click', () => { pauseSession(); banked = 0; showSession(); });
 
   // ---------- settings ----------
   function applySettings() {

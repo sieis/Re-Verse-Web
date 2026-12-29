@@ -13,7 +13,7 @@ Re-Verse is a static, client-rendered site (no build step). `index.html` is the 
 - [Home](https://verses.progressandperfection.com/): landing page
 - [Library](https://verses.progressandperfection.com/app/): browse passages by theme and check off the ones you've memorized
 - [Verse Wheel](https://verses.progressandperfection.com/verse-wheel/): spin a wheel to land on a random passage, with true-random and no-repeat modes, a first-five-words hint, add/remove controls for sections and individual verses, and a per-session pick tracker
-- [Type](https://verses.progressandperfection.com/type/): type each of the 52 passages by theme, with timers, words per minute, accuracy and a Hard Mode for typing from memory
+- [Type](https://verses.progressandperfection.com/type/): type each of the 52 passages by theme, with a timer, words per minute, accuracy and a Hard Mode for typing from memory
 - [Sitemap](https://verses.progressandperfection.com/sitemap.xml): list of site pages
 
 ## Optional

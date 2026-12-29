@@ -89,7 +89,7 @@
 
   .stats {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     border-block: 1px solid var(--hairline);
     padding-block: var(--sp-xs);
     gap: var(--sp-xxs);
@@ -97,8 +97,6 @@
   }
   .stats dt { font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
   .stats dd { margin: 0; font-size: clamp(1.4rem, 1rem + 2dvw, 2.4rem); font-weight: 850; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
-  .session { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; margin-block-start: 4px; }
-  .session .reset-btn { padding: 4px 10px; font-size: .75rem; }
 
   .passage-head h2 { font-size: clamp(1.8rem, 1rem + 3dvw, 3rem); }
   .passage-head p { color: var(--body); margin-block-start: 4px; }
@@ -139,7 +137,6 @@
   .actions .reset-btn { min-block-size: 44px; }
 
   @media (max-width: 40rem) {
-    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--sp-xs); }
     .sections button { font-size: .8rem; }
   }
 </style>
@@ -194,14 +191,7 @@
         </div>
 
         <dl class="stats">
-          <div>
-            <dt>Session</dt><dd id="session">00:00</dd>
-            <dd class="session">
-              <button type="button" class="reset-btn" id="session-toggle">Start</button>
-              <button type="button" class="reset-btn" id="session-reset">Reset</button>
-            </dd>
-          </div>
-          <div><dt>Passage</dt><dd id="time">0.0s</dd></div>
+          <div><dt>Time</dt><dd id="time">0.0s</dd></div>
           <div><dt>WPM</dt><dd id="wpm">–</dd></div>
           <div><dt>Accuracy</dt><dd id="accuracy">–</dd></div>
         </dl>

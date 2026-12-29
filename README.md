@@ -44,7 +44,7 @@ Prefer to be surprised? Open the [Verse Wheel](https://verses.progressandperfect
 
 ## Typing practice
 
-[Type](https://verses.progressandperfection.com/type/) has all 52 passages from `verses.js`, grouped by theme. The passage clock starts on the first letter. It shows words per minute (five characters count as a word), accuracy (corrected typos still count) and a session timer. **Hard Mode** blanks the passage until you type it. Punctuation is not checked: type it or leave it out, and a space works for a dash. "Lord" is accepted for "LORD". **Random** picks the next passage at random, with no repeats until all 52 have come up. Pasting is blocked. Link to a passage with `?verse=<slug>` or a theme with `?theme=<name>`. Text size, Hard Mode, Random, last passage and best speeds are saved in this browser (`reverse-typing-v1`).
+[Type](https://verses.progressandperfection.com/type/) has all 52 passages from `verses.js`, grouped by theme. The passage clock starts on the first letter. It shows words per minute (five characters count as a word) and accuracy (corrected typos still count). **Hard Mode** blanks the passage until you type it. Punctuation is not checked: type it or leave it out, and a space works for a dash. "Lord" is accepted for "LORD". **Random** picks the next passage at random, with no repeats until all 52 have come up. Pasting is blocked. Link to a passage with `?verse=<slug>` or a theme with `?theme=<name>`. Text size, Hard Mode, Random, last passage and best speeds are saved in this browser (`reverse-typing-v1`).
 
 ## Look and feel
 
