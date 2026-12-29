@@ -12,6 +12,7 @@ const routes = [
   ['home', '/'],
   ['library', '/app/'],
   ['verse-wheel', '/verse-wheel/'],
+  ['type', '/type/'],
 ];
 const types = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css',
@@ -61,6 +62,8 @@ try {
     for (const device of ['mobile', 'desktop']) {
       const result = await lighthouse(new URL(route, baseUrl).href, {
         port: chrome.port, logLevel: 'error', output: ['html', 'json'],
+        // Typing practice blocks pasting on purpose.
+        ...(name === 'type' && { skipAudits: ['paste-preventing-inputs'] }),
       }, device === 'desktop' ? desktopConfig : undefined);
       if (!result || result.lhr.runtimeError) {
         throw new Error(result?.lhr.runtimeError?.message || 'Lighthouse did not return a report');

@@ -22,6 +22,7 @@ Anyone memorizing Scripture — individually or as part of a group study.
 - **Home** (`/`): signup for weekly passage reminders, a scrolling ticker that links to each theme, and a tutorial video.
 - **Library** (`/app/`): the passage flashcards (formerly the home page).
 - **Verse Wheel** (`/verse-wheel/`): random passage spinner.
+- **Type** (`/type/`): typing practice, formerly [re-Type](https://github.com/sieis/re-type).
 
 ## Reading plan
 
@@ -40,6 +41,10 @@ Progress stays in the browser for now. To turn sync back on, uncomment the two s
 ## Verse Wheel
 
 Prefer to be surprised? Open the [Verse Wheel](https://verses.progressandperfection.com/verse-wheel/) from **Quiz** in the header. Press **Spin** or tap the wheel to land on a random passage. The pick appears full screen until dismissed, with a **Show hint** button (first five words) and a **Show passage** button (full ESV text). Choose a spin time of 1 or 3 seconds. **No Repeats** waits until every verse has appeared before starting a new round. **True Random** can pick the same verse twice in a row. A session tracker shows which verses were picked and how many times. Use the **Sections** controls to add or remove whole sections from the wheel, and the **×** on any tracker entry to drop a single verse (restore it from the **Removed passages** list). Session data lives in `sessionStorage`, so it survives leaving the page but resets when the tab closes. The wheel reads `verses.js`, so new weekly passages appear on it automatically.
+
+## Typing practice
+
+[Type](https://verses.progressandperfection.com/type/) has all 52 passages from `verses.js`, grouped by theme. The passage clock starts on the first letter. It shows words per minute (five characters count as a word), accuracy (corrected typos still count) and a session timer. **Hard Mode** blanks the passage until you type it. Straight quotes and a hyphen stand in for curly quotes and dashes, and "Lord" is accepted for "LORD". Pasting is blocked. Link to a passage with `?verse=<slug>` or a theme with `?theme=<name>`. Text size, Hard Mode, last passage and best speeds are saved in this browser (`reverse-typing-v1`).
 
 ## Look and feel
 

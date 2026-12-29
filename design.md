@@ -37,4 +37,4 @@ Keep cobalt and white together on the home action and theme links. In dark mode 
 
 Light is the default. Load `theme.js` before paint, keep its theme colors in sync with the page backgrounds and repaint canvas content on `themechange`. Preserve visible focus outlines, button state attributes and keyboard navigation. Collapsed panels stay inert. Respect reduced motion for transitions, the theme ticker and spinning.
 
-Serve the site from the repository root. Run `npm ci` and `npm run audit` with Chrome or Chromium installed to check mobile and desktop versions of all three pages.
+Serve the site from the repository root. Run `npm ci` and `npm run audit` with Chrome or Chromium installed to check mobile and desktop versions of all four pages.
