@@ -177,7 +177,7 @@
 .spin-btn:active:not(:disabled) { transform: scale(0.99); box-shadow: var(--shadow-sm); }
 .spin-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
-.mode-toggle, .speed-toggle { display: flex; }
+.mode-toggle { display: flex; }
 .control-label {
   font-size: 12px;
   font-weight: 600;
@@ -186,7 +186,7 @@
   color: var(--body);
   margin-bottom: var(--sp-xxs);
 }
-.mode-toggle button, .speed-toggle button { flex: 1; text-align: center; padding-left: var(--sp-xs); padding-right: var(--sp-xs); }
+.mode-toggle button { flex: 1; text-align: center; padding-left: var(--sp-xs); padding-right: var(--sp-xs); }
 .mode-note {
   color: var(--body);
   font-size: 14px;
@@ -511,15 +511,6 @@
             <button type="button" data-set="memorized" aria-pressed="false">Memorized</button>
             <div class="divider"></div>
             <button type="button" data-set="todo" aria-pressed="false">Not memorized</button>
-          </div>
-        </div>
-
-        <div class="speed">
-          <div class="control-label" id="speed-label">Spin time</div>
-          <div class="segmented speed-toggle" role="group" aria-labelledby="speed-label">
-            <button type="button" data-ms="1000" aria-pressed="true">1 sec</button>
-            <div class="divider"></div>
-            <button type="button" data-ms="3000" aria-pressed="false">3 sec</button>
           </div>
         </div>
 
