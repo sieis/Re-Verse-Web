@@ -6,10 +6,8 @@
 
   const SESSION_KEY = 'reverse-wheel-session-v1';
   const cssVar = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-  /* Spin-time options: duration -> full turns before landing (fewer turns at
-     shorter times so it stays readable, but always enough to pass every slice). */
-  const SPEEDS = { 1000: [2, 3], 3000: [3, 5] };
-  const DEFAULT_MS = 1000;
+  const SPIN_MS = 1000;
+  const [MIN_TURNS, MAX_TURNS] = [2, 3];   // full turns before landing
   const HINT_WORDS = 5;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const progress = window.reverseProgress;
@@ -40,7 +38,6 @@
   /* ===== STATE ===== */
   const state = {
     mode: 'norepeat',      // 'random' | 'norepeat'
-    spinMs: DEFAULT_MS,    // 1000 | 3000
     counts: {},            // verse id -> times selected this session
     roundSeen: new Set(),  // verse ids seen in the current round (drives no-repeat)
     removed: new Set(),    // verse ids taken off the wheel
@@ -69,7 +66,6 @@
       state.last = byId.has(raw.last) ? raw.last : null;
       state.pending = byId.has(raw.pending) ? raw.pending : null;
       if (raw.mode === 'random' || raw.mode === 'norepeat') state.mode = raw.mode;
-      if (SPEEDS[raw.spinMs]) state.spinMs = raw.spinMs;
     } catch (e) { /* storage unavailable or corrupt — start fresh */ }
   }
 
@@ -83,8 +79,7 @@
         spins: state.spins,
         last: state.last,
         pending: state.pending,
-        mode: state.mode,
-        spinMs: state.spinMs
+        mode: state.mode
       }));
     } catch (e) { /* ignore */ }
   }
@@ -281,9 +276,7 @@
     const wanted = (360 - ((index * SLICE + within) % 360)) % 360;  // angle mod 360 that puts it under the pointer
     const current = ((state.angle % 360) + 360) % 360;
     const delta = (wanted - current + 360) % 360;
-    const [minTurns, maxTurns] = SPEEDS[state.spinMs];
-    const turns = minTurns + Math.floor(Math.random() * (maxTurns - minTurns + 1));
-    const duration = state.spinMs;
+    const turns = MIN_TURNS + Math.floor(Math.random() * (MAX_TURNS - MIN_TURNS + 1));
     const from = state.angle;
     const to = from + turns * 360 + delta;
 
@@ -309,7 +302,7 @@
     const t0 = performance.now();
 
     function frame(now) {
-      const x = Math.min(1, (now - t0) / duration);
+      const x = Math.min(1, (now - t0) / SPIN_MS);
       const angle = from + (to - from) * easeOutCubic(x);
       setAngle(angle);
 
@@ -606,7 +599,7 @@
     updateWheel('Session reset.');
   });
 
-  /* ===== MODE + SPEED ===== */
+  /* ===== MODE ===== */
   function setMode(mode) {
     state.mode = mode;
     document.querySelectorAll('.mode-toggle button').forEach((btn) => {
@@ -618,27 +611,14 @@
     render();
   }
 
-  function setSpinMs(ms) {
-    state.spinMs = ms;
-    document.querySelectorAll('.speed-toggle button').forEach((btn) => {
-      const active = Number(btn.dataset.ms) === ms;
-      btn.classList.toggle('is-active', active);
-      btn.setAttribute('aria-pressed', String(active));
-    });
-    saveSession();
-  }
-
   /* ===== INIT ===== */
   document.addEventListener('DOMContentLoaded', () => {
     loadSession();
     applyActive();
     buildTracker();
     setMode(state.mode);
-    setSpinMs(state.spinMs);
     document.querySelectorAll('.mode-toggle button')
       .forEach((btn) => btn.addEventListener('click', () => setMode(btn.dataset.mode)));
-    document.querySelectorAll('.speed-toggle button')
-      .forEach((btn) => btn.addEventListener('click', () => setSpinMs(Number(btn.dataset.ms))));
     spinBtn.addEventListener('click', spin);
     $('.wheel-clip').addEventListener('click', spin);   // the wheel itself is also a spin target (mouse/touch; the button covers keyboard)
     readout.addEventListener('click', () => { if (readout.classList.contains('is-link')) reopenLast(); });
